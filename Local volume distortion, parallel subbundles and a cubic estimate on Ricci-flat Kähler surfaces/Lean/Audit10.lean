@@ -1,0 +1,63 @@
+module
+import UniqueLaw
+import EventRigidity
+import BlowDown
+
+#print axioms CYDistortion.Kummer.Resolution.hausdorff
+#print axioms CYDistortion.Kummer.Resolution.blowDown
+#print axioms CYDistortion.Kummer.Resolution.blowDown_second
+#print axioms CYDistortion.Kummer.Resolution.continuous_blowDown
+#print axioms CYDistortion.Kummer.Resolution.image_node
+#print axioms CYDistortion.Kummer.Resolution.regular_injective
+#print axioms CYDistortion.Kummer.Resolution.exceptionalParam
+#print axioms CYDistortion.Kummer.Resolution.exceptional_fibre
+#print axioms CYDistortion.Secant.capDensity
+#print axioms CYDistortion.Secant.cap_bounds
+#print axioms CYDistortion.Secant.cap_continuous
+#print axioms CYDistortion.Secant.cap_tail
+#print axioms CYDistortion.Secant.cap_budget
+#print axioms CYDistortion.Secant.cap_mean
+#print axioms CYDistortion.Secant.cap_reciprocal
+#print axioms CYDistortion.Secant.benefit
+#print axioms CYDistortion.Secant.benefit_diff
+#print axioms CYDistortion.Secant.benefit_strict
+#print axioms CYDistortion.Secant.benefit_clip
+#print axioms CYDistortion.Secant.tail_integrable
+#print axioms CYDistortion.Secant.benefit_continuous
+#print axioms CYDistortion.Secant.cap_dominates
+#print axioms CYDistortion.Secant.benefit_strict_clip
+#print axioms CYDistortion.Secant.optimal_support
+#print axioms CYDistortion.Secant.optimal_tail_ae
+#print axioms CYDistortion.profile_obstruction
+#print axioms CYDistortion.fixed_variation_or_obstruction
+#print axioms CYDistortion.profileQ
+#print axioms CYDistortion.profile_level
+#print axioms CYDistortion.event_upper_finite
+#print axioms CYDistortion.fixed_le_profile
+#print axioms CYDistortion.Secant.cutoffPoint
+#print axioms CYDistortion.Secant.optimalLoss
+#print axioms CYDistortion.Secant.lossAt
+#print axioms CYDistortion.Secant.cutoffPoint_bounds
+#print axioms CYDistortion.Secant.cap_normalized
+#print axioms CYDistortion.Secant.loss_identity
+#print axioms CYDistortion.Secant.benefit_identity
+#print axioms CYDistortion.Secant.optimal_loss_lower
+#print axioms CYDistortion.Secant.optimal_loss_attained
+#print axioms CYDistortion.Secant.SurfacePeriods.optimal_floor
+#print axioms CYDistortion.Kummer.Resolution
+#print axioms CYDistortion.Kummer.Resolution.flip
+#print axioms CYDistortion.Kummer.Resolution.flip_twice
+#print axioms CYDistortion.Kummer.Resolution.coords
+#print axioms CYDistortion.Kummer.Resolution.finiteDir
+#print axioms CYDistortion.Kummer.Resolution.first
+#print axioms CYDistortion.Kummer.Resolution.second
+#print axioms CYDistortion.Kummer.Resolution.crossDomain
+#print axioms CYDistortion.Kummer.Resolution.flip_finite
+#print axioms CYDistortion.Kummer.Resolution.overlap_smooth
+#print axioms CYDistortion.Kummer.Resolution.transitions
+#print axioms CYDistortion.Kummer.Resolution.core
+#print axioms CYDistortion.Kummer.Resolution.smooth_resolution
+#print axioms CYDistortion.Secant.closed_tail_left
+#print axioms CYDistortion.Secant.optimal_tail_unique
+#print axioms CYDistortion.fixed_score_iff_sequence
+#print axioms CYDistortion.event_rigidity

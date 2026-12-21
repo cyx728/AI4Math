@@ -11,7 +11,7 @@ AI4Math collects research projects in pure mathematics and theoretical computer 
 <a id="catalogue"></a>
 ## 论文目录 / Catalogue
 
-首批四篇稿件均有完整的中文和英文版。两版使用相同的定理、公式和图表编号，页码随语言而异。每行代表一篇独立稿件，相关的 Lean 文件由两版共用。
+首批四篇稿件均有完整的中文和英文版。两版使用相同的定理、公式和图表编号，页码随语言而异。每行列出一份稿件，相关的 Lean 文件由中英文版共用。同一研究的长版和短版分别列出。
 
 Each of the first four manuscripts is available in Chinese and English. Refer to the same theorem, equation or figure number in either edition. The two editions share any accompanying Lean proof.
 
@@ -22,6 +22,8 @@ Each of the first four manuscripts is available in Chinese and English. Refer to
 | 混合幂塔的代数独立性<br>Algebraic independence of mixed power towers | 超越数论、域论 | [中文 · 5 页](./%E6%B7%B7%E5%90%88%E5%B9%82%E5%A1%94%E7%9A%84%E4%BB%A3%E6%95%B0%E7%8B%AC%E7%AB%8B%E6%80%A7/Mixed-Power-Towers.pdf) · [English · 6 pp.](./%E6%B7%B7%E5%90%88%E5%B9%82%E5%A1%94%E7%9A%84%E4%BB%A3%E6%95%B0%E7%8B%AC%E7%AB%8B%E6%80%A7/Mixed-Power-Towers-en.pdf) | 无 |
 | 因子数增长时的多重二次型合成问题<br>Multiquadratic composition with a growing number of factors | 二次型、代数复杂性 | [中文 · 6 页](./Multiquadratic%20composition%20with%20a%20growing%20number%20of%20factors/Multiquadratic-Composition-zh.pdf) · [English · 7 pp.](./Multiquadratic%20composition%20with%20a%20growing%20number%20of%20factors/Multiquadratic-Composition.pdf) | 无 |
 | 双误差下共享指标的狄利克雷能量<br>Dirichlet energy of shared indices under two errors | 谱几何、算术张量几何 | [中文 · 6 页](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/Shared-Energy-zh.pdf) · [English · 7 pp.](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/Shared-Energy.pdf) | [有限部分](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/SharedEnergy.lean) · [谱估计](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/Spectral.lean) |
+| Ricci 平坦 Kähler 曲面上的局部体积畸变、平行子丛与三次估计（长版）<br>Local volume distortion, parallel subbundles and a cubic estimate on Ricci-flat Kähler surfaces | 复微分几何、几何分析 | [中文 · 13 页](./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Volume-Distortion-ZH.pdf) · [English · 15 pages](./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Volume-Distortion-EN.pdf) | [Lean 4 · 130 模块](./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean) |
+| Ricci 平坦 Kähler 曲面上局部面积畸变的三次估计（短版）<br>A cubic estimate for local area distortion on Ricci-flat Kähler surfaces | 复微分几何、几何分析 | [中文 · 4 页](./A%20cubic%20estimate%20for%20local%20area%20distortion%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Cubic-Estimate-ZH.pdf) · [English · 4 pages](./A%20cubic%20estimate%20for%20local%20area%20distortion%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Cubic-Estimate-EN.pdf) | [Lean 4 · 74 模块](./A%20cubic%20estimate%20for%20local%20area%20distortion%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean) |
 <!-- catalogue:append -->
 
 **首批稿件署名**　GPT-6.3 Astra 为第一作者，Yuxiang Chen 为通讯作者。四份稿件均为 2026 年 12 月 22 日的 AI 生成研究预印稿，尚未经过同行评审。稿件采用 [Annals of Mathematics 的 LaTeX 文档类](https://ctan.org/pkg/aomart)。页眉中的期刊名称指明排版模板来源，出版状态以各篇的独立预印稿标注为准。
@@ -94,6 +96,14 @@ $$
 
 The cut tests use disjoint off-diagonal positions. A large diagonal error can instead account for up to $4^b$ tests in the estimate. Deleting the lowest $k$ modes attains the minimum when $m\ge 2b+2$. For $m=2$, $q\le b$ and $2k\le n$, a pairing gives the exact minimum $4^{-b}\sum_{i=1}^k\lambda_i$. The Li–Yau inequality converts the sum into a bound in terms of volume on any bounded open domain. The intermediate range is not fully determined.
 
+### Ricci 平坦 Kähler 曲面上的畸变 / Distortion on Ricci-flat Kähler surfaces
+
+[长版](./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Volume-Distortion-ZH.pdf)和[短版](./A%20cubic%20estimate%20for%20local%20area%20distortion%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Cubic-Estimate-ZH.pdf)属于同一项研究。短版集中证明曲面三次估计，长版还讨论标量极值分布、平行复子丛判据和 Kummer 曲面的两个边界极限。两版均为独立预印稿，未经同行评审。第一作者为 GPT-6.3 Astra，通讯作者为 Yuxiang Chen。
+
+对实第一陈类为零的紧致连通 Kähler 曲面，取两个相异的单位 Kähler 类。记局部得分为 $Q(\alpha)$，有序比较的加权矩为 $G$。长版定理 2.1 和短版定理 1.1 给出 $(1-Q(\alpha))^3\leq (24/5)G$。由此得到 $K_{\mathrm{CY}}\leq 24/5<6$。标量问题中的系数 $6$ 最优，几何最佳常数的精确值仍未确定。
+
+The [long paper](./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Volume-Distortion-EN.pdf) and the [short note](./A%20cubic%20estimate%20for%20local%20area%20distortion%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Cubic-Estimate-EN.pdf) present the same study. For distinct unit classes on a compact connected Kähler surface with vanishing real first Chern class, the cubic estimate gives a geometric upper bound of $24/5$. The sharp scalar coefficient is $6$. The optimal geometric coefficient remains open. The long paper also treats the parallel subbundle criterion and distinguishes two Kummer limits, one with a moving centre and the other with a fixed threshold.
+
 <!-- research:append -->
 
 <a id="lean"></a>
@@ -127,6 +137,22 @@ lake --wfail build
 ~~~
 
 有限证明中的 `lower`、`saturation`、`wire_minimum` 和 `rigidity` 以系数放大后的方形检验矩阵为对象。`li_yau_transfer` 显式假设密度上界、可积性、傅里叶质量和能量恒等式以及球积分。正文另证检验矩阵与完整展开的关系、狄利克雷模态的实现、对角项绝对值的刻画和常数最优的极限论证。两个文件均输出主要定理的公理依赖。
+
+### Ricci-flat Kähler surfaces
+
+[长版 Lean](./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean) 含 130 个模块。[短版 Lean](./A%20cubic%20estimate%20for%20local%20area%20distortion%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean) 从同一套源码抽取曲面估计及其依赖，共 74 个模块。每个目录由该稿的中英文版共用。两套工程均固定 Lean 4.33.1 和 mathlib `0df444a360eaa60ab8c11dca51a86af692955474`。在相应 Lean 目录内依次运行以下命令可从源码构建。
+
+```sh
+lake update
+lake exe cache get
+lake build
+```
+
+- [Dual09](./A%20cubic%20estimate%20for%20local%20area%20distortion%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean/Dual09.lean) 与 [Best09](./A%20cubic%20estimate%20for%20local%20area%20distortion%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean/Best09.lean) 处理逐点估计及编码比较类的上界。[EventFormula](./A%20cubic%20estimate%20for%20local%20area%20distortion%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean/EventFormula.lean) 给出固定端点的变分公式或体积方程无解的二择结论。
+- [UniqueLaw](./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean/UniqueLaw.lean) 涉及连续密度的极值分布。[EventRigidity](./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean/EventRigidity.lean) 中的平行复线判据需要相容无挠联络、平行复结构、闭背景、长度族紧性和适配叶坐标等条件。[BlowDown](./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean/BlowDown.lean) 处理局部解消。[BoundaryGap07](./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean/Pending/BoundaryGap07.lean) 使用给定的周期、回路、截断和极限数据。
+- 使用与归档一致的编译对象，单线程重新运行 [Audit07](./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean/Pending/Audit07.lean)、[Audit08](./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean/Audit08.lean)、[Audit09](./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean/Audit09.lean) 和 [Audit10](./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean/Audit10.lean)。共核对 691 条 `#print axioms` 记录，含定义及定理，依赖均在 `propext`、`Classical.choice`、`Quot.sound` 范围内。
+
+The short package is a subset of the long package. The four audit files cover 691 declaration checks, including definitions. The formal results depend on the stated data. The global Monge–Ampère existence theorem, the full harmonic parametrization, the general-rank geometric argument, the global K3 construction and the analytic degeneration theorem remain outside the Lean verification. See Section 7 of the long paper and Section 2 of the note.
 
 <!-- verification:append -->
 
