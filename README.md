@@ -11,12 +11,16 @@ AI4Math collects research projects in pure mathematics and theoretical computer 
 <a id="catalogue"></a>
 ## 论文目录 / Catalogue
 
-| 论文 | 领域 | 语言 | 公开文件 |
+首批四篇稿件均有完整的中文和英文版。两版使用相同的定理、公式和图表编号，页码随语言而异。每行代表一篇独立稿件，相关的 Lean 文件由两版共用。
+
+Each of the first four manuscripts is available in Chinese and English. Refer to the same theorem, equation or figure number in either edition. The two editions share any accompanying Lean proof.
+
+| 论文 / Manuscript | 领域 / Area | 全文 / PDF | 形式化 / Lean |
 |---|---|---|---|
-| [算术张量几何与有限精度检索](./%E7%AE%97%E6%9C%AF%E5%BC%A0%E9%87%8F%E5%87%A0%E4%BD%95%E4%B8%8E%E6%9C%89%E9%99%90%E7%B2%BE%E5%BA%A6%E6%A3%80%E7%B4%A2/ATG-Guide.pdf) | 张量几何、有限精度计算 | 中文 | [PDF · 8 页](./%E7%AE%97%E6%9C%AF%E5%BC%A0%E9%87%8F%E5%87%A0%E4%BD%95%E4%B8%8E%E6%9C%89%E9%99%90%E7%B2%BE%E5%BA%A6%E6%A3%80%E7%B4%A2/ATG-Guide.pdf) |
-| [Two-bank retrieval under nearly uniform queries and finite precision](./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Two-Bank-Retrieval.pdf) | 极值图论、张量分解 | English | [PDF · 9 pages](./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Two-Bank-Retrieval.pdf) · [Lean](./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Matching.lean) |
-| [混合幂塔的代数独立性](./%E6%B7%B7%E5%90%88%E5%B9%82%E5%A1%94%E7%9A%84%E4%BB%A3%E6%95%B0%E7%8B%AC%E7%AB%8B%E6%80%A7/Mixed-Power-Towers.pdf) | 超越数论、域论 | 中文 | [PDF · 5 页](./%E6%B7%B7%E5%90%88%E5%B9%82%E5%A1%94%E7%9A%84%E4%BB%A3%E6%95%B0%E7%8B%AC%E7%AB%8B%E6%80%A7/Mixed-Power-Towers.pdf) |
-| [Multiquadratic composition with a growing number of factors](./Multiquadratic%20composition%20with%20a%20growing%20number%20of%20factors/Multiquadratic-Composition.pdf) | 二次型、代数复杂性 | English | [PDF · 7 pages](./Multiquadratic%20composition%20with%20a%20growing%20number%20of%20factors/Multiquadratic-Composition.pdf) |
+| 算术张量几何与有限精度检索<br>Arithmetic tensor geometry and finite-precision retrieval | 张量几何、有限精度计算 | [中文 · 8 页](./%E7%AE%97%E6%9C%AF%E5%BC%A0%E9%87%8F%E5%87%A0%E4%BD%95%E4%B8%8E%E6%9C%89%E9%99%90%E7%B2%BE%E5%BA%A6%E6%A3%80%E7%B4%A2/ATG-Guide.pdf) · [English · 10 pp.](./%E7%AE%97%E6%9C%AF%E5%BC%A0%E9%87%8F%E5%87%A0%E4%BD%95%E4%B8%8E%E6%9C%89%E9%99%90%E7%B2%BE%E5%BA%A6%E6%A3%80%E7%B4%A2/ATG-Guide-en.pdf) | 无 |
+| 近均匀查询与有限精度下的双组检索<br>Two-bank retrieval under nearly uniform queries and finite precision | 极值图论、张量分解 | [中文 · 8 页](./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Two-Bank-Retrieval-zh.pdf) · [English · 9 pp.](./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Two-Bank-Retrieval.pdf) | [Matching.lean](./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Matching.lean) |
+| 混合幂塔的代数独立性<br>Algebraic independence of mixed power towers | 超越数论、域论 | [中文 · 5 页](./%E6%B7%B7%E5%90%88%E5%B9%82%E5%A1%94%E7%9A%84%E4%BB%A3%E6%95%B0%E7%8B%AC%E7%AB%8B%E6%80%A7/Mixed-Power-Towers.pdf) · [English · 6 pp.](./%E6%B7%B7%E5%90%88%E5%B9%82%E5%A1%94%E7%9A%84%E4%BB%A3%E6%95%B0%E7%8B%AC%E7%AB%8B%E6%80%A7/Mixed-Power-Towers-en.pdf) | 无 |
+| 因子数增长时的多重二次型合成问题<br>Multiquadratic composition with a growing number of factors | 二次型、代数复杂性 | [中文 · 6 页](./Multiquadratic%20composition%20with%20a%20growing%20number%20of%20factors/Multiquadratic-Composition-zh.pdf) · [English · 7 pp.](./Multiquadratic%20composition%20with%20a%20growing%20number%20of%20factors/Multiquadratic-Composition.pdf) | 无 |
 <!-- catalogue:append -->
 
 **首批稿件署名**　GPT-6.3 Astra 为第一作者，Yuxiang Chen 为通讯作者。四份稿件均为 2026 年 12 月 22 日的 AI 生成研究预印稿，尚未经过同行评审。稿件采用 [Annals of Mathematics 的 LaTeX 文档类](https://ctan.org/pkg/aomart)。页眉中的期刊名称指明排版模板来源，出版状态以各篇的独立预印稿标注为准。
@@ -39,7 +43,7 @@ AI4Math collects research projects in pure mathematics and theoretical computer 
 
 [算术张量几何与有限精度检索](./%E7%AE%97%E6%9C%AF%E5%BC%A0%E9%87%8F%E5%87%A0%E4%BD%95%E4%B8%8E%E6%9C%89%E9%99%90%E7%B2%BE%E5%BA%A6%E6%A3%80%E7%B4%A2/ATG-Guide.pdf) 从共享指标张量出发。对于平面点集，几何代价由凸包半周长和字母表大小共同决定。沿着三种连接方式的示意图，可以追踪同一比特的复用和不同边上独立比特的差别。
 
-文中将几何直觉用于读写模型，并说明在涉及数论应用时怎样区分原始论文的陈述、形式化覆盖范围和本仓库使用的输入。本文是中文综述，部分内容与两篇英文稿重叠。
+文中将几何直觉用于读写模型，并说明在涉及数论应用时怎样区分原始论文的陈述、形式化覆盖范围和本仓库使用的输入。本篇为综述，与检索和多重二次型两篇研究稿有内容重叠。
 
 ### Two-bank retrieval
 
@@ -116,22 +120,24 @@ Each manuscript contains its own bibliography. The links below identify the main
 <a id="adding"></a>
 ## 新增项目 / Adding a project
 
-Use one top-level directory per full paper title. Keep the title, including spaces and capitalization, consistent with the title page. File names inside a directory may be short and stable.
+Use one top-level directory per full paper title. Use the full title of the original edition, including its spaces and capitalization, for the directory name. Keep both language editions together and preserve existing file names when adding a translation.
 
 ~~~text
 AI4Math/
 ├── README.md
 ├── <Full title of one paper>/
-│   ├── Paper.pdf
+│   ├── Paper-en.pdf
+│   ├── Paper-zh.pdf
 │   └── Proof.lean
 └── <Full title of another paper>/
-    └── Paper.pdf
+    ├── Paper-en.pdf
+    └── Paper-zh.pdf
 ~~~
 
 新增研究可以使用下面的顺序，保留已有目录及链接。
 
-1. 将定稿 PDF 放入同名目录。有实际 Lean 结果时，连同必要的证明文件放入该目录。没有形式化的项目可单独发布论文。
-2. 在目录表追加标题、领域、语言和文件链接。路径中的空格使用 %20，确保链接可以在 GitHub 打开。
+1. 将中英文两版完整论文 PDF 放入同一个论文全名目录。核对两版的假设、编号、图表与书目。若有配套 Lean 证明，只需放入一套文件。
+2. 在目录表追加中英文题名、研究领域、两版 PDF 及配套证明链接。路径中的空格使用 %20，确保链接可以在 GitHub 打开。
 3. 在研究说明中写出问题、关键假设、已经证明的范围和未解决的边界。综述、条件推论、有限计算与一般证明应分别说明。
 4. 有 Lean 文件时，记录工具链版本、依赖、复核命令和主要声明。若证明只覆盖一个引理，说明它在正文中的位置。
 5. 公共仓库保留便于阅读和验证的成果。原始参考文献、排版源文件、临时构建目录、实验日志和个人配置留在独立研究工作区。
