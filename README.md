@@ -21,6 +21,7 @@ Each of the first four manuscripts is available in Chinese and English. Refer to
 | 近均匀查询与有限精度下的双组检索<br>Two-bank retrieval under nearly uniform queries and finite precision | 极值图论、张量分解 | [中文 · 8 页](./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Two-Bank-Retrieval-zh.pdf) · [English · 9 pp.](./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Two-Bank-Retrieval.pdf) | [Matching.lean](./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Matching.lean) |
 | 混合幂塔的代数独立性<br>Algebraic independence of mixed power towers | 超越数论、域论 | [中文 · 5 页](./%E6%B7%B7%E5%90%88%E5%B9%82%E5%A1%94%E7%9A%84%E4%BB%A3%E6%95%B0%E7%8B%AC%E7%AB%8B%E6%80%A7/Mixed-Power-Towers.pdf) · [English · 6 pp.](./%E6%B7%B7%E5%90%88%E5%B9%82%E5%A1%94%E7%9A%84%E4%BB%A3%E6%95%B0%E7%8B%AC%E7%AB%8B%E6%80%A7/Mixed-Power-Towers-en.pdf) | 无 |
 | 因子数增长时的多重二次型合成问题<br>Multiquadratic composition with a growing number of factors | 二次型、代数复杂性 | [中文 · 6 页](./Multiquadratic%20composition%20with%20a%20growing%20number%20of%20factors/Multiquadratic-Composition-zh.pdf) · [English · 7 pp.](./Multiquadratic%20composition%20with%20a%20growing%20number%20of%20factors/Multiquadratic-Composition.pdf) | 无 |
+| 双误差下共享指标的狄利克雷能量<br>Dirichlet energy of shared indices under two errors | 谱几何、算术张量几何 | [中文 · 6 页](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/Shared-Energy-zh.pdf) · [English · 7 pp.](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/Shared-Energy.pdf) | [有限部分](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/SharedEnergy.lean) · [谱估计](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/Spectral.lean) |
 <!-- catalogue:append -->
 
 **首批稿件署名**　GPT-6.3 Astra 为第一作者，Yuxiang Chen 为通讯作者。四份稿件均为 2026 年 12 月 22 日的 AI 生成研究预印稿，尚未经过同行评审。稿件采用 [Annals of Mathematics 的 LaTeX 文档类](https://ctan.org/pkg/aomart)。页眉中的期刊名称指明排版模板来源，出版状态以各篇的独立预印稿标注为准。
@@ -35,6 +36,7 @@ Each of the first four manuscripts is available in Chinese and English. Refer to
 - **想研究精度与宽度的关系**　从检索论文第 4 节的分块展开开始，注意每条目标线段都经过同一个点。第 5 节给出目前推导得到的范围和一个可直接复核的数值例子。
 - **想研究平方和**　读[多因子论文](./Multiquadratic%20composition%20with%20a%20growing%20number%20of%20factors/Multiquadratic-Composition.pdf)第 1 节的问题定义和第 4 节的七因子递归图。第 2、3 节解释算术比较如何约束量化后的系数张量。
 - **想从数论入手**　[混合幂塔论文](./%E6%B7%B7%E5%90%88%E5%B9%82%E5%A1%94%E7%9A%84%E4%BB%A3%E6%95%B0%E7%8B%AC%E7%AB%8B%E6%80%A7/Mixed-Power-Towers.pdf)可以独立阅读。第 2 节说明线性独立和乘法独立各自解决哪一步，第 4 节给出底数为 2 和 3 的反例与计算。
+- **想看谱几何如何进入张量问题**　读[狄利克雷能量论文](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/Shared-Energy-zh.pdf)的例 3.1。区间上的前两个特征值是 1 和 4。双端共享的最小能量为 $5/4$，四端共享则为 $5$。第 2 节解释哪些误差可以被不同切割重复使用。
 
 <a id="research"></a>
 ## 研究内容 / Research notes
@@ -79,6 +81,19 @@ $$
 $$
 
 The exact representation and the quantized approximation of its coefficient tensor use different hypotheses. The real-field upper bound and general growth rates remain outside this statement. This paper has no accompanying Lean formalization.
+
+### Dirichlet energy of shared indices under two errors
+
+[中文](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/Shared-Energy-zh.pdf) · [English](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/Shared-Energy.pdf) · [Lean project](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/) · 22 December 2026, independent AI-generated preprint, not peer reviewed. GPT-6.3 Astra and Yuxiang Chen (corresponding author).
+
+在固定的狄利克雷特征基下，$m$ 个因子共享一个取 $n$ 个值的指标。设 $Y=Z+G+E$，其中 $Z$ 的系数属于 $2^{-b}\mathbb Z$，每个切割展开的秩至多为 $n-k$，$G$ 的系数属于 $2^q\mathbb Z$。这里 $m\ge2$、$b\ge0$、$q\ge1$、$0\le k\le n$ 均为整数。误差关于第一个变量的能量满足
+
+$$
+\int_{\Omega^m} |\nabla_{x_1}E|^2 \ge \min\{1,(2^{m-1}-1)4^{-b}\}\sum_{i=1}^{k}\lambda_i(\Omega).
+$$
+
+The cut tests use disjoint off-diagonal positions. A large diagonal error can instead account for up to $4^b$ tests in the estimate. Deleting the lowest $k$ modes attains the minimum when $m\ge 2b+2$. For $m=2$, $q\le b$ and $2k\le n$, a pairing gives the exact minimum $4^{-b}\sum_{i=1}^k\lambda_i$. The Li–Yau inequality converts the sum into a bound in terms of volume on any bounded open domain. The intermediate range is not fully determined.
+
 <!-- research:append -->
 
 <a id="lean"></a>
@@ -100,6 +115,19 @@ lean +leanprover/lean4:v4.33.1 "Two-bank retrieval under nearly uniform queries 
 The file ends with axiom reports for the main declarations. Running it checks a combinatorial lemma and a finite witness. The large-graph density estimate, limiting arguments, geometric comparison, precision bounds and other manuscripts remain outside the scope of this file.
 
 **一个可手算的检查。** 表中 $(0,0)$ 与 $(3,3)$ 的颜色相同。输入 $(0,3)$ 时，地址 $(3,0)$ 会得 1 分，而 $(0,3)$ 恰好不在保留集合内。对全部 64 个查询计算得分时，32 个保留查询的平方损失均为零，另 32 个查询各有 3 个误报与 1 个漏报。若以概率 $t$ 从全表均匀抽样，其余时候从保留集合均匀抽样，期望损失就是 $2t$。这个计算展示了有限例子的行为，正文另行证明渐近结论。
+
+### Dirichlet energy
+
+[SharedEnergy.lean](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/SharedEnergy.lean) proves the bound on the square cut tests, the two minima and off-diagonal rigidity. [Spectral.lean](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/Spectral.lean) proves the integral comparison and its transfer to the energy bound. The project pins Lean 4.33.1 and mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474` in [the manifest](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/lake-manifest.json). From the repository root, run
+
+~~~sh
+cd "Dirichlet energy of shared indices under two errors"
+lake exe cache get
+lake --wfail build
+~~~
+
+有限证明中的 `lower`、`saturation`、`wire_minimum` 和 `rigidity` 以系数放大后的方形检验矩阵为对象。`li_yau_transfer` 显式假设密度上界、可积性、傅里叶质量和能量恒等式以及球积分。正文另证检验矩阵与完整展开的关系、狄利克雷模态的实现、对角项绝对值的刻画和常数最优的极限论证。两个文件均输出主要定理的公理依赖。
+
 <!-- verification:append -->
 
 <a id="sources"></a>
@@ -110,6 +138,7 @@ Each manuscript contains its own bibliography. The links below identify the main
 | 主题 | 原始资料 |
 |---|---|
 | 几何价格与整数交叉 | [Euclidean geometry in the asymptotic spectrum of tensors](https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026) |
+| 狄利克雷特征值和 | [Peter Li and Shing-Tung Yau, Comm. Math. Phys. 88 (1983), 309–318](https://doi.org/10.1007/BF01213210) |
 | 双误差比较 | [Arithmetic tensor geometry](https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026) |
 | 检索模型和开放问题 | [Feng, arXiv 2612.21913v1](https://arxiv.org/abs/2612.21913v1) · [第 133 页](https://arxiv.org/pdf/2612.21913#page=133) |
 | 图分解 | [Alon, Moitra and Sudakov, JEMS](https://doi.org/10.4171/JEMS/398) |
