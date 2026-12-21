@@ -1,0 +1,149 @@
+# AI4Math
+
+**Mathematical manuscripts and companion Lean proofs · 数学研究论文与形式化证明**
+
+AI4Math collects research projects in pure mathematics and theoretical computer science. Each directory carries the full title of a paper. The catalogue links to the manuscript, states the hypotheses on which its conclusions depend and identifies the exact claims checked in Lean.
+
+本仓库按论文完整标题组织。每篇文章可以独立下载，遇到依赖其他文献或形式化结果的地方，可以沿下方索引核查。研究方向不限于首批收录的算术张量几何、组合数学、平方和与超越数。
+
+[论文目录](#catalogue) · [阅读路线](#reading) · [研究内容](#research) · [Lean 复核](#lean) · [参考资料](#sources) · [新增项目](#adding) · [反馈与引用](#citation)
+
+<a id="catalogue"></a>
+## 论文目录 / Catalogue
+
+| 论文 | 领域 | 语言 | 公开文件 |
+|---|---|---|---|
+| [算术张量几何与有限精度检索](./%E7%AE%97%E6%9C%AF%E5%BC%A0%E9%87%8F%E5%87%A0%E4%BD%95%E4%B8%8E%E6%9C%89%E9%99%90%E7%B2%BE%E5%BA%A6%E6%A3%80%E7%B4%A2/ATG-Guide.pdf) | 张量几何、有限精度计算 | 中文 | [PDF · 8 页](./%E7%AE%97%E6%9C%AF%E5%BC%A0%E9%87%8F%E5%87%A0%E4%BD%95%E4%B8%8E%E6%9C%89%E9%99%90%E7%B2%BE%E5%BA%A6%E6%A3%80%E7%B4%A2/ATG-Guide.pdf) |
+| [Two-bank retrieval under nearly uniform queries and finite precision](./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Two-Bank-Retrieval.pdf) | 极值图论、张量分解 | English | [PDF · 9 pages](./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Two-Bank-Retrieval.pdf) · [Lean](./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Matching.lean) |
+| [混合幂塔的代数独立性](./%E6%B7%B7%E5%90%88%E5%B9%82%E5%A1%94%E7%9A%84%E4%BB%A3%E6%95%B0%E7%8B%AC%E7%AB%8B%E6%80%A7/Mixed-Power-Towers.pdf) | 超越数论、域论 | 中文 | [PDF · 5 页](./%E6%B7%B7%E5%90%88%E5%B9%82%E5%A1%94%E7%9A%84%E4%BB%A3%E6%95%B0%E7%8B%AC%E7%AB%8B%E6%80%A7/Mixed-Power-Towers.pdf) |
+| [Multiquadratic composition with a growing number of factors](./Multiquadratic%20composition%20with%20a%20growing%20number%20of%20factors/Multiquadratic-Composition.pdf) | 二次型、代数复杂性 | English | [PDF · 7 pages](./Multiquadratic%20composition%20with%20a%20growing%20number%20of%20factors/Multiquadratic-Composition.pdf) |
+<!-- catalogue:append -->
+
+**首批稿件署名**　GPT-6.3 Astra 为第一作者，Yuxiang Chen 为通讯作者。四份稿件均为 2026 年 12 月 22 日的 AI 生成研究预印稿，尚未经过同行评审。稿件采用 [Annals of Mathematics 的 LaTeX 文档类](https://ctan.org/pkg/aomart)。页眉中的期刊名称指明排版模板来源，出版状态以各篇的独立预印稿标注为准。
+
+**Authorship and status.** The initial manuscripts list GPT-6.3 Astra first and identify Yuxiang Chen as corresponding author. These AI-generated working papers have not undergone peer review. The journal typography conveys no claim of submission, acceptance or endorsement. Priority remains open to correction.
+
+<a id="reading"></a>
+## 阅读路线 / Where to start
+
+- **想理解几何怎样给出下界**　先读[中文导论](./%E7%AE%97%E6%9C%AF%E5%BC%A0%E9%87%8F%E5%87%A0%E4%BD%95%E4%B8%8E%E6%9C%89%E9%99%90%E7%B2%BE%E5%BA%A6%E6%A3%80%E7%B4%A2/ATG-Guide.pdf)第 1、2 节。从正三角形上共享一比特开始，比较切割矩阵秩与几何代价。第 5 节再引入范数误差和整除误差。
+- **想核查反例**　直接读[检索论文](./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Two-Bank-Retrieval.pdf)第 1 至 3 节。把第 2 节的诱导匹配引理与 [Matching.lean](./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Matching.lean) 放在一起，再对照中文导论的表 1 手算一次查询。
+- **想研究精度与宽度的关系**　从检索论文第 4 节的分块展开开始，注意每条目标线段都经过同一个点。第 5 节给出目前推导得到的范围和一个可直接复核的数值例子。
+- **想研究平方和**　读[多因子论文](./Multiquadratic%20composition%20with%20a%20growing%20number%20of%20factors/Multiquadratic-Composition.pdf)第 1 节的问题定义和第 4 节的七因子递归图。第 2、3 节解释算术比较如何约束量化后的系数张量。
+- **想从数论入手**　[混合幂塔论文](./%E6%B7%B7%E5%90%88%E5%B9%82%E5%A1%94%E7%9A%84%E4%BB%A3%E6%95%B0%E7%8B%AC%E7%AB%8B%E6%80%A7/Mixed-Power-Towers.pdf)可以独立阅读。第 2 节说明线性独立和乘法独立各自解决哪一步，第 4 节给出底数为 2 和 3 的反例与计算。
+
+<a id="research"></a>
+## 研究内容 / Research notes
+
+### 共享指标与几何代价
+
+[算术张量几何与有限精度检索](./%E7%AE%97%E6%9C%AF%E5%BC%A0%E9%87%8F%E5%87%A0%E4%BD%95%E4%B8%8E%E6%9C%89%E9%99%90%E7%B2%BE%E5%BA%A6%E6%A3%80%E7%B4%A2/ATG-Guide.pdf) 从共享指标张量出发。对于平面点集，几何代价由凸包半周长和字母表大小共同决定。沿着三种连接方式的示意图，可以追踪同一比特的复用和不同边上独立比特的差别。
+
+文中将几何直觉用于读写模型，并说明在涉及数论应用时怎样区分原始论文的陈述、形式化覆盖范围和本仓库使用的输入。本文是中文综述，部分内容与两篇英文稿重叠。
+
+### Two-bank retrieval
+
+The model has two fixed pairings of four indices. A query $(i,j)$ should return a unit vector at address $(i,j)$. A colour on an edge of a bipartite graph gives a crossed channel. The absence of the two cross-edges in an induced matching rules out false positives on supported queries.
+
+**分布问题。** 两个坐标分别均匀并不保证它们相互独立。文稿构造的查询分布满足最大单点概率为 $(1+o(1))/d^2$，在保留集合上能用 $d^{1+o(1)}$ 个交叉通道精确检索。加入很小的均匀成分后，每个查询都具有正概率，期望损失仍可趋于零。构造的密度估计和适用于一般维数的证明见正文。
+
+**精度问题。** 固定 $q=2$，两个宽度均为 $\lfloor d^{6/5}\rfloor$。将 $1+b/q$ 写成 $d^{\gamma+o(1)}$，其中 $b$ 是小数位数。把相对范数误差长期保持在某个小于 1 的常数以下所需指数的下确界记为 $\gamma_*$。在文中列明的张量比较与整数交叉构造的前提下，得到
+
+$$
+\sqrt{2}-\frac{7}{5}\ \leq\ \gamma_*\ \leq\ 2-\frac{6\sqrt{2}}{5}.
+$$
+
+The two endpoints are about 0.014214 and 0.302944. The exact exponent remains open. The theoretical error bounds in this paper refer to relative Frobenius norm. The corresponding uniform mean squared loss is the square of that error.
+
+### 混合幂塔
+
+[论文](./%E6%B7%B7%E5%90%88%E5%B9%82%E5%A1%94%E7%9A%84%E4%BB%A3%E6%95%B0%E7%8B%AC%E7%AB%8B%E6%80%A7/Mixed-Power-Towers.pdf)研究由 $e$、$\pi$ 与一组正实代数数构成的有限幂塔。所有幂塔从右向左计算，按表达式区分下标。删掉单层的代数数后，论文在复 Schanuel 命题下给出两个判据。
+
+1. 所有代数底数与附加的常数 1 在有理数域上线性独立。
+2. 所有代数底数乘法独立。
+
+必要性可以直接验证。充分性以及对有限子族全部多项式关系的刻画使用复 Schanuel 命题。文末将 18 个表达式归结到 10 个生成元，说明有理底数怎样造成关系。这两项结论没有配套的 Lean 形式化。
+
+### Multiquadratic composition
+
+[This paper](./Multiquadratic%20composition%20with%20a%20growing%20number%20of%20factors/Multiquadratic-Composition.pdf) asks how many squares of multilinear forms over the complex numbers are needed to represent a product of $k$ sums of $d$ squares. It combines the cited Euclidean price bound and integral crossing constructions with a recursion that splits an odd number of factors into unequal children.
+
+Under the stated inputs, when $k\sqrt{\ln(2k)}=o(\log d)$, the proposed leading term is
+
+$$
+\log s_{\mathbb C}(k,d)=(1+o(1))\sqrt{k}\log d.
+$$
+
+The exact representation and the quantized approximation of its coefficient tensor use different hypotheses. The real-field upper bound and general growth rates remain outside this statement. This paper has no accompanying Lean formalization.
+<!-- research:append -->
+
+<a id="lean"></a>
+## Lean 复核 / Formal verification
+
+[Matching.lean](./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Matching.lean) 是检索论文的配套文件，使用 **Lean 4.33.1**，只依赖自带的 Std。安装 Lean 与 elan 后，可在仓库根目录运行以下命令。
+
+~~~sh
+lean +leanprover/lean4:v4.33.1 "Two-bank retrieval under nearly uniform queries and finite precision/Matching.lean"
+~~~
+
+| 文件中的声明 | 核验内容 |
+|---|---|
+| `Matching.count_formula` | 对各个正颜色指示函数的乘积求和，得到相同颜色且在允许范围内的判定 |
+| `Matching.exact_iff_induced` | 在颜色有界时，指示函数解码在所有保留查询上精确，当且仅当各同色边构成诱导匹配 |
+| `Matching.score_on_edge` | 对任意保留查询，逐地址得分等于目标指示函数 |
+| `Matching.eight_verified` | 内核检查八标签实例的行列度数、颜色范围及保留查询的全部得分 |
+
+The file ends with axiom reports for the main declarations. Running it checks a combinatorial lemma and a finite witness. The large-graph density estimate, limiting arguments, geometric comparison, precision bounds and other manuscripts remain outside the scope of this file.
+
+**一个可手算的检查。** 表中 $(0,0)$ 与 $(3,3)$ 的颜色相同。输入 $(0,3)$ 时，地址 $(3,0)$ 会得 1 分，而 $(0,3)$ 恰好不在保留集合内。对全部 64 个查询计算得分时，32 个保留查询的平方损失均为零，另 32 个查询各有 3 个误报与 1 个漏报。若以概率 $t$ 从全表均匀抽样，其余时候从保留集合均匀抽样，期望损失就是 $2t$。这个计算展示了有限例子的行为，正文另行证明渐近结论。
+<!-- verification:append -->
+
+<a id="sources"></a>
+## 参考资料 / Selected sources
+
+Each manuscript contains its own bibliography. The links below identify the main external inputs, including the verification notes that distinguish individual formal statements from the wider arguments in the papers.
+
+| 主题 | 原始资料 |
+|---|---|
+| 几何价格与整数交叉 | [Euclidean geometry in the asymptotic spectrum of tensors](https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026) |
+| 双误差比较 | [Arithmetic tensor geometry](https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026) |
+| 检索模型和开放问题 | [Feng, arXiv 2612.21913v1](https://arxiv.org/abs/2612.21913v1) · [第 133 页](https://arxiv.org/pdf/2612.21913#page=133) |
+| 图分解 | [Alon, Moitra and Sudakov, JEMS](https://doi.org/10.4171/JEMS/398) |
+| 幂塔 | [Schanuel’s conjecture](https://github.com/openai/math/tree/main/preprints/Schanuels-conjecture-December-11-2026) · [Marques and Sondow](https://arxiv.org/abs/1212.6931) · [Cheng et al.](https://doi.org/10.1016/j.jnt.2008.10.018) · [Mehta](https://kuber.studio/pitower/) |
+| 平方和与交叉分解 | [Sra](https://hexagonmath.org/pdf/2611.01066v1) · [Khoruzhii](https://lemmata.iol.berlin/crossing-decomposition/) · [Pokutta](https://lemmata.iol.berlin/energy-shell-crossings/) · [Rossman and Zhu](https://doi.org/10.4230/LIPIcs.ITCS.2026.113) |
+| 上游形式化范围 | [OpenAI Mathematics](https://github.com/openai/math) · [欧氏张量几何](https://github.com/openai/math/blob/main/lean/docs/379.md) · [算术张量几何与超越数](https://github.com/openai/math/blob/main/lean/docs/382.md) |
+
+<a id="adding"></a>
+## 新增项目 / Adding a project
+
+Use one top-level directory per full paper title. Keep the title, including spaces and capitalization, consistent with the title page. File names inside a directory may be short and stable.
+
+~~~text
+AI4Math/
+├── README.md
+├── <Full title of one paper>/
+│   ├── Paper.pdf
+│   └── Proof.lean
+└── <Full title of another paper>/
+    └── Paper.pdf
+~~~
+
+新增研究可以使用下面的顺序，保留已有目录及链接。
+
+1. 将定稿 PDF 放入同名目录。有实际 Lean 结果时，连同必要的证明文件放入该目录。没有形式化的项目可单独发布论文。
+2. 在目录表追加标题、领域、语言和文件链接。路径中的空格使用 %20，确保链接可以在 GitHub 打开。
+3. 在研究说明中写出问题、关键假设、已经证明的范围和未解决的边界。综述、条件推论、有限计算与一般证明应分别说明。
+4. 有 Lean 文件时，记录工具链版本、依赖、复核命令和主要声明。若证明只覆盖一个引理，说明它在正文中的位置。
+5. 公共仓库保留便于阅读和验证的成果。原始参考文献、排版源文件、临时构建目录、实验日志和个人配置留在独立研究工作区。
+6. 发布前从仓库根目录检查链接与路径，再核对生成的 PDF、作者信息和远端提交。对已有稿件的修订可用 Git 提交记录追溯。
+
+<a id="citation"></a>
+## 反馈与引用 / Feedback and citation
+
+如发现证明遗漏、计算错误、遗漏的先行文献或复现问题，欢迎[提交 Issue](https://github.com/cyx728/AI4Math/issues)。请注明论文标题、章节或定理编号，以及对应的版本。Lean 复现问题请附工具链版本和报错信息。
+
+Cite the authors in the order printed on the title page, the full title, the manuscript date and a permanent link to the relevant revision. For example, the retrieval paper can be cited as follows.
+
+> GPT-6.3 Astra and Yuxiang Chen. *Two-bank retrieval under nearly uniform queries and finite precision*. AI4Math, independent preprint, 22 December 2026. [Manuscript](./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Two-Bank-Retrieval.pdf).
+
+For a stable link, open the file on GitHub and use its commit-specific permalink. A paper's own list of references identifies the sources for the mathematical statements on which it relies.
