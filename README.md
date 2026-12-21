@@ -24,6 +24,7 @@ Each of the first four manuscripts is available in Chinese and English. Refer to
 | 双误差下共享指标的狄利克雷能量<br>Dirichlet energy of shared indices under two errors | 谱几何、算术张量几何 | [中文 · 6 页](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/Shared-Energy-zh.pdf) · [English · 7 pp.](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/Shared-Energy.pdf) | [有限部分](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/SharedEnergy.lean) · [谱估计](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/Spectral.lean) |
 | Ricci 平坦 Kähler 曲面上的局部体积畸变、平行子丛与三次估计（长版）<br>Local volume distortion, parallel subbundles and a cubic estimate on Ricci-flat Kähler surfaces | 复微分几何、几何分析 | [中文 · 13 页](./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Volume-Distortion-ZH.pdf) · [English · 15 pages](./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Volume-Distortion-EN.pdf) | [Lean 4 · 130 模块](./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean) |
 | Ricci 平坦 Kähler 曲面上局部面积畸变的三次估计（短版）<br>A cubic estimate for local area distortion on Ricci-flat Kähler surfaces | 复微分几何、几何分析 | [中文 · 4 页](./A%20cubic%20estimate%20for%20local%20area%20distortion%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Cubic-Estimate-ZH.pdf) · [English · 4 pages](./A%20cubic%20estimate%20for%20local%20area%20distortion%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Cubic-Estimate-EN.pdf) | [Lean 4 · 74 模块](./A%20cubic%20estimate%20for%20local%20area%20distortion%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean) |
+| 因子分解图像层中平移与旋转的最优误差界<br>Sharp error bounds for translations and rotations in factored image layers | 张量分解、图像变换、加权匹配 | [中文 · 7 页](./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/Image-Layers-zh.pdf) · [English · 8 pp.](./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/Image-Layers.pdf) | [完整证明与复核命令](./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/lean/README.md) |
 <!-- catalogue:append -->
 
 **首批稿件署名**　GPT-6.3 Astra 为第一作者，Yuxiang Chen 为通讯作者。四份稿件均为 2026 年 12 月 22 日的 AI 生成研究预印稿，尚未经过同行评审。稿件采用 [Annals of Mathematics 的 LaTeX 文档类](https://ctan.org/pkg/aomart)。页眉中的期刊名称指明排版模板来源，出版状态以各篇的独立预印稿标注为准。
@@ -104,6 +105,14 @@ The cut tests use disjoint off-diagonal positions. A large diagonal error can in
 
 The [long paper](./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Volume-Distortion-EN.pdf) and the [short note](./A%20cubic%20estimate%20for%20local%20area%20distortion%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Cubic-Estimate-EN.pdf) present the same study. For distinct unit classes on a compact connected Kähler surface with vanishing real first Chern class, the cubic estimate gives a geometric upper bound of $24/5$. The sharp scalar coefficient is $6$. The optimal geometric coefficient remains open. The long paper also treats the parallel subbundle criterion and distinguishes two Kummer limits, one with a moving centre and the other with a fixed threshold.
 
+
+### 因子分解图像层中的平移与旋转 / Translations and rotations in factored image layers
+
+[中文](./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/Image-Layers-zh.pdf) · [English](./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/Image-Layers.pdf) · [Lean](./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/lean/) · GPT-6.3 Astra and Yuxiang Chen (corresponding author). Independent AI-generated preprint, 22 December 2026. This draft has not undergone peer review.
+
+在一张 $d\times d$ 图上逐次单独点亮一个像素，统计所有输入在所有输出位置上的平方误差，再除以 $d^2$。若单个线性层只允许 $U(i,j)V(k,\ell)$ 和 $C(i,\ell)D(k,j)$ 这两种乘积，且各乘积逐项非负，总计 $B$ 项，则循环平移的最小相对平方误差恰为 $\max(0,1-B/d^2)$。顺时针旋转九十度只需一个交叉项。若也允许行与行、列与列配对，平移同样只需一项。
+
+The weighted problem with a separate diagonal mask for each product reduces to a maximum weight matching. With signed products the paper proves a row bound and an energy bound. For paired rows and columns, a construction using $s$ disjoint $2\times 2$ blocks and $s$ products of each type attains the minimum total squared error $d^2-4s$ over the entire grid. This optimum assumes that the sum of the squared product norms is at most twice the squared norm of the layer. The unrestricted signed optimum for arbitrary prescribed widths remains open here. These are impulse tests of a linear operator. The estimates do not predict average performance on photographs.
 <!-- research:append -->
 
 <a id="lean"></a>
@@ -154,6 +163,18 @@ lake build
 
 The short package is a subset of the long package. The four audit files cover 691 declaration checks, including definitions. The formal results depend on the stated data. The global Monge–Ampère existence theorem, the full harmonic parametrization, the general-rank geometric argument, the global K3 construction and the analytic degeneration theorem remain outside the Lean verification. See Section 7 of the long paper and Section 2 of the note.
 
+
+### 图像变换 / Factored image layers
+
+[ImageLayers.lean](./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/lean/ImageLayers.lean) 中的 `coordinates` 将两组有限求和与重编号后的模型对应。`layer_optimum` 和 `padded_turn` 给出平移与旋转的比较，`best_matching` 证明加权公式，`Tiles.motion_optimum` 给出能量约束下的最优值。两版论文中的全部数学结论共用一套 Lean 证明。参见[逐项对照表](./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/lean/README.md)与[95 条定理的公理审计](./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/lean/axioms.txt)。
+
+Lean 4.33.1 and Mathlib [0df444a360ea](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474) are pinned. From the repository root, the following commands compile all project sources in an empty temporary directory, audit the declarations and replay the kernel checks.
+
+~~~sh
+cd "Sharp error bounds for translations and rotations in factored image layers/lean"
+lake exe cache get
+python replay.py --fresh
+~~~
 <!-- verification:append -->
 
 <a id="sources"></a>
