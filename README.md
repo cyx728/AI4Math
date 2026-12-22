@@ -73,7 +73,7 @@ The endpoints are approximately 0.014214 and 0.302944. The exact exponent remain
 
 Form finite, right-associated towers from $`e`$, $`\pi`$ and a set of positive real algebraic bases. Index the towers by their expressions and discard the single-letter algebraic entries. **Assuming the complex form of Schanuel’s conjecture**, the remaining family is algebraically independent exactly when both conditions hold.
 
-1. The algebraic bases together with 1 are linearly independent over $`\mathbb Q`$.
+1. The algebraic bases together with 1 are linearly independent over $`ℚ`$.
 2. The algebraic bases are multiplicatively independent.
 
 Necessity follows directly. Sufficiency and the description of all polynomial relations in a finite subfamily use the conjecture. With bases 2 and 3, the paper reduces 18 expressions to 10 generators. The repository contains no Lean proof of these deductions.
@@ -82,10 +82,10 @@ Necessity follows directly. Sufficiency and the description of all polynomial re
 
 ### Multiquadratic composition
 
-Let $`s_{\mathbb C}(k,d)`$ be the least number of squares of multilinear forms over the complex numbers needed to express a product of $`k`$ sums of $`d`$ squares in disjoint variables. The recursion allows unequal branches when $`k`$ is odd. Under the cited Euclidean price bound and integral crossing constructions, if $`k\sqrt{\ln(2k)}=o(\log d)`$, then
+Let $`s_{ℂ}(k,d)`$ be the least number of squares of multilinear forms over the complex numbers needed to express a product of $`k`$ sums of $`d`$ squares in disjoint variables. The recursion allows unequal branches when $`k`$ is odd. Under the cited Euclidean price bound and integral crossing constructions, if $`k\sqrt{\ln(2k)}=o(\log d)`$, then
 
 ```math
-\log s_{\mathbb C}(k,d)=(1+o(1))\sqrt{k}\log d.
+\log\,s_{ℂ}(k,d)=(1+o(1))\sqrt{k}\,\log\,d.
 ```
 
 The quantized approximation of the coefficient tensor additionally uses arithmetic tensor comparison. The result leaves the real upper bound and more general growth rates open. This paper has no accompanying Lean formalization.
@@ -94,10 +94,10 @@ The quantized approximation of the coefficient tensor additionally uses arithmet
 
 ### Dirichlet energy of a shared index
 
-Fix a real orthonormal Dirichlet eigenbasis on a nonempty bounded open set $`\Omega`$. The tensor $`Y`$ shares one index among $`m`$ factors, each using the first $`n`$ modes. Write $`Y=Z+G+E`$ with coefficients of $`Z`$ in $`2^{-b}\mathbb Z`$ and of $`G`$ in $`2^q\mathbb Z`$. Every cut flattening of $`Z`$ has rank at most $`n-k`$. For integers $`m\ge 2`$, $`n\ge 1`$, $`b\ge 0`$, $`q\ge 1`$ and $`0\le k\le n`$, the paper obtains
+Fix a real orthonormal Dirichlet eigenbasis on a nonempty bounded open set $`\Omega`$. The tensor $`Y`$ shares one index among $`m`$ factors, each using the first $`n`$ modes. Write $`Y=Z+G+E`$ with coefficients of $`Z`$ in $`2^{-b}ℤ`$ and of $`G`$ in $`2^qℤ`$. Every cut flattening of $`Z`$ has rank at most $`n-k`$. For integers $`m\ge 2`$, $`n\ge 1`$, $`b\ge 0`$, $`q\ge 1`$ and $`0\le k\le n`$, set $`\theta=\min\left\lbrace 1,(2^{m-1}-1)4^{-b}\right\rbrace`$. The energy in the first variable satisfies
 
 ```math
-\int_{\Omega^m} \lvert\nabla_{x_1}E\rvert^2 \geq \min\left\lbrace 1,(2^{m-1}-1)4^{-b}\right\rbrace\,\sum_{i=1}^{k}\lambda_i(\Omega).
+\int_{\Omega^m} \lvert\nabla_{x_1}E\rvert^2 \geq \theta\,\sum_{i=1}^{k}\lambda_i(\Omega).
 ```
 
 Different cuts test disjoint off-diagonal positions. A large diagonal error can count toward up to $`4^b`$ tests. When $`m\ge 2b+2`$, deleting the lowest $`k`$ modes attains the bound. For $`m=2`$, $`q\le b`$ and $`2k\le n`$, a pairing attains $`4^{-b}\sum_{i=1}^k\lambda_i`$. The Li–Yau inequality gives a volume bound. The intermediate range remains open in general.
@@ -109,10 +109,10 @@ Different cuts test disjoint off-diagonal positions. A large diagonal error can 
 Take two distinct unit Kähler classes on a compact connected Kähler surface with vanishing real first Chern class. Write $`Q(\alpha)`$ for the local score and $`G`$ for the weighted moment of the ordered comparison. Theorem 2.1 in both the [short][pdf-short] and [standard][pdf-long] editions gives
 
 ```math
-(1-Q(\alpha))^3 \leq \frac{24}{5}G, \qquad K_{\mathrm{CY}}\leq \frac{24}{5}<6.
+(1-Q(\alpha))^3 \leq \frac{24}{5}G.
 ```
 
-The scalar problem has sharp coefficient 6. The optimal geometric coefficient remains unknown. The standard edition also describes the extremal scalar distribution, gives a criterion for parallel complex subbundles and distinguishes the moving-centre and fixed-threshold limits on a Kummer surface.
+It follows that $`K_{\mathrm{CY}}\leq \frac{24}{5}<6`$. The scalar problem has sharp coefficient 6. The optimal geometric coefficient remains unknown. The standard edition also describes the extremal scalar distribution, gives a criterion for parallel complex subbundles and distinguishes the moving-centre and fixed-threshold limits on a Kummer surface.
 
 <a id="layers"></a>
 
