@@ -35,113 +35,124 @@ Each study has a standard and a short edition in both languages. The short editi
 - **How much extra precision compensates for a smaller width?** Read §§4–5 of the retrieval paper. The target segments meet at one point. Equation (6) gives a numerical bound and Proposition 5.2 brackets the critical exponent.
 - **Which relations do rational bases force?** Start with the bases 2 and 3 in §4 of the [power tower paper][pdf-towers]. Return to §§2–3 for the two independence conditions and the description of all polynomial relations.
 - **How do seven factors split?** Figure 1 in §4 of the [composition paper][pdf-composition] shows the recursion. Section 1 defines the minimum number of squares. Sections 2–3 treat the quantized coefficient tensor.
-- **What changes when more factors share an eigenmode?** In [Example 3.1][pdf-energy] on $(0,\pi)$, the first two eigenvalues are 1 and 4. The minimum energy is $5/4$ for two factors and $5$ for four. Section 2 explains which errors can count toward several cuts.
-- **Why does the surface estimate improve on the scalar one?** Read Theorem 2.1 of the [short note][pdf-short], then compare §§2–3 of the [long paper][pdf-long]. Sections 4–6 of the latter cover rigidity and the two Kummer limits.
-- **Why can a quarter turn cost less than a shift?** Compare the pairings in Figure 1 of the [image layer paper][pdf-layers]. In Example 1.2, a $32\times32$ grid with 32 terms of each kind gives a minimum relative squared error of $15/16$ for a shift and zero for a quarter turn.
+- **What changes when more factors share an eigenmode?** In [Example 3.1][pdf-energy] on $`(0,\pi)`$, the first two eigenvalues are 1 and 4. The minimum energy is $`5/4`$ for two factors and $`5`$ for four. Section 2 explains which errors can count toward several cuts.
+- **Why does the surface estimate improve on the scalar one?** Read Theorem 2.1 of the [short note][pdf-short], then compare §§2–3 of the [standard edition][pdf-long]. Sections 4–6 of the latter cover rigidity and the two Kummer limits.
+- **Why can a quarter turn cost less than a shift?** Compare the pairings in Figure 1 of the [image layer paper][pdf-layers]. In Example 1.2, a $`32\times32`$ grid with 32 terms of each kind gives a minimum relative squared error of $`15/16`$ for a shift and zero for a quarter turn.
 - **Which geometric constraint changes a wire bound?** Try the [three-site heat path](#heat-cuts), the [fourth disk at the threshold](#radial-star) or the [triangle that leaves a line](#terminal-energy). Each paper separates the geometric optimum from the tensor lower bound.
 
 <a id="research"></a>
 ## Results and assumptions
 
 <a id="guide"></a>
+
 ### The geometric cost of a shared index
 
-Sharing one bit among the vertices of a unit equilateral triangle has geometric cost $3/2$. Putting an independent bit on each edge costs $3$. For a single shared index on a planar point set, the cost is the semiperimeter of its convex hull times the base-two logarithm of the alphabet size.
+Sharing one bit among the vertices of a unit equilateral triangle has geometric cost $`3/2`$. Putting an independent bit on each edge costs $`3`$. For a single shared index on a planar point set, the cost is the semiperimeter of its convex hull times the base-two logarithm of the alphabet size.
 
 The [survey][pdf-guide] explains how this comparison gives lower bounds and how the two error conditions enter the argument. It also traces the inputs used in number theory and overlaps with the papers on retrieval and multiquadratic composition. It has no separate Lean proof.
 
 <a id="retrieval"></a>
+
 ### Two-bank retrieval
 
-A query $(i,j)$ asks for the unit vector at address $(i,j)$. Each bank pairs the four indices in a prescribed way. In a bipartite graph of admissible queries, each colour supplies a crossed channel. If edges of the same colour form an induced matching, the two opposite corners that would cause false positives are absent.
+A query $`(i,j)`$ asks for the unit vector at address $`(i,j)`$. Each bank pairs the four indices in a prescribed way. In a bipartite graph of admissible queries, each colour supplies a crossed channel. If edges of the same colour form an induced matching, the two opposite corners that would cause false positives are absent.
 
-**Query distribution.** For sufficiently large $d=2^n$, the paper constructs a distribution with uniform marginals and largest atom $(1+o(1))/d^2$. It admits exact decoding on its support with $d^{1+o(1)}$ crossed channels. Adding a small uniform component gives every query positive probability while keeping expected loss at most $d^{-2}$. Uniform marginals alone do not imply independence.
+**Query distribution.** For sufficiently large $`d=2^n`$, the paper constructs a distribution with uniform marginals and largest atom $`(1+o(1))/d^2`$. It admits exact decoding on its support with $`d^{1+o(1)}`$ crossed channels. Adding a small uniform component gives every query positive probability while keeping expected loss at most $`d^{-2}`$. Uniform marginals alone do not imply independence.
 
-**Precision.** For independent uniform queries, fix $q=2$ and both widths at $\lfloor d^{6/5}\rfloor$. Write $1+b/q=d^{\gamma+o(1)}$ for $b$ fractional bits. Let $\gamma_{\ast}$ be the infimum of the exponents that keep relative Frobenius error below a fixed constant less than one. Proposition 5.2 uses the tensor comparison hypotheses for the lower bound and the integral crossing construction for the upper bound.
+**Precision.** For independent uniform queries, fix $`q=2`$ and both widths at $`\lfloor d^{6/5}\rfloor`$. Write $`1+b/q=d^{\gamma+o(1)}`$ for $`b`$ fractional bits. Let $`\gamma_{\ast}`$ be the infimum of the exponents that keep relative Frobenius error below a fixed constant less than one. Proposition 5.2 uses the tensor comparison hypotheses for the lower bound and the integral crossing construction for the upper bound.
 
-$$
+```math
 \sqrt{2}-\frac{7}{5} \leq \gamma_{\ast} \leq 2-\frac{6\sqrt{2}}{5}.
-$$
+```
 
 The endpoints are approximately 0.014214 and 0.302944. The exact exponent remains open. Uniform mean squared loss is the square of the relative Frobenius error.
 
 <a id="towers"></a>
+
 ### Mixed power towers
 
-Form finite, right-associated towers from $e$, $\pi$ and a set of positive real algebraic bases. Index the towers by their expressions and discard the single-letter algebraic entries. **Assuming the complex form of Schanuel’s conjecture**, the remaining family is algebraically independent exactly when both conditions hold.
+Form finite, right-associated towers from $`e`$, $`\pi`$ and a set of positive real algebraic bases. Index the towers by their expressions and discard the single-letter algebraic entries. **Assuming the complex form of Schanuel’s conjecture**, the remaining family is algebraically independent exactly when both conditions hold.
 
-1. The algebraic bases together with 1 are linearly independent over $\mathbb Q$.
+1. The algebraic bases together with 1 are linearly independent over $`\mathbb Q`$.
 2. The algebraic bases are multiplicatively independent.
 
 Necessity follows directly. Sufficiency and the description of all polynomial relations in a finite subfamily use the conjecture. With bases 2 and 3, the paper reduces 18 expressions to 10 generators. The repository contains no Lean proof of these deductions.
 
 <a id="composition"></a>
+
 ### Multiquadratic composition
 
-Let $s_{\mathbb C}(k,d)$ be the least number of squares of multilinear forms over the complex numbers needed to express a product of $k$ sums of $d$ squares in disjoint variables. The recursion allows unequal branches when $k$ is odd. Under the cited Euclidean price bound and integral crossing constructions, if $k\sqrt{\ln(2k)}=o(\log d)$, then
+Let $`s_{\mathbb C}(k,d)`$ be the least number of squares of multilinear forms over the complex numbers needed to express a product of $`k`$ sums of $`d`$ squares in disjoint variables. The recursion allows unequal branches when $`k`$ is odd. Under the cited Euclidean price bound and integral crossing constructions, if $`k\sqrt{\ln(2k)}=o(\log d)`$, then
 
-$$
+```math
 \log s_{\mathbb C}(k,d)=(1+o(1))\sqrt{k}\log d.
-$$
+```
 
 The quantized approximation of the coefficient tensor additionally uses arithmetic tensor comparison. The result leaves the real upper bound and more general growth rates open. This paper has no accompanying Lean formalization.
 
 <a id="energy"></a>
+
 ### Dirichlet energy of a shared index
 
-Fix a real orthonormal Dirichlet eigenbasis on a nonempty bounded open set $\Omega$. The tensor $Y$ shares one index among $m$ factors, each using the first $n$ modes. Write $Y=Z+G+E$ with coefficients of $Z$ in $2^{-b}\mathbb Z$ and of $G$ in $2^q\mathbb Z$. Every cut flattening of $Z$ has rank at most $n-k$. For integers $m\ge 2$, $n\ge 1$, $b\ge 0$, $q\ge 1$ and $0\le k\le n$, the paper obtains
+Fix a real orthonormal Dirichlet eigenbasis on a nonempty bounded open set $`\Omega`$. The tensor $`Y`$ shares one index among $`m`$ factors, each using the first $`n`$ modes. Write $`Y=Z+G+E`$ with coefficients of $`Z`$ in $`2^{-b}\mathbb Z`$ and of $`G`$ in $`2^q\mathbb Z`$. Every cut flattening of $`Z`$ has rank at most $`n-k`$. For integers $`m\ge 2`$, $`n\ge 1`$, $`b\ge 0`$, $`q\ge 1`$ and $`0\le k\le n`$, the paper obtains
 
-$$
-\int_{\Omega^m} |\nabla_{x_1}E|^2 \geq \min\{1,(2^{m-1}-1)4^{-b}\}\sum_{i=1}^{k}\lambda_i(\Omega).
-$$
+```math
+\int_{\Omega^m} \lvert\nabla_{x_1}E\rvert^2 \geq \min\left\lbrace 1,(2^{m-1}-1)4^{-b}\right\rbrace\,\sum_{i=1}^{k}\lambda_i(\Omega).
+```
 
-Different cuts test disjoint off-diagonal positions. A large diagonal error can count toward up to $4^b$ tests. When $m\ge 2b+2$, deleting the lowest $k$ modes attains the bound. For $m=2$, $q\le b$ and $2k\le n$, a pairing attains $4^{-b}\sum_{i=1}^k\lambda_i$. The Li–Yau inequality gives a volume bound. The intermediate range remains open in general.
+Different cuts test disjoint off-diagonal positions. A large diagonal error can count toward up to $`4^b`$ tests. When $`m\ge 2b+2`$, deleting the lowest $`k`$ modes attains the bound. For $`m=2`$, $`q\le b`$ and $`2k\le n`$, a pairing attains $`4^{-b}\sum_{i=1}^k\lambda_i`$. The Li–Yau inequality gives a volume bound. The intermediate range remains open in general.
 
 <a id="distortion"></a>
+
 ### Distortion on Ricci-flat Kähler surfaces
 
-Take two distinct unit Kähler classes on a compact connected Kähler surface with vanishing real first Chern class. Write $Q(\alpha)$ for the local score and $G$ for the weighted moment of the ordered comparison. Theorem 2.1 of the [short note][pdf-short] and Theorem 2.1 of the [long paper][pdf-long] give
+Take two distinct unit Kähler classes on a compact connected Kähler surface with vanishing real first Chern class. Write $`Q(\alpha)`$ for the local score and $`G`$ for the weighted moment of the ordered comparison. Theorem 2.1 in both the [short][pdf-short] and [standard][pdf-long] editions gives
 
-$$
+```math
 (1-Q(\alpha))^3 \leq \frac{24}{5}G, \qquad K_{\mathrm{CY}}\leq \frac{24}{5}<6.
-$$
+```
 
-The scalar problem has sharp coefficient 6. The optimal geometric coefficient remains unknown. The long paper also describes the extremal scalar distribution, gives a criterion for parallel complex subbundles and distinguishes the moving-centre and fixed-threshold limits on a Kummer surface.
+The scalar problem has sharp coefficient 6. The optimal geometric coefficient remains unknown. The standard edition also describes the extremal scalar distribution, gives a criterion for parallel complex subbundles and distinguishes the moving-centre and fixed-threshold limits on a Kummer surface.
 
 <a id="layers"></a>
+
 ### Translations and rotations in factored image layers
 
 The [short edition](./Image-Layers%20%282026-12-22%29/Image-Layers_Short_en.pdf) retains all theorems, the example and the main proof steps. The [standard edition][pdf-layers] develops the rounding, projection and tiling arguments in detail. Section 5 of each edition maps the results to the shared Lean proofs.
 
-Light one pixel at a time on a $d\times d$ grid, sum the squared errors over all inputs and output positions, then divide by $d^2$. Suppose a linear layer uses $B$ entrywise nonnegative products of the forms $U(i,j)V(k,\ell)$ and $C(i,\ell)D(k,j)$. The minimum relative squared error for a cyclic translation is $\max(0,1-B/d^2)$. A single crossed term realizes a clockwise quarter turn. Allowing the third pairing, rows with rows and columns with columns, would also make a translation possible in one term.
+Light one pixel at a time on a $`d\times d`$ grid, sum the squared errors over all inputs and output positions, then divide by $`d^2`$. Suppose a linear layer uses $`B`$ entrywise nonnegative products of the forms $`U(i,j)V(k,\ell)`$ and $`C(i,\ell)D(k,j)`$. The minimum relative squared error for a cyclic translation is $`\max(0,1-B/d^2)`$. A single crossed term realizes a clockwise quarter turn. Allowing the third pairing, rows with rows and columns with columns, would also make a translation possible in one term.
 
-With weights and a separate diagonal mask for each product, the minimum loss is the weight left uncovered by a maximum weight matching. For signed terms, the paper gives a row bound and an energy bound. With paired rows and columns and $2s$ terms, assume the sum of squared term norms is at most twice the squared norm of the layer. A construction on $s$ disjoint $2\times2$ blocks uses $s$ terms of each kind and attains the minimum **total** squared error $d^2-4s$.
+With weights and a separate diagonal mask for each product, the minimum loss is the weight left uncovered by a maximum weight matching. For signed terms, the paper gives a row bound and an energy bound. With paired rows and columns and $`2s`$ terms, assume the sum of squared term norms is at most twice the squared norm of the layer. A construction on $`s`$ disjoint $`2\times2`$ blocks uses $`s`$ terms of each kind and attains the minimum **total** squared error $`d^2-4s`$.
 
 The unrestricted signed optimum for arbitrary prescribed widths remains open. These single-pixel tests do not determine average performance on photographs.
+
 ### Three geometric problems for shared indices
 
-The next three studies use Theorem 1.1 of [Arithmetic tensor geometry](https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026) as an external input. Each assumes a dyadic output given by a sum of sitewise images of wire products, an entrywise correction divisible by $2^q$ and a Frobenius residual. Section 3 specifies the joint error threshold. Sharpness refers to the geometric comparison. Attainment by a wire decomposition and priority over prior work are unverified.
+The next three studies use Theorem 1.1 of [Arithmetic tensor geometry](https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026) as an external input. Each assumes a dyadic output given by a sum of sitewise images of wire products, an entrywise correction divisible by $`2^q`$ and a Frobenius residual. Section 3 specifies the joint error threshold. Sharpness refers to the geometric comparison. Attainment by a wire decomposition and priority over prior work are unverified.
 
 <a id="heat-cuts"></a>
+
 ### Heat flow and cut formulas for shared-index prices
 
 The sites of a shared-index tensor evolve by a finite heat equation. Every nontrivial cut must have positive weight. Theorem 1.1 computes the largest price ratio from cut indicators. Theorem 4.1 uses the inverse operator to compute the worst normalized lower estimate after the two errors and the number of summands are charged. On a tree of price edges, Corollary 4.2 needs just one test per edge, even if the heat generator uses a different graph.
 
-On a three-site path with unit jump rates and price weights 1 and 4, the largest ratio rises to $5\sqrt5/9$ and then decays. The open question asks for an efficient inverse calculation on price graphs of bounded treewidth.
+On a three-site path with unit jump rates and price weights 1 and 4, the largest ratio rises to $`5\sqrt{5}/9`$ and then decays. The open question asks for an efficient inverse calculation on price graphs of bounded treewidth.
 
 <a id="radial-star"></a>
+
 ### Radial constraints and shared indices on a star
 
-Place one leaf in each of at least three concentric disks of positive radii. Theorem 1.1 determines the largest hull half-perimeter. A radius contributes a vertex precisely when it exceeds a common threshold. For radii $(1,1,1,s)$ the fourth leaf begins to contribute at $s>1/2$. Proposition 2.2 splits the deficit into angular and radial losses.
+Place one leaf in each of at least three concentric disks of positive radii. Theorem 1.1 determines the largest hull half-perimeter. A radius contributes a vertex precisely when it exceeds a common threshold. For radii $`(1,1,1,s)`$ the fourth leaf begins to contribute at $`s>1/2`$. Proposition 2.2 splits the deficit into angular and radial losses.
 
 Only hub-to-leaf wires are allowed. Corollary 4.1 gives a lower bound on the largest radius-weighted budget among the summands. Proposition 4.2 identifies the first-order diameter correction. Minimizing diameter over cyclic orders for unequal radii without enumeration remains a further question.
 
 <a id="terminal-energy"></a>
+
 ### Three-terminal tensor prices under a Dirichlet energy constraint
 
-On a connected finite graph with positive conductances, mark three terminals and eliminate the other vertices. Order the reduced conductances as $0\le a\le b\le c$ with $b>0$. Theorem 1.1 shows that the optimal placement is collinear exactly when $a\le bc/(b+c)$.
+On a connected finite graph with positive conductances, mark three terminals and eliminate the other vertices. Order the reduced conductances as $`0\le a\le b\le c`$ with $`b>0`$. Theorem 1.1 shows that the optimal placement is collinear exactly when $`a\le bc/(b+c)`$.
 
-Theorem 4.1 optimizes the finite lower estimate for a weighted quadratic wire budget over unit-energy placements. With conductances $(1/4,1,1)$, increasing the diameter penalty ratio from zero to $1/3$ changes the optimal sides at perimeter two from $(1,1/2,1/2)$ to $(4/5,3/5,3/5)$. Four terminals introduce a choice of hull order.
+Theorem 4.1 optimizes the finite lower estimate for a weighted quadratic wire budget over unit-energy placements. With conductances $`(1/4,1,1)`$, increasing the diameter penalty ratio from zero to $`1/3`$ changes the optimal sides at perimeter two from $`(1,1/2,1/2)`$ to $`(4/5,3/5,3/5)`$. Four terminals introduce a choice of hull order.
 
 <!-- research:append -->
 
@@ -151,6 +162,7 @@ Theorem 4.1 optimizes the finite lower estimate for a weighted quadratic wire bu
 The seven studies with formal proofs use **Lean 4.33.1**. The retrieval proof imports only Std. The six Lake projects pin [Mathlib at 0df444a360ea](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474). Install Lean through elan. Start each command block at the repository root.
 
 <a id="lean-retrieval"></a>
+
 ### Two-bank retrieval
 
 ~~~sh
@@ -166,7 +178,7 @@ lean +leanprover/lean4:v4.33.1 "Two-Bank-Retrieval (2026-12-22)/Matching.lean"
 
 The file ends with axiom reports. The graph density estimate, limiting arguments, geometric comparison and precision bounds are proved separately in the paper.
 
-**Check by hand.** In [Table 1 of the survey][pdf-guide], $(0,0)$ and $(3,3)$ share a colour. Query $(0,3)$ would score 1 at address $(3,0)$, but that query is omitted. All 32 retained queries have zero loss. Each of the other 32 has three false positives and one false negative. Sampling uniformly from all 64 queries with probability $t$ and uniformly from the retained set otherwise gives expected loss $2t$.
+**Check by hand.** In [Table 1 of the survey][pdf-guide], $`(0,0)`$ and $`(3,3)`$ share a colour. Query $`(0,3)`$ would score 1 at address $`(3,0)`$, but that query is omitted. All 32 retained queries have zero loss. Each of the other 32 has three false positives and one false negative. Sampling uniformly from all 64 queries with probability $`t`$ and uniformly from the retained set otherwise gives expected loss $`2t`$.
 
 ### Dirichlet energy
 
@@ -192,10 +204,10 @@ lake build
 ~~~
 
 - **Surface estimate.** [Dual09][dual] and [Best09][best] treat the pointwise inequality and the upper bound in the formal comparison class. [EventFormula][event] proves a disjunction for a fixed endpoint. Either the variational formula holds or an associated volume equation has no solution.
-- **Additional results in the long paper.** [UniqueLaw][law] treats the extremal distribution for continuous densities. The parallel complex line criterion in [EventRigidity][rigidity] assumes a compatible torsion-free connection, a parallel complex structure, a closed background, compactness of the family of lengths and adapted leaf coordinates. [BlowDown][blow] treats the local resolution. [BoundaryGap07][gap] uses supplied data for periods, loops, cutoffs and limits.
+- **Additional results in the standard edition.** [UniqueLaw][law] treats the extremal distribution for continuous densities. The parallel complex line criterion in [EventRigidity][rigidity] assumes a compatible torsion-free connection, a parallel complex structure, a closed background, compactness of the family of lengths and adapted leaf coordinates. [BlowDown][blow] treats the local resolution. [BoundaryGap07][gap] uses supplied data for periods, loops, cutoffs and limits.
 - **Axiom audit.** The recorded single-threaded run of [Audit07][a07], [Audit08][a08], [Audit09][a09] and [Audit10][a10] covered 691 `#print axioms` checks, including definitions and theorems. The reported dependencies were confined to `propext`, `Classical.choice` and `Quot.sound`.
 
-The global Monge–Ampère existence theorem, full harmonic parametrization, general-rank geometric argument, global K3 construction and analytic degeneration theorem lie outside these Lean proofs. See [§7 of the long paper][pdf-long] and [§3 of the short note][pdf-short].
+The global Monge–Ampère existence theorem, full harmonic parametrization, general-rank geometric argument, global K3 construction and analytic degeneration theorem lie outside these Lean proofs. See [§7 of the standard edition][pdf-long] and [§3 of the short note][pdf-short].
 
 ### Factored image layers
 
@@ -207,7 +219,8 @@ python replay.py --fresh
 
 The [image layer project](./Image-Layers%20%282026-12-22%29/lean/) requires Python 3.10 or later. The script builds the project in an empty temporary directory, audits all 95 named theorems and replays the kernel checks. See the [statement map][map], [proof entry point][entry] and [recorded audit][audit].
 
-Both editions share proofs of the mathematical results in the paper. The declaration `coordinates` connects the original sums to the reindexed model. The results `layer_optimum` and `padded_turn` cover translations and quarter turns, `best_matching` establishes the weighted formula, and `Tiles.motion_optimum` proves optimality under the energy bound.
+All four editions use the same proofs of the mathematical results. The declaration `coordinates` connects the original sums to the reindexed model. The results `layer_optimum` and `padded_turn` cover translations and quarter turns, `best_matching` establishes the weighted formula, and `Tiles.motion_optimum` proves optimality under the energy bound.
+
 ### Heat flow, radial constraints and three terminals
 
 Run the two Lake commands in each of the following project directories. The three builds check 14 named theorems using the pinned mathlib dependencies. The axiom reports list only `propext`, `Classical.choice` and `Quot.sound`. The external two-error theorem is outside all three projects.
@@ -244,7 +257,7 @@ Each manuscript has its own bibliography. The links below include the main exter
 <a id="adding"></a>
 ## Adding a project
 
-For new projects, join two to five words with hyphens and append the manuscript date in parentheses. Keep the full title on the paper. The shared-index paper illustrates the convention.
+Choose a short name of two to five words joined by hyphens. Use `<Short-Name> (YYYY-MM-DD)` for both the local project and the public directory. Name each PDF `<Short-Name>_<Short|Std>_<en|zh-cn>.pdf`. The shared-index study illustrates the public layout.
 
 ~~~text
 AI4Math/
@@ -266,7 +279,7 @@ AI4Math/
 2. Update [the English catalogue](./README.md#catalogue) and [the Chinese catalogue](./README.zh-CN.md#catalogue). In each, add the title in that language, subject area, all four PDF links and any proof links. Encode spaces and parentheses as `%20`, `%28` and `%29` in paths.
 3. Describe the problem, assumptions, proven results and open cases in both languages. Distinguish surveys, conditional deductions and finite computations from general proofs.
 4. For Lean projects, record the toolchain, dependencies, commands and main declarations. Specify exactly which steps of the paper they cover.
-5. Keep typesetting sources, third-party literature, build directories, experiment logs and private settings in the separate research workspace.
+5. In the local workspace, keep the four independent LaTeX files and matching PDFs together in `paper/<Full original title>/`. Use the original `aomart` class and `aomplain` bibliography style. Keep source files, third-party papers, builds, logs and private settings out of the public repository.
 6. Before publishing, check both language switches, section links and file paths from the repository root. Verify the PDFs and confirm the remote commit after pushing. Git history tracks revisions to each manuscript.
 
 <a id="citation"></a>
