@@ -2,7 +2,7 @@
 
 # AI4Math
 
-AI4Math collects preprints in pure mathematics and theoretical computer science. Each manuscript is available in English and Chinese. The notes below describe the main results, their assumptions and the parts checked in Lean.
+AI4Math collects preprints in pure mathematics and theoretical computer science. Each study offers short and standard editions in English and Chinese. The notes below describe the main results, their assumptions and the parts checked in Lean.
 
 [Catalogue](#catalogue) · [Reading guide](#reading) · [Results and assumptions](#research) · [Lean verification](#lean) · [Sources](#sources) · [Adding a project](#adding) · [Feedback and citation](#citation)
 
@@ -11,17 +11,16 @@ AI4Math collects preprints in pure mathematics and theoretical computer science.
 <a id="catalogue"></a>
 ## Manuscript catalogue
 
-Select a title for the research notes or a page count for the PDF. The shared-index energy and image layer papers each have short and standard editions in both languages. Each study uses the same theorem and equation numbers, references and Lean files across its four editions. Page numbers may differ. The long paper and short note on Kähler surfaces report the same study.
+Each study has a standard and a short edition in both languages. The short edition outlines the results and arguments. The standard edition gives the details and assumptions. Select a title to read the research notes or a page count to open the PDF. Theorem, equation and figure numbers agree where the material overlaps. Pages may differ. All editions of a study share its Lean files when available.
 
 | Manuscript | Area | English PDF | Chinese PDF | Lean |
 |---|---|---|---|---|
-| [Arithmetic tensor geometry and finite-precision retrieval](#guide) | Tensor geometry, finite precision | [10 pp.](./%E7%AE%97%E6%9C%AF%E5%BC%A0%E9%87%8F%E5%87%A0%E4%BD%95%E4%B8%8E%E6%9C%89%E9%99%90%E7%B2%BE%E5%BA%A6%E6%A3%80%E7%B4%A2/ATG-Guide-en.pdf) | [8 pp.](./%E7%AE%97%E6%9C%AF%E5%BC%A0%E9%87%8F%E5%87%A0%E4%BD%95%E4%B8%8E%E6%9C%89%E9%99%90%E7%B2%BE%E5%BA%A6%E6%A3%80%E7%B4%A2/ATG-Guide.pdf) | — |
-| [Two-bank retrieval under nearly uniform queries and finite precision](#retrieval) | Extremal graph theory, tensor factorization | [9 pp.](./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Two-Bank-Retrieval.pdf) | [8 pp.](./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Two-Bank-Retrieval-zh.pdf) | [Decoding lemma](./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Matching.lean) |
-| [Algebraic independence of mixed power towers](#towers) | Transcendence theory, field theory | [6 pp.](./%E6%B7%B7%E5%90%88%E5%B9%82%E5%A1%94%E7%9A%84%E4%BB%A3%E6%95%B0%E7%8B%AC%E7%AB%8B%E6%80%A7/Mixed-Power-Towers-en.pdf) | [5 pp.](./%E6%B7%B7%E5%90%88%E5%B9%82%E5%A1%94%E7%9A%84%E4%BB%A3%E6%95%B0%E7%8B%AC%E7%AB%8B%E6%80%A7/Mixed-Power-Towers.pdf) | — |
-| [Multiquadratic composition with a growing number of factors](#composition) | Quadratic forms, algebraic complexity | [7 pp.](./Multiquadratic%20composition%20with%20a%20growing%20number%20of%20factors/Multiquadratic-Composition.pdf) | [6 pp.](./Multiquadratic%20composition%20with%20a%20growing%20number%20of%20factors/Multiquadratic-Composition-zh.pdf) | — |
+| [Arithmetic tensor geometry and finite-precision retrieval](#guide) | Tensor geometry, finite precision | [Standard · 10 pp.](./ATG-Guide%20%282026-12-22%29/ATG-Guide_Std_en.pdf)<br>[Short · 6 pp.](./ATG-Guide%20%282026-12-22%29/ATG-Guide_Short_en.pdf) | [Standard · 8 pp.](./ATG-Guide%20%282026-12-22%29/ATG-Guide_Std_zh-cn.pdf)<br>[Short · 5 pp.](./ATG-Guide%20%282026-12-22%29/ATG-Guide_Short_zh-cn.pdf) | — |
+| [Two-bank retrieval under nearly uniform queries and finite precision](#retrieval) | Extremal graph theory, tensor factorization | [Standard · 9 pp.](./Two-Bank-Retrieval%20%282026-12-22%29/Two-Bank-Retrieval_Std_en.pdf)<br>[Short · 5 pp.](./Two-Bank-Retrieval%20%282026-12-22%29/Two-Bank-Retrieval_Short_en.pdf) | [Standard · 8 pp.](./Two-Bank-Retrieval%20%282026-12-22%29/Two-Bank-Retrieval_Std_zh-cn.pdf)<br>[Short · 4 pp.](./Two-Bank-Retrieval%20%282026-12-22%29/Two-Bank-Retrieval_Short_zh-cn.pdf) | [Decoding lemma](./Two-Bank-Retrieval%20%282026-12-22%29/Matching.lean) |
+| [Algebraic independence of mixed power towers](#towers) | Transcendence theory, field theory | [Standard · 6 pp.](./Mixed-Power-Towers%20%282026-12-22%29/Mixed-Power-Towers_Std_en.pdf)<br>[Short · 4 pp.](./Mixed-Power-Towers%20%282026-12-22%29/Mixed-Power-Towers_Short_en.pdf) | [Standard · 5 pp.](./Mixed-Power-Towers%20%282026-12-22%29/Mixed-Power-Towers_Std_zh-cn.pdf)<br>[Short · 3 pp.](./Mixed-Power-Towers%20%282026-12-22%29/Mixed-Power-Towers_Short_zh-cn.pdf) | — |
+| [Multiquadratic composition with a growing number of factors](#composition) | Quadratic forms, algebraic complexity | [Standard · 7 pp.](./Multiquadratic-Composition%20%282026-12-22%29/Multiquadratic-Composition_Std_en.pdf)<br>[Short · 4 pp.](./Multiquadratic-Composition%20%282026-12-22%29/Multiquadratic-Composition_Short_en.pdf) | [Standard · 6 pp.](./Multiquadratic-Composition%20%282026-12-22%29/Multiquadratic-Composition_Std_zh-cn.pdf)<br>[Short · 4 pp.](./Multiquadratic-Composition%20%282026-12-22%29/Multiquadratic-Composition_Short_zh-cn.pdf) | — |
 | [Dirichlet energy of shared indices under two errors](#energy) | Spectral geometry, arithmetic tensor geometry | [Standard · 7 pp.](./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Std_en.pdf)<br>[Short · 3 pp.](./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Short_en.pdf) | [Standard · 6 pp.](./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Std_zh-cn.pdf)<br>[Short · 3 pp.](./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Short_zh-cn.pdf) | [Finite bounds](./Shared-Index-Energy%20%282026-12-22%29/SharedEnergy.lean)<br>[Spectral bound](./Shared-Index-Energy%20%282026-12-22%29/Spectral.lean) |
-| [Local volume distortion, parallel subbundles and a cubic estimate on Ricci-flat Kähler surfaces (long paper)](#distortion) | Complex differential geometry, geometric analysis | [15 pp.](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Std_en.pdf) | [13 pp.](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Std_zh-cn.pdf) | [130 modules](./Ricci-Flat-Distortion%20%282026-12-22%29/Lean) |
-| [A cubic estimate for local area distortion on Ricci-flat Kähler surfaces (short note)](#distortion) | Complex differential geometry, geometric analysis | [5 pp.](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Short_en.pdf) | [5 pp.](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Short_zh-cn.pdf) | [130 modules](./Ricci-Flat-Distortion%20%282026-12-22%29/Lean) |
+| [Local volume distortion, parallel subbundles and a cubic estimate on Ricci-flat Kähler surfaces](#distortion)<br>Short title · [A cubic estimate for local area distortion on Ricci-flat Kähler surfaces](#distortion) | Complex differential geometry, geometric analysis | [Standard · 15 pp.](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Std_en.pdf)<br>[Short · 5 pp.](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Short_en.pdf) | [Standard · 13 pp.](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Std_zh-cn.pdf)<br>[Short · 5 pp.](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Short_zh-cn.pdf) | [130 modules](./Ricci-Flat-Distortion%20%282026-12-22%29/Lean) |
 | [Sharp error bounds for translations and rotations in factored image layers](#layers) | Tensor factorization, image transformations, weighted matching | [Standard · 8 pp.](./Image-Layers%20%282026-12-22%29/Image-Layers_Std_en.pdf)<br>[Short · 6 pp.](./Image-Layers%20%282026-12-22%29/Image-Layers_Short_en.pdf) | [Standard · 7 pp.](./Image-Layers%20%282026-12-22%29/Image-Layers_Std_zh-cn.pdf)<br>[Short · 5 pp.](./Image-Layers%20%282026-12-22%29/Image-Layers_Short_zh-cn.pdf) | [Full proofs](./Image-Layers%20%282026-12-22%29/lean/README.md) |
 <!-- catalogue:append -->
 
@@ -120,13 +119,13 @@ The unrestricted signed optimum for arbitrary prescribed widths remains open. Th
 <a id="lean"></a>
 ## Lean verification
 
-All five manuscripts with Lean files use **Lean 4.33.1**. The retrieval proof imports only Std. The three Lake projects pin [Mathlib at 0df444a360ea](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474). Install Lean through elan. Start each command block at the repository root.
+The four studies with formal proofs use **Lean 4.33.1**. The retrieval proof imports only Std. The three Lake projects pin [Mathlib at 0df444a360ea](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474). Install Lean through elan. Start each command block at the repository root.
 
 <a id="lean-retrieval"></a>
 ### Two-bank retrieval
 
 ~~~sh
-lean +leanprover/lean4:v4.33.1 "Two-bank retrieval under nearly uniform queries and finite precision/Matching.lean"
+lean +leanprover/lean4:v4.33.1 "Two-Bank-Retrieval (2026-12-22)/Matching.lean"
 ~~~
 
 | Declaration in [Matching.lean][matching] | What Lean checks |
@@ -220,7 +219,7 @@ AI4Math/
 ~~~
 
 1. Place the English and Chinese short and standard PDFs together. Check the authors, assumptions, numbering, illustrations and bibliography across editions. Include one shared set of Lean files where available.
-2. Update [the English catalogue](./README.md#catalogue) and [the Chinese catalogue](./README.zh-CN.md#catalogue). In each, add the title in that language, subject area, all four PDF links and any proof links. Encode spaces as `%20` in paths.
+2. Update [the English catalogue](./README.md#catalogue) and [the Chinese catalogue](./README.zh-CN.md#catalogue). In each, add the title in that language, subject area, all four PDF links and any proof links. Encode spaces and parentheses as `%20`, `%28` and `%29` in paths.
 3. Describe the problem, assumptions, proven results and open cases in both languages. Distinguish surveys, conditional deductions and finite computations from general proofs.
 4. For Lean projects, record the toolchain, dependencies, commands and main declarations. Specify exactly which steps of the paper they cover.
 5. Keep typesetting sources, third-party literature, build directories, experiment logs and private settings in the separate research workspace.
@@ -231,21 +230,21 @@ AI4Math/
 
 [Open an issue](https://github.com/cyx728/AI4Math/issues) to report a proof gap, calculation error, missing prior work or reproduction problem. Include the title, language, revision and section or theorem number. For Lean, include the toolchain version and error message. Corrections to priority and attribution are welcome.
 
-Cite the authors in title-page order, the full title, manuscript date and a link to the exact revision. The survey and the papers on retrieval, power towers, composition, Dirichlet energy and image layers are dated 22 December 2026. Here is an example for the retrieval paper.
+Cite the authors in title-page order, the full title, edition, language and manuscript date. For a permanent link, open the PDF at the cited commit on GitHub. The example below links to the current standard edition.
 
-> GPT-6.3 Astra and Yuxiang Chen. *Two-bank retrieval under nearly uniform queries and finite precision*. AI4Math, independent preprint, 22 December 2026. [English PDF at revision 8f6f11e][cite].
+> GPT-6.3 Astra and Yuxiang Chen. *Two-bank retrieval under nearly uniform queries and finite precision*. AI4Math, independent preprint, 22 December 2026. [English standard edition][pdf-retrieval].
 
 [Back to the catalogue](#catalogue)
 
-[pdf-guide]: ./%E7%AE%97%E6%9C%AF%E5%BC%A0%E9%87%8F%E5%87%A0%E4%BD%95%E4%B8%8E%E6%9C%89%E9%99%90%E7%B2%BE%E5%BA%A6%E6%A3%80%E7%B4%A2/ATG-Guide-en.pdf
-[pdf-retrieval]: ./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Two-Bank-Retrieval.pdf
-[pdf-towers]: ./%E6%B7%B7%E5%90%88%E5%B9%82%E5%A1%94%E7%9A%84%E4%BB%A3%E6%95%B0%E7%8B%AC%E7%AB%8B%E6%80%A7/Mixed-Power-Towers-en.pdf
-[pdf-composition]: ./Multiquadratic%20composition%20with%20a%20growing%20number%20of%20factors/Multiquadratic-Composition.pdf
+[pdf-guide]: ./ATG-Guide%20%282026-12-22%29/ATG-Guide_Std_en.pdf
+[pdf-retrieval]: ./Two-Bank-Retrieval%20%282026-12-22%29/Two-Bank-Retrieval_Std_en.pdf
+[pdf-towers]: ./Mixed-Power-Towers%20%282026-12-22%29/Mixed-Power-Towers_Std_en.pdf
+[pdf-composition]: ./Multiquadratic-Composition%20%282026-12-22%29/Multiquadratic-Composition_Std_en.pdf
 [pdf-energy]: ./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Std_en.pdf
 [pdf-long]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Std_en.pdf
 [pdf-short]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Short_en.pdf
 [pdf-layers]: ./Image-Layers%20%282026-12-22%29/Image-Layers_Std_en.pdf
-[matching]: ./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Matching.lean
+[matching]: ./Two-Bank-Retrieval%20%282026-12-22%29/Matching.lean
 [finite]: ./Shared-Index-Energy%20%282026-12-22%29/SharedEnergy.lean
 [spectral]: ./Shared-Index-Energy%20%282026-12-22%29/Spectral.lean
 [energy-manifest]: ./Shared-Index-Energy%20%282026-12-22%29/lake-manifest.json
@@ -264,4 +263,3 @@ Cite the authors in title-page order, the full title, manuscript date and a link
 [map]: ./Image-Layers%20%282026-12-22%29/lean/README.md
 [entry]: ./Image-Layers%20%282026-12-22%29/lean/ImageLayers.lean
 [audit]: ./Image-Layers%20%282026-12-22%29/lean/axioms.txt
-[cite]: https://github.com/cyx728/AI4Math/blob/8f6f11ec8390763a2f7b6486b8ccf1184d8a5ceb/Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Two-Bank-Retrieval.pdf

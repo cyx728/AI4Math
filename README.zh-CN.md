@@ -2,7 +2,7 @@
 
 # AI4Math
 
-AI4Math 收录纯数学与理论计算机科学方向的研究预印稿。每份稿件都有中英文全文。下方列出各篇的主要结果、所需假设，以及配套 Lean 证明覆盖的范围。
+AI4Math 收录纯数学与理论计算机科学方向的研究预印稿。每项研究均提供中英文短版和标准版。下方列出各篇的主要结果、所需假设，以及配套 Lean 证明覆盖的范围。
 
 [论文目录](#catalogue) · [阅读路线](#reading) · [研究结果与假设](#research) · [Lean 复核](#lean) · [参考资料](#sources) · [新增项目](#adding) · [反馈与引用](#citation)
 
@@ -11,17 +11,16 @@ AI4Math 收录纯数学与理论计算机科学方向的研究预印稿。每份
 <a id="catalogue"></a>
 ## 论文目录
 
-点击题名可查看研究说明，点击页数可打开对应语言的 PDF。共享指标的狄利克雷能量和图像变换两项研究均提供中英文短版和标准版。每项研究的四版共用定理、公式和引用编号，以及一套 Lean 证明。Kähler 曲面的长版和短版属于同一项研究。
+每项研究都有中文和英文的标准版与短版。短版给出主要结论和推导思路，标准版展开证明与适用条件。点击题名可查看研究说明，点击页数可打开 PDF。两种语言的对应章节沿用相同的定理、公式和图表编号，页码因版本而异。配套 Lean 证明由同一研究的四版共用。
 
 | 论文 | 领域 | 中文 PDF | 英文 PDF | Lean |
 |---|---|---|---|---|
-| [算术张量几何与有限精度检索](#guide) | 张量几何、有限精度计算 | [8 页](./%E7%AE%97%E6%9C%AF%E5%BC%A0%E9%87%8F%E5%87%A0%E4%BD%95%E4%B8%8E%E6%9C%89%E9%99%90%E7%B2%BE%E5%BA%A6%E6%A3%80%E7%B4%A2/ATG-Guide.pdf) | [10 页](./%E7%AE%97%E6%9C%AF%E5%BC%A0%E9%87%8F%E5%87%A0%E4%BD%95%E4%B8%8E%E6%9C%89%E9%99%90%E7%B2%BE%E5%BA%A6%E6%A3%80%E7%B4%A2/ATG-Guide-en.pdf) | — |
-| [近均匀查询与有限精度下的双组检索](#retrieval) | 极值图论、张量分解 | [8 页](./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Two-Bank-Retrieval-zh.pdf) | [9 页](./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Two-Bank-Retrieval.pdf) | [解码引理](./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Matching.lean) |
-| [混合幂塔的代数独立性](#towers) | 超越数论、域论 | [5 页](./%E6%B7%B7%E5%90%88%E5%B9%82%E5%A1%94%E7%9A%84%E4%BB%A3%E6%95%B0%E7%8B%AC%E7%AB%8B%E6%80%A7/Mixed-Power-Towers.pdf) | [6 页](./%E6%B7%B7%E5%90%88%E5%B9%82%E5%A1%94%E7%9A%84%E4%BB%A3%E6%95%B0%E7%8B%AC%E7%AB%8B%E6%80%A7/Mixed-Power-Towers-en.pdf) | — |
-| [因子数增长时的多重二次型合成问题](#composition) | 二次型、代数复杂性 | [6 页](./Multiquadratic%20composition%20with%20a%20growing%20number%20of%20factors/Multiquadratic-Composition-zh.pdf) | [7 页](./Multiquadratic%20composition%20with%20a%20growing%20number%20of%20factors/Multiquadratic-Composition.pdf) | — |
+| [算术张量几何与有限精度检索](#guide) | 张量几何、有限精度计算 | [标准版 · 8 页](./ATG-Guide%20%282026-12-22%29/ATG-Guide_Std_zh-cn.pdf)<br>[短版 · 5 页](./ATG-Guide%20%282026-12-22%29/ATG-Guide_Short_zh-cn.pdf) | [标准版 · 10 页](./ATG-Guide%20%282026-12-22%29/ATG-Guide_Std_en.pdf)<br>[短版 · 6 页](./ATG-Guide%20%282026-12-22%29/ATG-Guide_Short_en.pdf) | — |
+| [近均匀查询与有限精度下的双组检索](#retrieval) | 极值图论、张量分解 | [标准版 · 8 页](./Two-Bank-Retrieval%20%282026-12-22%29/Two-Bank-Retrieval_Std_zh-cn.pdf)<br>[短版 · 4 页](./Two-Bank-Retrieval%20%282026-12-22%29/Two-Bank-Retrieval_Short_zh-cn.pdf) | [标准版 · 9 页](./Two-Bank-Retrieval%20%282026-12-22%29/Two-Bank-Retrieval_Std_en.pdf)<br>[短版 · 5 页](./Two-Bank-Retrieval%20%282026-12-22%29/Two-Bank-Retrieval_Short_en.pdf) | [解码引理](./Two-Bank-Retrieval%20%282026-12-22%29/Matching.lean) |
+| [混合幂塔的代数独立性](#towers) | 超越数论、域论 | [标准版 · 5 页](./Mixed-Power-Towers%20%282026-12-22%29/Mixed-Power-Towers_Std_zh-cn.pdf)<br>[短版 · 3 页](./Mixed-Power-Towers%20%282026-12-22%29/Mixed-Power-Towers_Short_zh-cn.pdf) | [标准版 · 6 页](./Mixed-Power-Towers%20%282026-12-22%29/Mixed-Power-Towers_Std_en.pdf)<br>[短版 · 4 页](./Mixed-Power-Towers%20%282026-12-22%29/Mixed-Power-Towers_Short_en.pdf) | — |
+| [因子数增长时的多重二次型合成问题](#composition) | 二次型、代数复杂性 | [标准版 · 6 页](./Multiquadratic-Composition%20%282026-12-22%29/Multiquadratic-Composition_Std_zh-cn.pdf)<br>[短版 · 4 页](./Multiquadratic-Composition%20%282026-12-22%29/Multiquadratic-Composition_Short_zh-cn.pdf) | [标准版 · 7 页](./Multiquadratic-Composition%20%282026-12-22%29/Multiquadratic-Composition_Std_en.pdf)<br>[短版 · 4 页](./Multiquadratic-Composition%20%282026-12-22%29/Multiquadratic-Composition_Short_en.pdf) | — |
 | [双误差下共享指标的狄利克雷能量](#energy) | 谱几何、算术张量几何 | [标准版 · 6 页](./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Std_zh-cn.pdf)<br>[短版 · 3 页](./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Short_zh-cn.pdf) | [标准版 · 7 页](./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Std_en.pdf)<br>[短版 · 3 页](./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Short_en.pdf) | [有限部分](./Shared-Index-Energy%20%282026-12-22%29/SharedEnergy.lean)<br>[谱估计](./Shared-Index-Energy%20%282026-12-22%29/Spectral.lean) |
-| [Ricci 平坦 Kähler 曲面上的局部体积畸变、平行子丛与三次估计（长版）](#distortion) | 复微分几何、几何分析 | [13 页](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Std_zh-cn.pdf) | [15 页](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Std_en.pdf) | [130 个模块](./Ricci-Flat-Distortion%20%282026-12-22%29/Lean) |
-| [Ricci 平坦 Kähler 曲面上局部面积畸变的三次估计（短版）](#distortion) | 复微分几何、几何分析 | [5 页](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Short_zh-cn.pdf) | [5 页](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Short_en.pdf) | [130 个模块](./Ricci-Flat-Distortion%20%282026-12-22%29/Lean) |
+| [Ricci 平坦 Kähler 曲面上的局部体积畸变、平行子丛与三次估计](#distortion)<br>短版题名为 [Ricci 平坦 Kähler 曲面上局部面积畸变的三次估计](#distortion) | 复微分几何、几何分析 | [标准版 · 13 页](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Std_zh-cn.pdf)<br>[短版 · 5 页](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Short_zh-cn.pdf) | [标准版 · 15 页](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Std_en.pdf)<br>[短版 · 5 页](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Short_en.pdf) | [130 个模块](./Ricci-Flat-Distortion%20%282026-12-22%29/Lean) |
 | [因子分解图像层中平移与旋转的最优误差界](#layers) | 张量分解、图像变换、加权匹配 | [标准版 · 7 页](./Image-Layers%20%282026-12-22%29/Image-Layers_Std_zh-cn.pdf)<br>[短版 · 5 页](./Image-Layers%20%282026-12-22%29/Image-Layers_Short_zh-cn.pdf) | [标准版 · 8 页](./Image-Layers%20%282026-12-22%29/Image-Layers_Std_en.pdf)<br>[短版 · 6 页](./Image-Layers%20%282026-12-22%29/Image-Layers_Short_en.pdf) | [完整证明](./Image-Layers%20%282026-12-22%29/lean/README.md) |
 <!-- catalogue:append -->
 
@@ -120,13 +119,13 @@ $$
 <a id="lean"></a>
 ## Lean 复核
 
-有配套证明的五份稿件都使用 **Lean 4.33.1**。双组检索证明只导入 Lean 自带的 Std。其余三个 Lake 工程均固定使用 [Mathlib 版本 0df444a360ea](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474)。通过 elan 安装 Lean 后，每组命令都从仓库根目录开始执行。
+有配套证明的四项研究均使用 **Lean 4.33.1**。双组检索证明只导入 Lean 自带的 Std。其余三个 Lake 工程均固定使用 [Mathlib 版本 0df444a360ea](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474)。通过 elan 安装 Lean 后，每组命令都从仓库根目录开始执行。
 
 <a id="lean-retrieval"></a>
 ### 双组检索
 
 ~~~sh
-lean +leanprover/lean4:v4.33.1 "Two-bank retrieval under nearly uniform queries and finite precision/Matching.lean"
+lean +leanprover/lean4:v4.33.1 "Two-Bank-Retrieval (2026-12-22)/Matching.lean"
 ~~~
 
 | [Matching.lean][matching] 中的声明 | Lean 核验内容 |
@@ -220,7 +219,7 @@ AI4Math/
 ~~~
 
 1. 将中英文短版与标准版 PDF 放在同一目录中，核对四版的署名、假设、编号、图表和书目。若有配套 Lean 证明，四版共用一份。
-2. 同步更新[英文目录](./README.md#catalogue)和[中文目录](./README.zh-CN.md#catalogue)。各版列出相应语言的题名、研究领域、四版 PDF 及配套证明链接。路径中的空格用 `%20` 表示。
+2. 同步更新[英文目录](./README.md#catalogue)和[中文目录](./README.zh-CN.md#catalogue)。各版列出相应语言的题名、研究领域、四版 PDF 及配套证明链接。路径中的空格、左括号和右括号分别写作 `%20`、`%28` 和 `%29`。
 3. 用中英文说明研究问题、假设、已证明的范围和未解决的情形。明确标注综述、条件推论与有限计算。
 4. 对于 Lean 工程，记录工具链、依赖、复核命令和主要声明，注明每项证明覆盖了论文中的哪些步骤。
 5. 排版源文件、第三方文献、构建目录、实验日志和个人配置留在独立研究工作区。
@@ -231,21 +230,21 @@ AI4Math/
 
 如发现证明遗漏、计算错误、遗漏的先行文献或复现问题，欢迎[提交 Issue](https://github.com/cyx728/AI4Math/issues)。请注明论文题名、语言、版本及章节或定理编号。Lean 复现问题请附工具链版本和报错信息。也欢迎补充关于成果优先权与归属的资料。
 
-引用时请按扉页顺序列出作者，注明论文全名、稿件日期，并链接到对应提交中的文件。导论、双组检索、混合幂塔、多重二次型合成、狄利克雷能量和图像层这六份稿件的日期均为 2026 年 12 月 22 日。以双组检索论文中文版为例。
+引用时请按扉页顺序列出作者，注明完整题名、版本、语言和稿件日期。正式引用时，请使用 GitHub 对应提交中的文件永久链接。下例链接至当前中文标准版。
 
-> GPT-6.3 Astra、Yuxiang Chen，《近均匀查询与有限精度下的双组检索》，AI4Math，独立预印稿，2026 年 12 月 22 日。[版本 8f6f11e 的中文 PDF][cite]。
+> GPT-6.3 Astra、Yuxiang Chen，《近均匀查询与有限精度下的双组检索》，AI4Math，独立预印稿，2026 年 12 月 22 日。[中文标准版][pdf-retrieval]。
 
 [返回论文目录](#catalogue)
 
-[pdf-guide]: ./%E7%AE%97%E6%9C%AF%E5%BC%A0%E9%87%8F%E5%87%A0%E4%BD%95%E4%B8%8E%E6%9C%89%E9%99%90%E7%B2%BE%E5%BA%A6%E6%A3%80%E7%B4%A2/ATG-Guide.pdf
-[pdf-retrieval]: ./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Two-Bank-Retrieval-zh.pdf
-[pdf-towers]: ./%E6%B7%B7%E5%90%88%E5%B9%82%E5%A1%94%E7%9A%84%E4%BB%A3%E6%95%B0%E7%8B%AC%E7%AB%8B%E6%80%A7/Mixed-Power-Towers.pdf
-[pdf-composition]: ./Multiquadratic%20composition%20with%20a%20growing%20number%20of%20factors/Multiquadratic-Composition-zh.pdf
+[pdf-guide]: ./ATG-Guide%20%282026-12-22%29/ATG-Guide_Std_zh-cn.pdf
+[pdf-retrieval]: ./Two-Bank-Retrieval%20%282026-12-22%29/Two-Bank-Retrieval_Std_zh-cn.pdf
+[pdf-towers]: ./Mixed-Power-Towers%20%282026-12-22%29/Mixed-Power-Towers_Std_zh-cn.pdf
+[pdf-composition]: ./Multiquadratic-Composition%20%282026-12-22%29/Multiquadratic-Composition_Std_zh-cn.pdf
 [pdf-energy]: ./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Std_zh-cn.pdf
 [pdf-long]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Std_zh-cn.pdf
 [pdf-short]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Short_zh-cn.pdf
 [pdf-layers]: ./Image-Layers%20%282026-12-22%29/Image-Layers_Std_zh-cn.pdf
-[matching]: ./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Matching.lean
+[matching]: ./Two-Bank-Retrieval%20%282026-12-22%29/Matching.lean
 [finite]: ./Shared-Index-Energy%20%282026-12-22%29/SharedEnergy.lean
 [spectral]: ./Shared-Index-Energy%20%282026-12-22%29/Spectral.lean
 [energy-manifest]: ./Shared-Index-Energy%20%282026-12-22%29/lake-manifest.json
@@ -264,4 +263,3 @@ AI4Math/
 [map]: ./Image-Layers%20%282026-12-22%29/lean/README.md
 [entry]: ./Image-Layers%20%282026-12-22%29/lean/ImageLayers.lean
 [audit]: ./Image-Layers%20%282026-12-22%29/lean/axioms.txt
-[cite]: https://github.com/cyx728/AI4Math/blob/8f6f11ec8390763a2f7b6486b8ccf1184d8a5ceb/Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Two-Bank-Retrieval-zh.pdf
