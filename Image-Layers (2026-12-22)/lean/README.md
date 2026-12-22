@@ -2,9 +2,11 @@
 
 **Sharp error bounds for translations and rotations in factored image layers**
 
-[中文论文](../Image-Layers-zh.pdf) · [English paper](../Image-Layers.pdf) · [Proof entry point](ImageLayers.lean) · [Axiom queries](Audit.lean) · [Checked dependencies and axioms](axioms.txt)
+[中文短版](../Image-Layers_Short_zh-cn.pdf) · [中文标准版](../Image-Layers_Std_zh-cn.pdf) · [Short English edition](../Image-Layers_Short_en.pdf) · [Standard English edition](../Image-Layers_Std_en.pdf)
 
-The two editions share these proofs. The layer has two fixed index pairings and no nonlinear output operation. The loss sums the squared response errors over every single-pixel input and all output locations. The relative squared loss divides by the target energy. All quantities in the proofs are finite sums over the reals.
+[Proof entry point](ImageLayers.lean) · [Axiom queries](Audit.lean) · [Checked dependencies and axioms](axioms.txt)
+
+All four editions share these proofs and the same theorem numbers. The layer has two fixed index pairings and no nonlinear output operation. The loss sums the squared response errors over every single-pixel input and all output locations. The relative squared loss divides by the target energy. All quantities in the proofs are finite sums over the reals.
 
 ## 复核 / Reproduction
 
@@ -27,7 +29,7 @@ lake env leanchecker --fresh -v ImageLayers
 
 ## 论文对应表 / Statement map
 
-All names below are in `ImageLayers`. The last section of each paper gives a shorter index.
+All names below are in `ImageLayers`. The last section of each edition gives a shorter index.
 
 | Paper | Main declarations | What the proof checks |
 |---|---|---|

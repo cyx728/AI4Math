@@ -11,7 +11,7 @@ AI4Math 收录纯数学与理论计算机科学方向的研究预印稿。每份
 <a id="catalogue"></a>
 ## 论文目录
 
-点击题名可查看研究说明，点击页数可打开对应语言的 PDF。共享指标的狄利克雷能量论文提供中英文短版和标准版，四版的定理、公式和引用编号一致，共用一套 Lean 证明。Kähler 曲面的长版和短版属于同一项研究。
+点击题名可查看研究说明，点击页数可打开对应语言的 PDF。共享指标的狄利克雷能量和图像变换两项研究均提供中英文短版和标准版。每项研究的四版共用定理、公式和引用编号，以及一套 Lean 证明。Kähler 曲面的长版和短版属于同一项研究。
 
 | 论文 | 领域 | 中文 PDF | 英文 PDF | Lean |
 |---|---|---|---|---|
@@ -22,7 +22,7 @@ AI4Math 收录纯数学与理论计算机科学方向的研究预印稿。每份
 | [双误差下共享指标的狄利克雷能量](#energy) | 谱几何、算术张量几何 | [标准版 · 6 页](./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Std_zh-cn.pdf)<br>[短版 · 3 页](./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Short_zh-cn.pdf) | [标准版 · 7 页](./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Std_en.pdf)<br>[短版 · 3 页](./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Short_en.pdf) | [有限部分](./Shared-Index-Energy%20%282026-12-22%29/SharedEnergy.lean)<br>[谱估计](./Shared-Index-Energy%20%282026-12-22%29/Spectral.lean) |
 | [Ricci 平坦 Kähler 曲面上的局部体积畸变、平行子丛与三次估计（长版）](#distortion) | 复微分几何、几何分析 | [13 页](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Std_zh-cn.pdf) | [15 页](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Std_en.pdf) | [130 个模块](./Ricci-Flat-Distortion%20%282026-12-22%29/Lean) |
 | [Ricci 平坦 Kähler 曲面上局部面积畸变的三次估计（短版）](#distortion) | 复微分几何、几何分析 | [5 页](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Short_zh-cn.pdf) | [5 页](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Short_en.pdf) | [130 个模块](./Ricci-Flat-Distortion%20%282026-12-22%29/Lean) |
-| [因子分解图像层中平移与旋转的最优误差界](#layers) | 张量分解、图像变换、加权匹配 | [7 页](./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/Image-Layers-zh.pdf) | [8 页](./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/Image-Layers.pdf) | [完整证明](./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/lean/README.md) |
+| [因子分解图像层中平移与旋转的最优误差界](#layers) | 张量分解、图像变换、加权匹配 | [标准版 · 7 页](./Image-Layers%20%282026-12-22%29/Image-Layers_Std_zh-cn.pdf)<br>[短版 · 5 页](./Image-Layers%20%282026-12-22%29/Image-Layers_Short_zh-cn.pdf) | [标准版 · 8 页](./Image-Layers%20%282026-12-22%29/Image-Layers_Std_en.pdf)<br>[短版 · 6 页](./Image-Layers%20%282026-12-22%29/Image-Layers_Short_en.pdf) | [完整证明](./Image-Layers%20%282026-12-22%29/lean/README.md) |
 <!-- catalogue:append -->
 
 <a id="reading"></a>
@@ -108,6 +108,8 @@ $$
 <a id="layers"></a>
 ### 因子分解图像层中的平移与旋转
 
+[短版](./Image-Layers%20%282026-12-22%29/Image-Layers_Short_zh-cn.pdf)保留全部定理、算例和证明要点。[标准版][pdf-layers]详述逐项替换、正交投影和分块最优性证明。两版均可按第 5 节的对照表查阅 Lean 证明。
+
 在 $d\times d$ 的网格上逐次点亮单个像素，把所有输入在全部输出位置上的平方误差相加，再除以 $d^2$。设线性层共有 $B$ 个逐项非负的乘积，每项只能取 $U(i,j)V(k,\ell)$ 或 $C(i,\ell)D(k,j)$ 的形式。循环平移的最小相对平方误差为 $\max(0,1-B/d^2)$。顺时针旋转九十度只需一个交叉项。如果再允许行与行、列与列配对，平移同样只需一项。
 
 在加权问题中，若每个乘积都有单独的对角掩码，最小损失就是最大权匹配未覆盖的总权重。允许乘积项有正有负时，论文给出行切片下界和能量下界。将行与列分别两两配对，使用 $2s$ 项，并假设各项平方范数之和至多为整个图像层平方范数的两倍。在 $s$ 个互不相交的 $2\times2$ 块上构造普通项和交叉项各 $s$ 个，即可达到最小总平方误差 $d^2-4s$。
@@ -170,12 +172,12 @@ lake build
 ### 因子分解图像层
 
 ~~~sh
-cd "Sharp error bounds for translations and rotations in factored image layers/lean"
+cd "Image-Layers (2026-12-22)/lean"
 lake exe cache get
 python replay.py --fresh
 ~~~
 
-[图像层工程](./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/lean/)使用 Python 3.10 或更高版本。脚本在空的临时目录中编译工程，审计全部 95 条具名定理，并重新执行内核检查。可查阅[定理对照表][map]、[证明入口][entry]和[审计记录][audit]。
+[图像层工程](./Image-Layers%20%282026-12-22%29/lean/)使用 Python 3.10 或更高版本。脚本在空的临时目录中编译工程，审计全部 95 条具名定理，并重新执行内核检查。可查阅[定理对照表][map]、[证明入口][entry]和[审计记录][audit]。
 
 两版论文中的数学结论共用一套证明。`coordinates` 将原始求和式与重编号后的模型对应起来。`layer_optimum` 和 `padded_turn` 分别处理平移与旋转九十度，`best_matching` 证明加权公式，`Tiles.motion_optimum` 给出能量约束下的最优值。
 <!-- verification:append -->
@@ -242,7 +244,7 @@ AI4Math/
 [pdf-energy]: ./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Std_zh-cn.pdf
 [pdf-long]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Std_zh-cn.pdf
 [pdf-short]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Short_zh-cn.pdf
-[pdf-layers]: ./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/Image-Layers-zh.pdf
+[pdf-layers]: ./Image-Layers%20%282026-12-22%29/Image-Layers_Std_zh-cn.pdf
 [matching]: ./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Matching.lean
 [finite]: ./Shared-Index-Energy%20%282026-12-22%29/SharedEnergy.lean
 [spectral]: ./Shared-Index-Energy%20%282026-12-22%29/Spectral.lean
@@ -259,7 +261,7 @@ AI4Math/
 [a08]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean/Audit08.lean
 [a09]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean/Audit09.lean
 [a10]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean/Audit10.lean
-[map]: ./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/lean/README.md
-[entry]: ./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/lean/ImageLayers.lean
-[audit]: ./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/lean/axioms.txt
+[map]: ./Image-Layers%20%282026-12-22%29/lean/README.md
+[entry]: ./Image-Layers%20%282026-12-22%29/lean/ImageLayers.lean
+[audit]: ./Image-Layers%20%282026-12-22%29/lean/axioms.txt
 [cite]: https://github.com/cyx728/AI4Math/blob/8f6f11ec8390763a2f7b6486b8ccf1184d8a5ceb/Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Two-Bank-Retrieval-zh.pdf

@@ -11,7 +11,7 @@ AI4Math collects preprints in pure mathematics and theoretical computer science.
 <a id="catalogue"></a>
 ## Manuscript catalogue
 
-Select a title for the research notes or a page count for the PDF. For the shared-index energy paper, choose either the short or standard edition in either language. All four use the same theorem and equation numbers, references and Lean files. Page numbers may differ. The long paper and short note on Kähler surfaces report the same study.
+Select a title for the research notes or a page count for the PDF. The shared-index energy and image layer papers each have short and standard editions in both languages. Each study uses the same theorem and equation numbers, references and Lean files across its four editions. Page numbers may differ. The long paper and short note on Kähler surfaces report the same study.
 
 | Manuscript | Area | English PDF | Chinese PDF | Lean |
 |---|---|---|---|---|
@@ -22,7 +22,7 @@ Select a title for the research notes or a page count for the PDF. For the share
 | [Dirichlet energy of shared indices under two errors](#energy) | Spectral geometry, arithmetic tensor geometry | [Standard · 7 pp.](./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Std_en.pdf)<br>[Short · 3 pp.](./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Short_en.pdf) | [Standard · 6 pp.](./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Std_zh-cn.pdf)<br>[Short · 3 pp.](./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Short_zh-cn.pdf) | [Finite bounds](./Shared-Index-Energy%20%282026-12-22%29/SharedEnergy.lean)<br>[Spectral bound](./Shared-Index-Energy%20%282026-12-22%29/Spectral.lean) |
 | [Local volume distortion, parallel subbundles and a cubic estimate on Ricci-flat Kähler surfaces (long paper)](#distortion) | Complex differential geometry, geometric analysis | [15 pp.](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Std_en.pdf) | [13 pp.](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Std_zh-cn.pdf) | [130 modules](./Ricci-Flat-Distortion%20%282026-12-22%29/Lean) |
 | [A cubic estimate for local area distortion on Ricci-flat Kähler surfaces (short note)](#distortion) | Complex differential geometry, geometric analysis | [5 pp.](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Short_en.pdf) | [5 pp.](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Short_zh-cn.pdf) | [130 modules](./Ricci-Flat-Distortion%20%282026-12-22%29/Lean) |
-| [Sharp error bounds for translations and rotations in factored image layers](#layers) | Tensor factorization, image transformations, weighted matching | [8 pp.](./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/Image-Layers.pdf) | [7 pp.](./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/Image-Layers-zh.pdf) | [Full proofs](./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/lean/README.md) |
+| [Sharp error bounds for translations and rotations in factored image layers](#layers) | Tensor factorization, image transformations, weighted matching | [Standard · 8 pp.](./Image-Layers%20%282026-12-22%29/Image-Layers_Std_en.pdf)<br>[Short · 6 pp.](./Image-Layers%20%282026-12-22%29/Image-Layers_Short_en.pdf) | [Standard · 7 pp.](./Image-Layers%20%282026-12-22%29/Image-Layers_Std_zh-cn.pdf)<br>[Short · 5 pp.](./Image-Layers%20%282026-12-22%29/Image-Layers_Short_zh-cn.pdf) | [Full proofs](./Image-Layers%20%282026-12-22%29/lean/README.md) |
 <!-- catalogue:append -->
 
 <a id="reading"></a>
@@ -108,6 +108,8 @@ The scalar problem has sharp coefficient 6. The optimal geometric coefficient re
 <a id="layers"></a>
 ### Translations and rotations in factored image layers
 
+The [short edition](./Image-Layers%20%282026-12-22%29/Image-Layers_Short_en.pdf) retains all theorems, the example and the main proof steps. The [standard edition][pdf-layers] develops the rounding, projection and tiling arguments in detail. Section 5 of each edition maps the results to the shared Lean proofs.
+
 Light one pixel at a time on a $d\times d$ grid, sum the squared errors over all inputs and output positions, then divide by $d^2$. Suppose a linear layer uses $B$ entrywise nonnegative products of the forms $U(i,j)V(k,\ell)$ and $C(i,\ell)D(k,j)$. The minimum relative squared error for a cyclic translation is $\max(0,1-B/d^2)$. A single crossed term realizes a clockwise quarter turn. Allowing the third pairing, rows with rows and columns with columns, would also make a translation possible in one term.
 
 With weights and a separate diagonal mask for each product, the minimum loss is the weight left uncovered by a maximum weight matching. For signed terms, the paper gives a row bound and an energy bound. With paired rows and columns and $2s$ terms, assume the sum of squared term norms is at most twice the squared norm of the layer. A construction on $s$ disjoint $2\times2$ blocks uses $s$ terms of each kind and attains the minimum **total** squared error $d^2-4s$.
@@ -170,12 +172,12 @@ The global Monge–Ampère existence theorem, full harmonic parametrization, gen
 ### Factored image layers
 
 ~~~sh
-cd "Sharp error bounds for translations and rotations in factored image layers/lean"
+cd "Image-Layers (2026-12-22)/lean"
 lake exe cache get
 python replay.py --fresh
 ~~~
 
-The [image layer project](./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/lean/) requires Python 3.10 or later. The script builds the project in an empty temporary directory, audits all 95 named theorems and replays the kernel checks. See the [statement map][map], [proof entry point][entry] and [recorded audit][audit].
+The [image layer project](./Image-Layers%20%282026-12-22%29/lean/) requires Python 3.10 or later. The script builds the project in an empty temporary directory, audits all 95 named theorems and replays the kernel checks. See the [statement map][map], [proof entry point][entry] and [recorded audit][audit].
 
 Both editions share proofs of the mathematical results in the paper. The declaration `coordinates` connects the original sums to the reindexed model. The results `layer_optimum` and `padded_turn` cover translations and quarter turns, `best_matching` establishes the weighted formula, and `Tiles.motion_optimum` proves optimality under the energy bound.
 <!-- verification:append -->
@@ -242,7 +244,7 @@ Cite the authors in title-page order, the full title, manuscript date and a link
 [pdf-energy]: ./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Std_en.pdf
 [pdf-long]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Std_en.pdf
 [pdf-short]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Short_en.pdf
-[pdf-layers]: ./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/Image-Layers.pdf
+[pdf-layers]: ./Image-Layers%20%282026-12-22%29/Image-Layers_Std_en.pdf
 [matching]: ./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Matching.lean
 [finite]: ./Shared-Index-Energy%20%282026-12-22%29/SharedEnergy.lean
 [spectral]: ./Shared-Index-Energy%20%282026-12-22%29/Spectral.lean
@@ -259,7 +261,7 @@ Cite the authors in title-page order, the full title, manuscript date and a link
 [a08]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean/Audit08.lean
 [a09]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean/Audit09.lean
 [a10]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean/Audit10.lean
-[map]: ./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/lean/README.md
-[entry]: ./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/lean/ImageLayers.lean
-[audit]: ./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/lean/axioms.txt
+[map]: ./Image-Layers%20%282026-12-22%29/lean/README.md
+[entry]: ./Image-Layers%20%282026-12-22%29/lean/ImageLayers.lean
+[audit]: ./Image-Layers%20%282026-12-22%29/lean/axioms.txt
 [cite]: https://github.com/cyx728/AI4Math/blob/8f6f11ec8390763a2f7b6486b8ccf1184d8a5ceb/Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Two-Bank-Retrieval.pdf
