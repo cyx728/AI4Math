@@ -22,6 +22,9 @@ AI4Math 收录纯数学与理论计算机科学方向的研究预印稿。每项
 | [双误差下共享指标的狄利克雷能量](#energy) | 谱几何、算术张量几何 | [标准版 · 6 页](./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Std_zh-cn.pdf)<br>[短版 · 3 页](./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Short_zh-cn.pdf) | [标准版 · 7 页](./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Std_en.pdf)<br>[短版 · 3 页](./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Short_en.pdf) | [有限部分](./Shared-Index-Energy%20%282026-12-22%29/SharedEnergy.lean)<br>[谱估计](./Shared-Index-Energy%20%282026-12-22%29/Spectral.lean) |
 | [Ricci 平坦 Kähler 曲面上的局部体积畸变、平行子丛与三次估计](#distortion)<br>短版题名为 [Ricci 平坦 Kähler 曲面上局部面积畸变的三次估计](#distortion) | 复微分几何、几何分析 | [标准版 · 13 页](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Std_zh-cn.pdf)<br>[短版 · 5 页](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Short_zh-cn.pdf) | [标准版 · 15 页](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Std_en.pdf)<br>[短版 · 5 页](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Short_en.pdf) | [130 个模块](./Ricci-Flat-Distortion%20%282026-12-22%29/Lean) |
 | [因子分解图像层中平移与旋转的最优误差界](#layers) | 张量分解、图像变换、加权匹配 | [标准版 · 7 页](./Image-Layers%20%282026-12-22%29/Image-Layers_Std_zh-cn.pdf)<br>[短版 · 5 页](./Image-Layers%20%282026-12-22%29/Image-Layers_Short_zh-cn.pdf) | [标准版 · 8 页](./Image-Layers%20%282026-12-22%29/Image-Layers_Std_en.pdf)<br>[短版 · 6 页](./Image-Layers%20%282026-12-22%29/Image-Layers_Short_en.pdf) | [完整证明](./Image-Layers%20%282026-12-22%29/lean/README.md) |
+| [热流下共享指标代价的切割公式](#heat-cuts) | 热流、超图全变差 | [标准版 · 5 页](./Heat-Cut-Prices%20%282026-12-22%29/Heat-Cut-Prices_Std_zh-cn.pdf)<br>[短版 · 4 页](./Heat-Cut-Prices%20%282026-12-22%29/Heat-Cut-Prices_Short_zh-cn.pdf) | [标准版 · 6 页](./Heat-Cut-Prices%20%282026-12-22%29/Heat-Cut-Prices_Std_en.pdf)<br>[短版 · 5 页](./Heat-Cut-Prices%20%282026-12-22%29/Heat-Cut-Prices_Short_en.pdf) | [HeatCuts.lean](./Heat-Cut-Prices%20%282026-12-22%29/HeatCuts.lean) |
+| [星形网络的径向约束与共享指标](#radial-star) | 凸几何、支撑函数 | [标准版 · 5 页](./Radial-Star-Prices%20%282026-12-22%29/Radial-Star-Prices_Std_zh-cn.pdf)<br>[短版 · 4 页](./Radial-Star-Prices%20%282026-12-22%29/Radial-Star-Prices_Short_zh-cn.pdf) | [标准版 · 5 页](./Radial-Star-Prices%20%282026-12-22%29/Radial-Star-Prices_Std_en.pdf)<br>[短版 · 4 页](./Radial-Star-Prices%20%282026-12-22%29/Radial-Star-Prices_Short_en.pdf) | [StarAngles.lean](./Radial-Star-Prices%20%282026-12-22%29/StarAngles.lean) |
+| [狄利克雷能量约束下的三端张量代价](#terminal-energy) | 几何分析、电网络 | [标准版 · 5 页](./Three-Terminal-Energy%20%282026-12-22%29/Three-Terminal-Energy_Std_zh-cn.pdf)<br>[短版 · 4 页](./Three-Terminal-Energy%20%282026-12-22%29/Three-Terminal-Energy_Short_zh-cn.pdf) | [标准版 · 6 页](./Three-Terminal-Energy%20%282026-12-22%29/Three-Terminal-Energy_Std_en.pdf)<br>[短版 · 5 页](./Three-Terminal-Energy%20%282026-12-22%29/Three-Terminal-Energy_Short_en.pdf) | [TerminalEnergy.lean](./Three-Terminal-Energy%20%282026-12-22%29/TerminalEnergy.lean) |
 <!-- catalogue:append -->
 
 <a id="reading"></a>
@@ -35,6 +38,7 @@ AI4Math 收录纯数学与理论计算机科学方向的研究预印稿。每项
 - **更多因子共享同一特征模态会怎样？** [狄利克雷能量论文][pdf-energy]的例 3.1 取区间 $(0,\pi)$，前两个特征值为 1 和 4。两个因子共享时最小能量为 $5/4$，四个因子共享时为 $5$。第 2 节解释哪些误差能在多个切割里重复计入。
 - **曲面估计为什么比标量估计更强？** 先看[短版][pdf-short]定理 2.1，再比较[长版][pdf-long]第 2、3 节。长版第 4 至 6 节讨论刚性与 Kummer 曲面上的两种极限。
 - **旋转九十度为什么可能比平移更容易？** 先看[图像层论文][pdf-layers]图 1 中的指标配对。例 1.2 在 $32\times32$ 的网格上使用 32 个普通项和 32 个交叉项，平移的最小相对平方误差为 $15/16$，旋转九十度却能做到零误差。
+- **哪种几何约束会改变线网下界？** 可从[三点路径上的热流](#heat-cuts)、[第四个圆盘的临界半径](#radial-star)或[从共线变为三角形的三端布局](#terminal-energy)入手。各文分别讨论几何极值和张量下界。
 
 <a id="research"></a>
 ## 研究结果与假设
@@ -114,12 +118,37 @@ $$
 在加权问题中，若每个乘积都有单独的对角掩码，最小损失就是最大权匹配未覆盖的总权重。允许乘积项有正有负时，论文给出行切片下界和能量下界。将行与列分别两两配对，使用 $2s$ 项，并假设各项平方范数之和至多为整个图像层平方范数的两倍。在 $s$ 个互不相交的 $2\times2$ 块上构造普通项和交叉项各 $s$ 个，即可达到最小总平方误差 $d^2-4s$。
 
 任意指定两组宽度且取消能量约束时，有符号问题的最优值仍未确定。单像素测试无法推断图像层在自然照片上的平均表现。
+### 共享指标的三个几何问题
+
+以下三篇论文均将[《Arithmetic tensor geometry》](https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026)定理 1.1 作为外部前提。假设二进制有理输出是若干线网经逐站线性映射后的和，允许逐项可被 $2^q$ 整除的校正及另一个按 Frobenius 范数控制的残差。各文第 3 节给出联合误差阈值。文中的最优性针对几何比较。实际分解能否达到相应预算及结论的学术优先权均未确认。
+
+<a id="heat-cuts"></a>
+### 热流下共享指标代价的切割公式
+
+让共享指标的站点按有限热方程移动，要求每个非平凡切割的权重为正。定理 1.1 用切割示性函数求出最大代价比。定理 4.1 将两种误差和求和项数计入下界，通过逆热算子求出归一化后的最坏保证值。若代价图是一棵树，推论 4.2 只需每条边检验一次，扩散生成元可以来自另一张图。
+
+在跳跃率为一、代价权重依次为 1 和 4 的三点路径上，最大代价比先升至 $5\sqrt5/9$，随后下降。下一步可研究一般有界树宽代价图上的逆向公式能否高效求值。
+
+<a id="radial-star"></a>
+### 星形网络的径向约束与共享指标
+
+在至少三个正半径同心圆盘中各取一个叶点。定理 1.1 求出凸包最大半周长，半径严格超过公共阈值的标签恰好提供极值多边形的顶点。当半径为 $(1,1,1,s)$ 时，第四点只在 $s>1/2$ 时开始贡献。命题 2.2 将亏量分解为方向与半径造成的损失。
+
+只允许枢纽与叶点之间接线。推论 4.1 给出各求和项中最大加权预算的下界。命题 4.2 确定直径惩罚的一阶修正。半径不等时，如何不经枚举求出直径最小的循环次序，仍可继续研究。
+
+<a id="terminal-energy"></a>
+### 狄利克雷能量约束下的三端张量代价
+
+在正电导有限连通图中标记三个端点，消去其余顶点。将消元所得电导排为 $0\le a\le b\le c$ 且 $b>0$。定理 1.1 证明，无直径惩罚时，最优布局共线当且仅当 $a\le bc/(b+c)$。
+
+定理 4.1 在单位能量布局中优化线网加权二次预算的有限下界。当电导为 $(1/4,1,1)$ 时，把直径惩罚比从零调至 $1/3$，周长为二的最优三边由 $(1,1/2,1/2)$ 变为 $(4/5,3/5,3/5)$。推广到四个端点时，需要处理凸包次序的变化。
+
 <!-- research:append -->
 
 <a id="lean"></a>
 ## Lean 复核
 
-有配套证明的四项研究均使用 **Lean 4.33.1**。双组检索证明只导入 Lean 自带的 Std。其余三个 Lake 工程均固定使用 [Mathlib 版本 0df444a360ea](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474)。通过 elan 安装 Lean 后，每组命令都从仓库根目录开始执行。
+有配套证明的七项研究均使用 **Lean 4.33.1**。双组检索证明只导入 Lean 自带的 Std。其余六个 Lake 工程均固定使用 [Mathlib 版本 0df444a360ea](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474)。通过 elan 安装 Lean 后，每组命令都从仓库根目录开始执行。
 
 <a id="lean-retrieval"></a>
 ### 双组检索
@@ -179,6 +208,19 @@ python replay.py --fresh
 [图像层工程](./Image-Layers%20%282026-12-22%29/lean/)使用 Python 3.10 或更高版本。脚本在空的临时目录中编译工程，审计全部 95 条具名定理，并重新执行内核检查。可查阅[定理对照表][map]、[证明入口][entry]和[审计记录][audit]。
 
 两版论文中的数学结论共用一套证明。`coordinates` 将原始求和式与重编号后的模型对应起来。`layer_optimum` 和 `padded_turn` 分别处理平移与旋转九十度，`best_matching` 证明加权公式，`Tiles.motion_optimum` 给出能量约束下的最优值。
+### 热流、径向约束与三端布局
+
+在下列三个工程目录中分别执行两条 Lake 命令。三个工程使用固定版本依赖，合计核验 14 条具名定理。公理报告仅列出 `propext`、`Classical.choice` 和 `Quot.sound`。上游双误差定理未在这三个工程中验证。
+
+```sh
+lake exe cache get
+lake --wfail build
+```
+
+- [Heat-Cut-Prices (2026-12-22)](./Heat-Cut-Prices%20%282026-12-22%29/) · [HeatCuts.lean](./Heat-Cut-Prices%20%282026-12-22%29/HeatCuts.lean)　`cut_test` 验证在常数上为零的次线性输出的标量切割判据，包含分层分解。平面投影、热流演化及逆向公式由论文证明。
+- [Radial-Star-Prices (2026-12-22)](./Radial-Star-Prices%20%282026-12-22%29/) · [StarAngles.lean](./Radial-Star-Prices%20%282026-12-22%29/StarAngles.lean)　`optimal` 在给定阈值条件下证明角度分配严格最优，`inactive` 给出单个非活动角的亏量估计。阈值存在性、法向弧、极值实现与一阶变化由论文论证。
+- [Three-Terminal-Energy (2026-12-22)](./Three-Terminal-Energy%20%282026-12-22%29/) · [TerminalEnergy.lean](./Three-Terminal-Energy%20%282026-12-22%29/TerminalEnergy.lean)　`triangle`、`boundary` 和 `collapsed_minimum` 覆盖两种亏量恒等式及共线下界。`capped` 核验给定直径上限的最优性条件，`stationary` 核验多项式化简。图消元、几何实现及求导未形式化。
+
 <!-- verification:append -->
 
 <a id="sources"></a>
@@ -196,6 +238,8 @@ python replay.py --fresh
 | 幂塔 | [Schanuel’s conjecture](https://github.com/openai/math/tree/main/preprints/Schanuels-conjecture-December-11-2026) · [Marques and Sondow](https://arxiv.org/abs/1212.6931) · [Cheng et al.](https://doi.org/10.1016/j.jnt.2008.10.018) · [Mehta](https://kuber.studio/pitower/) |
 | 平方和与交叉分解 | [Sra](https://hexagonmath.org/pdf/2611.01066v1) · [Khoruzhii](https://lemmata.iol.berlin/crossing-decomposition/) · [Pokutta](https://lemmata.iol.berlin/energy-shell-crossings/) · [Rossman and Zhu](https://doi.org/10.4230/LIPIcs.ITCS.2026.113) |
 | 上游形式化范围 | [OpenAI Mathematics](https://github.com/openai/math) · [欧氏张量几何](https://github.com/openai/math/blob/main/lean/docs/379.md) · [算术张量几何与超越数](https://github.com/openai/math/blob/main/lean/docs/382.md) |
+| 超图全变差与振幅 | [Hein et al.](https://arxiv.org/abs/1312.5179) · [Gaubert and Qu](https://arxiv.org/abs/1307.4649) |
+| 多边形稳定性与网络消元 | [Indrei and Nurbekyan](https://arxiv.org/abs/1402.4460) · [Dörfler and Bullo](https://arxiv.org/abs/1102.2950) |
 
 <a id="adding"></a>
 ## 新增项目

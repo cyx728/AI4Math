@@ -22,6 +22,9 @@ Each study has a standard and a short edition in both languages. The short editi
 | [Dirichlet energy of shared indices under two errors](#energy) | Spectral geometry, arithmetic tensor geometry | [Standard · 7 pp.](./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Std_en.pdf)<br>[Short · 3 pp.](./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Short_en.pdf) | [Standard · 6 pp.](./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Std_zh-cn.pdf)<br>[Short · 3 pp.](./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Short_zh-cn.pdf) | [Finite bounds](./Shared-Index-Energy%20%282026-12-22%29/SharedEnergy.lean)<br>[Spectral bound](./Shared-Index-Energy%20%282026-12-22%29/Spectral.lean) |
 | [Local volume distortion, parallel subbundles and a cubic estimate on Ricci-flat Kähler surfaces](#distortion)<br>Short title · [A cubic estimate for local area distortion on Ricci-flat Kähler surfaces](#distortion) | Complex differential geometry, geometric analysis | [Standard · 15 pp.](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Std_en.pdf)<br>[Short · 5 pp.](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Short_en.pdf) | [Standard · 13 pp.](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Std_zh-cn.pdf)<br>[Short · 5 pp.](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Short_zh-cn.pdf) | [130 modules](./Ricci-Flat-Distortion%20%282026-12-22%29/Lean) |
 | [Sharp error bounds for translations and rotations in factored image layers](#layers) | Tensor factorization, image transformations, weighted matching | [Standard · 8 pp.](./Image-Layers%20%282026-12-22%29/Image-Layers_Std_en.pdf)<br>[Short · 6 pp.](./Image-Layers%20%282026-12-22%29/Image-Layers_Short_en.pdf) | [Standard · 7 pp.](./Image-Layers%20%282026-12-22%29/Image-Layers_Std_zh-cn.pdf)<br>[Short · 5 pp.](./Image-Layers%20%282026-12-22%29/Image-Layers_Short_zh-cn.pdf) | [Full proofs](./Image-Layers%20%282026-12-22%29/lean/README.md) |
+| [Heat flow and cut formulas for shared-index prices](#heat-cuts) | Heat flow, hypergraph variation | [Standard · 6 pp.](./Heat-Cut-Prices%20%282026-12-22%29/Heat-Cut-Prices_Std_en.pdf)<br>[Short · 5 pp.](./Heat-Cut-Prices%20%282026-12-22%29/Heat-Cut-Prices_Short_en.pdf) | [Standard · 5 pp.](./Heat-Cut-Prices%20%282026-12-22%29/Heat-Cut-Prices_Std_zh-cn.pdf)<br>[Short · 4 pp.](./Heat-Cut-Prices%20%282026-12-22%29/Heat-Cut-Prices_Short_zh-cn.pdf) | [HeatCuts.lean](./Heat-Cut-Prices%20%282026-12-22%29/HeatCuts.lean) |
+| [Radial constraints and shared indices on a star](#radial-star) | Convex geometry, support functions | [Standard · 5 pp.](./Radial-Star-Prices%20%282026-12-22%29/Radial-Star-Prices_Std_en.pdf)<br>[Short · 4 pp.](./Radial-Star-Prices%20%282026-12-22%29/Radial-Star-Prices_Short_en.pdf) | [Standard · 5 pp.](./Radial-Star-Prices%20%282026-12-22%29/Radial-Star-Prices_Std_zh-cn.pdf)<br>[Short · 4 pp.](./Radial-Star-Prices%20%282026-12-22%29/Radial-Star-Prices_Short_zh-cn.pdf) | [StarAngles.lean](./Radial-Star-Prices%20%282026-12-22%29/StarAngles.lean) |
+| [Three-terminal tensor prices under a Dirichlet energy constraint](#terminal-energy) | Geometric analysis, electrical networks | [Standard · 6 pp.](./Three-Terminal-Energy%20%282026-12-22%29/Three-Terminal-Energy_Std_en.pdf)<br>[Short · 5 pp.](./Three-Terminal-Energy%20%282026-12-22%29/Three-Terminal-Energy_Short_en.pdf) | [Standard · 5 pp.](./Three-Terminal-Energy%20%282026-12-22%29/Three-Terminal-Energy_Std_zh-cn.pdf)<br>[Short · 4 pp.](./Three-Terminal-Energy%20%282026-12-22%29/Three-Terminal-Energy_Short_zh-cn.pdf) | [TerminalEnergy.lean](./Three-Terminal-Energy%20%282026-12-22%29/TerminalEnergy.lean) |
 <!-- catalogue:append -->
 
 <a id="reading"></a>
@@ -35,6 +38,7 @@ Each study has a standard and a short edition in both languages. The short editi
 - **What changes when more factors share an eigenmode?** In [Example 3.1][pdf-energy] on $(0,\pi)$, the first two eigenvalues are 1 and 4. The minimum energy is $5/4$ for two factors and $5$ for four. Section 2 explains which errors can count toward several cuts.
 - **Why does the surface estimate improve on the scalar one?** Read Theorem 2.1 of the [short note][pdf-short], then compare §§2–3 of the [long paper][pdf-long]. Sections 4–6 of the latter cover rigidity and the two Kummer limits.
 - **Why can a quarter turn cost less than a shift?** Compare the pairings in Figure 1 of the [image layer paper][pdf-layers]. In Example 1.2, a $32\times32$ grid with 32 terms of each kind gives a minimum relative squared error of $15/16$ for a shift and zero for a quarter turn.
+- **Which geometric constraint changes a wire bound?** Try the [three-site heat path](#heat-cuts), the [fourth disk at the threshold](#radial-star) or the [triangle that leaves a line](#terminal-energy). Each paper separates the geometric optimum from the tensor lower bound.
 
 <a id="research"></a>
 ## Results and assumptions
@@ -114,12 +118,37 @@ Light one pixel at a time on a $d\times d$ grid, sum the squared errors over all
 With weights and a separate diagonal mask for each product, the minimum loss is the weight left uncovered by a maximum weight matching. For signed terms, the paper gives a row bound and an energy bound. With paired rows and columns and $2s$ terms, assume the sum of squared term norms is at most twice the squared norm of the layer. A construction on $s$ disjoint $2\times2$ blocks uses $s$ terms of each kind and attains the minimum **total** squared error $d^2-4s$.
 
 The unrestricted signed optimum for arbitrary prescribed widths remains open. These single-pixel tests do not determine average performance on photographs.
+### Three geometric problems for shared indices
+
+The next three studies use Theorem 1.1 of [Arithmetic tensor geometry](https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026) as an external input. Each assumes a dyadic output given by a sum of sitewise images of wire products, an entrywise correction divisible by $2^q$ and a Frobenius residual. Section 3 specifies the joint error threshold. Sharpness refers to the geometric comparison. Attainment by a wire decomposition and priority over prior work are unverified.
+
+<a id="heat-cuts"></a>
+### Heat flow and cut formulas for shared-index prices
+
+The sites of a shared-index tensor evolve by a finite heat equation. Every nontrivial cut must have positive weight. Theorem 1.1 computes the largest price ratio from cut indicators. Theorem 4.1 uses the inverse operator to compute the worst normalized lower estimate after the two errors and the number of summands are charged. On a tree of price edges, Corollary 4.2 needs just one test per edge, even if the heat generator uses a different graph.
+
+On a three-site path with unit jump rates and price weights 1 and 4, the largest ratio rises to $5\sqrt5/9$ and then decays. The open question asks for an efficient inverse calculation on price graphs of bounded treewidth.
+
+<a id="radial-star"></a>
+### Radial constraints and shared indices on a star
+
+Place one leaf in each of at least three concentric disks of positive radii. Theorem 1.1 determines the largest hull half-perimeter. A radius contributes a vertex precisely when it exceeds a common threshold. For radii $(1,1,1,s)$ the fourth leaf begins to contribute at $s>1/2$. Proposition 2.2 splits the deficit into angular and radial losses.
+
+Only hub-to-leaf wires are allowed. Corollary 4.1 gives a lower bound on the largest radius-weighted budget among the summands. Proposition 4.2 identifies the first-order diameter correction. Minimizing diameter over cyclic orders for unequal radii without enumeration remains a further question.
+
+<a id="terminal-energy"></a>
+### Three-terminal tensor prices under a Dirichlet energy constraint
+
+On a connected finite graph with positive conductances, mark three terminals and eliminate the other vertices. Order the reduced conductances as $0\le a\le b\le c$ with $b>0$. Theorem 1.1 shows that the optimal placement is collinear exactly when $a\le bc/(b+c)$.
+
+Theorem 4.1 optimizes the finite lower estimate for a weighted quadratic wire budget over unit-energy placements. With conductances $(1/4,1,1)$, increasing the diameter penalty ratio from zero to $1/3$ changes the optimal sides at perimeter two from $(1,1/2,1/2)$ to $(4/5,3/5,3/5)$. Four terminals introduce a choice of hull order.
+
 <!-- research:append -->
 
 <a id="lean"></a>
 ## Lean verification
 
-The four studies with formal proofs use **Lean 4.33.1**. The retrieval proof imports only Std. The three Lake projects pin [Mathlib at 0df444a360ea](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474). Install Lean through elan. Start each command block at the repository root.
+The seven studies with formal proofs use **Lean 4.33.1**. The retrieval proof imports only Std. The six Lake projects pin [Mathlib at 0df444a360ea](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474). Install Lean through elan. Start each command block at the repository root.
 
 <a id="lean-retrieval"></a>
 ### Two-bank retrieval
@@ -179,6 +208,19 @@ python replay.py --fresh
 The [image layer project](./Image-Layers%20%282026-12-22%29/lean/) requires Python 3.10 or later. The script builds the project in an empty temporary directory, audits all 95 named theorems and replays the kernel checks. See the [statement map][map], [proof entry point][entry] and [recorded audit][audit].
 
 Both editions share proofs of the mathematical results in the paper. The declaration `coordinates` connects the original sums to the reindexed model. The results `layer_optimum` and `padded_turn` cover translations and quarter turns, `best_matching` establishes the weighted formula, and `Tiles.motion_optimum` proves optimality under the energy bound.
+### Heat flow, radial constraints and three terminals
+
+Run the two Lake commands in each of the following project directories. The three builds check 14 named theorems using the pinned mathlib dependencies. The axiom reports list only `propext`, `Classical.choice` and `Quot.sound`. The external two-error theorem is outside all three projects.
+
+```sh
+lake exe cache get
+lake --wfail build
+```
+
+- [Heat-Cut-Prices (2026-12-22)](./Heat-Cut-Prices%20%282026-12-22%29/) · [HeatCuts.lean](./Heat-Cut-Prices%20%282026-12-22%29/HeatCuts.lean)　`cut_test` proves the scalar cut criterion for an abstract sublinear output that vanishes on constants. The proof includes the level decomposition. The planar projection, heat evolution and inverse formula are proved in the paper.
+- [Radial-Star-Prices (2026-12-22)](./Radial-Star-Prices%20%282026-12-22%29/) · [StarAngles.lean](./Radial-Star-Prices%20%282026-12-22%29/StarAngles.lean)　`optimal` proves strict angular optimality assuming the threshold equations. `inactive` bounds one inactive angle's loss. Threshold existence, the support arcs, realization and first variation are analytic arguments in the paper.
+- [Three-Terminal-Energy (2026-12-22)](./Three-Terminal-Energy%20%282026-12-22%29/) · [TerminalEnergy.lean](./Three-Terminal-Energy%20%282026-12-22%29/TerminalEnergy.lean)　`triangle`, `boundary` and `collapsed_minimum` cover the deficit identities and the collinear bound. `capped` checks optimality under a diameter cap. `stationary` checks the polynomial simplification. Graph elimination, geometric realization and differentiation are outside Lean.
+
 <!-- verification:append -->
 
 <a id="sources"></a>
@@ -196,6 +238,8 @@ Each manuscript has its own bibliography. The links below include the main exter
 | Power towers | [Schanuel’s conjecture](https://github.com/openai/math/tree/main/preprints/Schanuels-conjecture-December-11-2026) · [Marques and Sondow](https://arxiv.org/abs/1212.6931) · [Cheng et al.](https://doi.org/10.1016/j.jnt.2008.10.018) · [Mehta](https://kuber.studio/pitower/) |
 | Sums of squares and crossing decompositions | [Sra](https://hexagonmath.org/pdf/2611.01066v1) · [Khoruzhii](https://lemmata.iol.berlin/crossing-decomposition/) · [Pokutta](https://lemmata.iol.berlin/energy-shell-crossings/) · [Rossman and Zhu](https://doi.org/10.4230/LIPIcs.ITCS.2026.113) |
 | Scope of upstream formalizations | [OpenAI Mathematics](https://github.com/openai/math) · [Euclidean tensor geometry](https://github.com/openai/math/blob/main/lean/docs/379.md) · [Arithmetic tensor geometry and transcendence](https://github.com/openai/math/blob/main/lean/docs/382.md) |
+| Hypergraph variation and oscillation | [Hein et al.](https://arxiv.org/abs/1312.5179) · [Gaubert and Qu](https://arxiv.org/abs/1307.4649) |
+| Polygonal stability and network reduction | [Indrei and Nurbekyan](https://arxiv.org/abs/1402.4460) · [Dörfler and Bullo](https://arxiv.org/abs/1102.2950) |
 
 <a id="adding"></a>
 ## Adding a project
