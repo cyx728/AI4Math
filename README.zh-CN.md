@@ -20,8 +20,8 @@ AI4Math 收录纯数学与理论计算机科学方向的研究预印稿。每份
 | [混合幂塔的代数独立性](#towers) | 超越数论、域论 | [5 页](./%E6%B7%B7%E5%90%88%E5%B9%82%E5%A1%94%E7%9A%84%E4%BB%A3%E6%95%B0%E7%8B%AC%E7%AB%8B%E6%80%A7/Mixed-Power-Towers.pdf) | [6 页](./%E6%B7%B7%E5%90%88%E5%B9%82%E5%A1%94%E7%9A%84%E4%BB%A3%E6%95%B0%E7%8B%AC%E7%AB%8B%E6%80%A7/Mixed-Power-Towers-en.pdf) | — |
 | [因子数增长时的多重二次型合成问题](#composition) | 二次型、代数复杂性 | [6 页](./Multiquadratic%20composition%20with%20a%20growing%20number%20of%20factors/Multiquadratic-Composition-zh.pdf) | [7 页](./Multiquadratic%20composition%20with%20a%20growing%20number%20of%20factors/Multiquadratic-Composition.pdf) | — |
 | [双误差下共享指标的狄利克雷能量](#energy) | 谱几何、算术张量几何 | [6 页](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/Shared-Energy-zh.pdf) | [7 页](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/Shared-Energy.pdf) | [有限部分](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/SharedEnergy.lean)<br>[谱估计](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/Spectral.lean) |
-| [Ricci 平坦 Kähler 曲面上的局部体积畸变、平行子丛与三次估计（长版）](#distortion) | 复微分几何、几何分析 | [13 页](./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Volume-Distortion-ZH.pdf) | [15 页](./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Volume-Distortion-EN.pdf) | [130 个模块](./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean) |
-| [Ricci 平坦 Kähler 曲面上局部面积畸变的三次估计（短版）](#distortion) | 复微分几何、几何分析 | [4 页](./A%20cubic%20estimate%20for%20local%20area%20distortion%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Cubic-Estimate-ZH.pdf) | [4 页](./A%20cubic%20estimate%20for%20local%20area%20distortion%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Cubic-Estimate-EN.pdf) | [74 个模块](./A%20cubic%20estimate%20for%20local%20area%20distortion%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean) |
+| [Ricci 平坦 Kähler 曲面上的局部体积畸变、平行子丛与三次估计（长版）](#distortion) | 复微分几何、几何分析 | [13 页](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Std_zh-cn.pdf) | [15 页](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Std_en.pdf) | [130 个模块](./Ricci-Flat-Distortion%20%282026-12-22%29/Lean) |
+| [Ricci 平坦 Kähler 曲面上局部面积畸变的三次估计（短版）](#distortion) | 复微分几何、几何分析 | [5 页](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Short_zh-cn.pdf) | [5 页](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Short_en.pdf) | [130 个模块](./Ricci-Flat-Distortion%20%282026-12-22%29/Lean) |
 | [因子分解图像层中平移与旋转的最优误差界](#layers) | 张量分解、图像变换、加权匹配 | [7 页](./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/Image-Layers-zh.pdf) | [8 页](./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/Image-Layers.pdf) | [完整证明](./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/lean/README.md) |
 <!-- catalogue:append -->
 
@@ -34,7 +34,7 @@ AI4Math 收录纯数学与理论计算机科学方向的研究预印稿。每份
 - **有理底数会带来哪些关系？** 从[混合幂塔论文][pdf-towers]第 4 节的底数 2 和 3 入手。再回到第 2、3 节，看两个独立性条件各自的作用，以及怎样刻画全部多项式关系。
 - **七个因子怎样分组？** [多重二次型合成论文][pdf-composition]第 4 节图 1 展示了递归过程。第 1 节定义最少平方项数，第 2、3 节研究量化后的系数张量。
 - **更多因子共享同一特征模态会怎样？** [狄利克雷能量论文][pdf-energy]的例 3.1 取区间 $(0,\pi)$，前两个特征值为 1 和 4。两个因子共享时最小能量为 $5/4$，四个因子共享时为 $5$。第 2 节解释哪些误差能在多个切割里重复计入。
-- **曲面估计为什么比标量估计更强？** 先看[短版][pdf-short]定理 1.1，再比较[长版][pdf-long]第 2、3 节。长版第 4 至 6 节讨论刚性与 Kummer 曲面上的两种极限。
+- **曲面估计为什么比标量估计更强？** 先看[短版][pdf-short]定理 2.1，再比较[长版][pdf-long]第 2、3 节。长版第 4 至 6 节讨论刚性与 Kummer 曲面上的两种极限。
 - **旋转九十度为什么可能比平移更容易？** 先看[图像层论文][pdf-layers]图 1 中的指标配对。例 1.2 在 $32\times32$ 的网格上使用 32 个普通项和 32 个交叉项，平移的最小相对平方误差为 $15/16$，旋转九十度却能做到零误差。
 
 <a id="research"></a>
@@ -97,7 +97,7 @@ $$
 <a id="distortion"></a>
 ### Ricci 平坦 Kähler 曲面上的畸变
 
-在实第一陈类为零的紧致连通 Kähler 曲面上取两个相异的单位 Kähler 类。记局部得分为 $Q(\alpha)$，有序比较的加权矩为 $G$。[短版][pdf-short]定理 1.1 与[长版][pdf-long]定理 2.1 给出
+在实第一陈类为零的紧致连通 Kähler 曲面上取两个相异的单位 Kähler 类。记局部得分为 $Q(\alpha)$，有序比较的加权矩为 $G$。[短版][pdf-short]定理 2.1 与[长版][pdf-long]定理 2.1 给出
 
 $$
 (1-Q(\alpha))^3 \leq \frac{24}{5}G, \qquad K_{\mathrm{CY}}\leq \frac{24}{5}<6.
@@ -118,7 +118,7 @@ $$
 <a id="lean"></a>
 ## Lean 复核
 
-有配套证明的五份稿件都使用 **Lean 4.33.1**。双组检索证明只导入 Lean 自带的 Std。其余四个 Lake 工程均固定使用 [Mathlib 版本 0df444a360ea](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474)。通过 elan 安装 Lean 后，每组命令都从仓库根目录开始执行。
+有配套证明的五份稿件都使用 **Lean 4.33.1**。双组检索证明只导入 Lean 自带的 Std。其余三个 Lake 工程均固定使用 [Mathlib 版本 0df444a360ea](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474)。通过 elan 安装 Lean 后，每组命令都从仓库根目录开始执行。
 
 <a id="lean-retrieval"></a>
 ### 双组检索
@@ -152,12 +152,10 @@ lake --wfail build
 
 ### Ricci 平坦 Kähler 曲面
 
-[长版工程][lean-long]含 130 个 Lean 模块。[短版工程][lean-short]从中抽取曲面估计及其依赖，共 74 个模块。选择下方一个目录，再在该目录中执行三条 Lake 命令。
+中英文标准版与短版共用[同一套 Lean 工程][lean-long]，共 130 个模块。在仓库根目录执行以下命令。
 
 ~~~sh
-cd "A cubic estimate for local area distortion on Ricci-flat Kähler surfaces/Lean"
-# 复核长版时，用下一行的 cd 命令替换上一行
-# cd "Local volume distortion, parallel subbundles and a cubic estimate on Ricci-flat Kähler surfaces/Lean"
+cd "Ricci-Flat-Distortion (2026-12-22)/Lean"
 lake update
 lake exe cache get
 lake build
@@ -167,7 +165,7 @@ lake build
 - **长版中的其他结果。** [UniqueLaw][law] 处理连续密度的极值分布。[EventRigidity][rigidity] 的平行复线判据需要相容无挠联络、平行复结构、闭背景、长度族紧性和适配叶坐标等条件。[BlowDown][blow] 处理局部解消。[BoundaryGap07][gap] 使用给定的周期、回路、截断和极限数据。
 - **公理审计。** 已记录的单线程复核覆盖 [Audit07][a07]、[Audit08][a08]、[Audit09][a09] 和 [Audit10][a10]，共 691 条 `#print axioms` 检查，包含定义和定理。记录中的依赖均在 `propext`、`Classical.choice` 和 `Quot.sound` 范围内。
 
-全局 Monge–Ampère 方程的存在性定理、完整调和参数化、一般秩的几何论证、整体 K3 构造与解析退化定理均在上述 Lean 证明范围之外。详见[长版第 7 节][pdf-long]与[短版第 2 节][pdf-short]。
+全局 Monge–Ampère 方程的存在性定理、完整调和参数化、一般秩的几何论证、整体 K3 构造与解析退化定理均在上述 Lean 证明范围之外。详见[长版第 7 节][pdf-long]与[短版第 3 节][pdf-short]。
 
 ### 因子分解图像层
 
@@ -236,26 +234,25 @@ AI4Math/
 [pdf-towers]: ./%E6%B7%B7%E5%90%88%E5%B9%82%E5%A1%94%E7%9A%84%E4%BB%A3%E6%95%B0%E7%8B%AC%E7%AB%8B%E6%80%A7/Mixed-Power-Towers.pdf
 [pdf-composition]: ./Multiquadratic%20composition%20with%20a%20growing%20number%20of%20factors/Multiquadratic-Composition-zh.pdf
 [pdf-energy]: ./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/Shared-Energy-zh.pdf
-[pdf-long]: ./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Volume-Distortion-ZH.pdf
-[pdf-short]: ./A%20cubic%20estimate%20for%20local%20area%20distortion%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Cubic-Estimate-ZH.pdf
+[pdf-long]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Std_zh-cn.pdf
+[pdf-short]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Short_zh-cn.pdf
 [pdf-layers]: ./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/Image-Layers-zh.pdf
 [matching]: ./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Matching.lean
 [finite]: ./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/SharedEnergy.lean
 [spectral]: ./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/Spectral.lean
 [energy-manifest]: ./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/lake-manifest.json
-[lean-long]: ./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean
-[lean-short]: ./A%20cubic%20estimate%20for%20local%20area%20distortion%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean
-[dual]: ./A%20cubic%20estimate%20for%20local%20area%20distortion%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean/Dual09.lean
-[best]: ./A%20cubic%20estimate%20for%20local%20area%20distortion%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean/Best09.lean
-[event]: ./A%20cubic%20estimate%20for%20local%20area%20distortion%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean/EventFormula.lean
-[law]: ./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean/UniqueLaw.lean
-[rigidity]: ./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean/EventRigidity.lean
-[blow]: ./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean/BlowDown.lean
-[gap]: ./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean/Pending/BoundaryGap07.lean
-[a07]: ./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean/Pending/Audit07.lean
-[a08]: ./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean/Audit08.lean
-[a09]: ./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean/Audit09.lean
-[a10]: ./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean/Audit10.lean
+[lean-long]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean
+[dual]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean/Dual09.lean
+[best]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean/Best09.lean
+[event]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean/EventFormula.lean
+[law]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean/UniqueLaw.lean
+[rigidity]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean/EventRigidity.lean
+[blow]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean/BlowDown.lean
+[gap]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean/Pending/BoundaryGap07.lean
+[a07]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean/Pending/Audit07.lean
+[a08]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean/Audit08.lean
+[a09]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean/Audit09.lean
+[a10]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean/Audit10.lean
 [map]: ./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/lean/README.md
 [entry]: ./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/lean/ImageLayers.lean
 [audit]: ./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/lean/axioms.txt

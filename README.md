@@ -20,8 +20,8 @@ Select a title for the research notes or a page count for the PDF. The two editi
 | [Algebraic independence of mixed power towers](#towers) | Transcendence theory, field theory | [6 pp.](./%E6%B7%B7%E5%90%88%E5%B9%82%E5%A1%94%E7%9A%84%E4%BB%A3%E6%95%B0%E7%8B%AC%E7%AB%8B%E6%80%A7/Mixed-Power-Towers-en.pdf) | [5 pp.](./%E6%B7%B7%E5%90%88%E5%B9%82%E5%A1%94%E7%9A%84%E4%BB%A3%E6%95%B0%E7%8B%AC%E7%AB%8B%E6%80%A7/Mixed-Power-Towers.pdf) | — |
 | [Multiquadratic composition with a growing number of factors](#composition) | Quadratic forms, algebraic complexity | [7 pp.](./Multiquadratic%20composition%20with%20a%20growing%20number%20of%20factors/Multiquadratic-Composition.pdf) | [6 pp.](./Multiquadratic%20composition%20with%20a%20growing%20number%20of%20factors/Multiquadratic-Composition-zh.pdf) | — |
 | [Dirichlet energy of shared indices under two errors](#energy) | Spectral geometry, arithmetic tensor geometry | [7 pp.](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/Shared-Energy.pdf) | [6 pp.](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/Shared-Energy-zh.pdf) | [Finite bounds](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/SharedEnergy.lean)<br>[Spectral bound](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/Spectral.lean) |
-| [Local volume distortion, parallel subbundles and a cubic estimate on Ricci-flat Kähler surfaces (long paper)](#distortion) | Complex differential geometry, geometric analysis | [15 pp.](./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Volume-Distortion-EN.pdf) | [13 pp.](./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Volume-Distortion-ZH.pdf) | [130 modules](./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean) |
-| [A cubic estimate for local area distortion on Ricci-flat Kähler surfaces (short note)](#distortion) | Complex differential geometry, geometric analysis | [4 pp.](./A%20cubic%20estimate%20for%20local%20area%20distortion%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Cubic-Estimate-EN.pdf) | [4 pp.](./A%20cubic%20estimate%20for%20local%20area%20distortion%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Cubic-Estimate-ZH.pdf) | [74 modules](./A%20cubic%20estimate%20for%20local%20area%20distortion%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean) |
+| [Local volume distortion, parallel subbundles and a cubic estimate on Ricci-flat Kähler surfaces (long paper)](#distortion) | Complex differential geometry, geometric analysis | [15 pp.](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Std_en.pdf) | [13 pp.](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Std_zh-cn.pdf) | [130 modules](./Ricci-Flat-Distortion%20%282026-12-22%29/Lean) |
+| [A cubic estimate for local area distortion on Ricci-flat Kähler surfaces (short note)](#distortion) | Complex differential geometry, geometric analysis | [5 pp.](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Short_en.pdf) | [5 pp.](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Short_zh-cn.pdf) | [130 modules](./Ricci-Flat-Distortion%20%282026-12-22%29/Lean) |
 | [Sharp error bounds for translations and rotations in factored image layers](#layers) | Tensor factorization, image transformations, weighted matching | [8 pp.](./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/Image-Layers.pdf) | [7 pp.](./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/Image-Layers-zh.pdf) | [Full proofs](./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/lean/README.md) |
 <!-- catalogue:append -->
 
@@ -34,7 +34,7 @@ Select a title for the research notes or a page count for the PDF. The two editi
 - **Which relations do rational bases force?** Start with the bases 2 and 3 in §4 of the [power tower paper][pdf-towers]. Return to §§2–3 for the two independence conditions and the description of all polynomial relations.
 - **How do seven factors split?** Figure 1 in §4 of the [composition paper][pdf-composition] shows the recursion. Section 1 defines the minimum number of squares. Sections 2–3 treat the quantized coefficient tensor.
 - **What changes when more factors share an eigenmode?** In [Example 3.1][pdf-energy] on $(0,\pi)$, the first two eigenvalues are 1 and 4. The minimum energy is $5/4$ for two factors and $5$ for four. Section 2 explains which errors can count toward several cuts.
-- **Why does the surface estimate improve on the scalar one?** Read Theorem 1.1 of the [short note][pdf-short], then compare §§2–3 of the [long paper][pdf-long]. Sections 4–6 of the latter cover rigidity and the two Kummer limits.
+- **Why does the surface estimate improve on the scalar one?** Read Theorem 2.1 of the [short note][pdf-short], then compare §§2–3 of the [long paper][pdf-long]. Sections 4–6 of the latter cover rigidity and the two Kummer limits.
 - **Why can a quarter turn cost less than a shift?** Compare the pairings in Figure 1 of the [image layer paper][pdf-layers]. In Example 1.2, a $32\times32$ grid with 32 terms of each kind gives a minimum relative squared error of $15/16$ for a shift and zero for a quarter turn.
 
 <a id="research"></a>
@@ -97,7 +97,7 @@ Different cuts test disjoint off-diagonal positions. A large diagonal error can 
 <a id="distortion"></a>
 ### Distortion on Ricci-flat Kähler surfaces
 
-Take two distinct unit Kähler classes on a compact connected Kähler surface with vanishing real first Chern class. Write $Q(\alpha)$ for the local score and $G$ for the weighted moment of the ordered comparison. Theorem 1.1 of the [short note][pdf-short] and Theorem 2.1 of the [long paper][pdf-long] give
+Take two distinct unit Kähler classes on a compact connected Kähler surface with vanishing real first Chern class. Write $Q(\alpha)$ for the local score and $G$ for the weighted moment of the ordered comparison. Theorem 2.1 of the [short note][pdf-short] and Theorem 2.1 of the [long paper][pdf-long] give
 
 $$
 (1-Q(\alpha))^3 \leq \frac{24}{5}G, \qquad K_{\mathrm{CY}}\leq \frac{24}{5}<6.
@@ -118,7 +118,7 @@ The unrestricted signed optimum for arbitrary prescribed widths remains open. Th
 <a id="lean"></a>
 ## Lean verification
 
-All five manuscripts with Lean files use **Lean 4.33.1**. The retrieval proof imports only Std. The four Lake projects pin [Mathlib at 0df444a360ea](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474). Install Lean through elan. Start each command block at the repository root.
+All five manuscripts with Lean files use **Lean 4.33.1**. The retrieval proof imports only Std. The three Lake projects pin [Mathlib at 0df444a360ea](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474). Install Lean through elan. Start each command block at the repository root.
 
 <a id="lean-retrieval"></a>
 ### Two-bank retrieval
@@ -152,12 +152,10 @@ lake --wfail build
 
 ### Ricci-flat Kähler surfaces
 
-The [long paper][lean-long] has 130 Lean modules. The [short note][lean-short] uses a 74-module subset for the surface estimate. Choose one of the two directories below and run the three Lake commands there.
+All four editions share [one Lean project][lean-long] with 130 modules. Run the following commands from the repository root.
 
 ~~~sh
-cd "A cubic estimate for local area distortion on Ricci-flat Kähler surfaces/Lean"
-# For the long paper, replace the preceding cd command with the next one
-# cd "Local volume distortion, parallel subbundles and a cubic estimate on Ricci-flat Kähler surfaces/Lean"
+cd "Ricci-Flat-Distortion (2026-12-22)/Lean"
 lake update
 lake exe cache get
 lake build
@@ -167,7 +165,7 @@ lake build
 - **Additional results in the long paper.** [UniqueLaw][law] treats the extremal distribution for continuous densities. The parallel complex line criterion in [EventRigidity][rigidity] assumes a compatible torsion-free connection, a parallel complex structure, a closed background, compactness of the family of lengths and adapted leaf coordinates. [BlowDown][blow] treats the local resolution. [BoundaryGap07][gap] uses supplied data for periods, loops, cutoffs and limits.
 - **Axiom audit.** The recorded single-threaded run of [Audit07][a07], [Audit08][a08], [Audit09][a09] and [Audit10][a10] covered 691 `#print axioms` checks, including definitions and theorems. The reported dependencies were confined to `propext`, `Classical.choice` and `Quot.sound`.
 
-The global Monge–Ampère existence theorem, full harmonic parametrization, general-rank geometric argument, global K3 construction and analytic degeneration theorem lie outside these Lean proofs. See [§7 of the long paper][pdf-long] and [§2 of the short note][pdf-short].
+The global Monge–Ampère existence theorem, full harmonic parametrization, general-rank geometric argument, global K3 construction and analytic degeneration theorem lie outside these Lean proofs. See [§7 of the long paper][pdf-long] and [§3 of the short note][pdf-short].
 
 ### Factored image layers
 
@@ -236,26 +234,25 @@ Cite the authors in title-page order, the full title, manuscript date and a link
 [pdf-towers]: ./%E6%B7%B7%E5%90%88%E5%B9%82%E5%A1%94%E7%9A%84%E4%BB%A3%E6%95%B0%E7%8B%AC%E7%AB%8B%E6%80%A7/Mixed-Power-Towers-en.pdf
 [pdf-composition]: ./Multiquadratic%20composition%20with%20a%20growing%20number%20of%20factors/Multiquadratic-Composition.pdf
 [pdf-energy]: ./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/Shared-Energy.pdf
-[pdf-long]: ./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Volume-Distortion-EN.pdf
-[pdf-short]: ./A%20cubic%20estimate%20for%20local%20area%20distortion%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Cubic-Estimate-EN.pdf
+[pdf-long]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Std_en.pdf
+[pdf-short]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Short_en.pdf
 [pdf-layers]: ./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/Image-Layers.pdf
 [matching]: ./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Matching.lean
 [finite]: ./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/SharedEnergy.lean
 [spectral]: ./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/Spectral.lean
 [energy-manifest]: ./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/lake-manifest.json
-[lean-long]: ./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean
-[lean-short]: ./A%20cubic%20estimate%20for%20local%20area%20distortion%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean
-[dual]: ./A%20cubic%20estimate%20for%20local%20area%20distortion%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean/Dual09.lean
-[best]: ./A%20cubic%20estimate%20for%20local%20area%20distortion%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean/Best09.lean
-[event]: ./A%20cubic%20estimate%20for%20local%20area%20distortion%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean/EventFormula.lean
-[law]: ./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean/UniqueLaw.lean
-[rigidity]: ./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean/EventRigidity.lean
-[blow]: ./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean/BlowDown.lean
-[gap]: ./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean/Pending/BoundaryGap07.lean
-[a07]: ./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean/Pending/Audit07.lean
-[a08]: ./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean/Audit08.lean
-[a09]: ./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean/Audit09.lean
-[a10]: ./Local%20volume%20distortion%2C%20parallel%20subbundles%20and%20a%20cubic%20estimate%20on%20Ricci-flat%20K%C3%A4hler%20surfaces/Lean/Audit10.lean
+[lean-long]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean
+[dual]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean/Dual09.lean
+[best]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean/Best09.lean
+[event]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean/EventFormula.lean
+[law]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean/UniqueLaw.lean
+[rigidity]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean/EventRigidity.lean
+[blow]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean/BlowDown.lean
+[gap]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean/Pending/BoundaryGap07.lean
+[a07]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean/Pending/Audit07.lean
+[a08]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean/Audit08.lean
+[a09]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean/Audit09.lean
+[a10]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean/Audit10.lean
 [map]: ./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/lean/README.md
 [entry]: ./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/lean/ImageLayers.lean
 [audit]: ./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/lean/axioms.txt
