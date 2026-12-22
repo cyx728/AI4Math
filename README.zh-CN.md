@@ -11,7 +11,7 @@ AI4Math 收录纯数学与理论计算机科学方向的研究预印稿。每份
 <a id="catalogue"></a>
 ## 论文目录
 
-点击题名可查看研究说明，点击页数可打开对应语言的 PDF。两版的定理、公式和图表编号一致，页码可能不同。配套 Lean 证明由两版共用。Kähler 曲面的长版和短版属于同一项研究。
+点击题名可查看研究说明，点击页数可打开对应语言的 PDF。共享指标的狄利克雷能量论文提供中英文短版和标准版，四版的定理、公式和引用编号一致，共用一套 Lean 证明。Kähler 曲面的长版和短版属于同一项研究。
 
 | 论文 | 领域 | 中文 PDF | 英文 PDF | Lean |
 |---|---|---|---|---|
@@ -19,7 +19,7 @@ AI4Math 收录纯数学与理论计算机科学方向的研究预印稿。每份
 | [近均匀查询与有限精度下的双组检索](#retrieval) | 极值图论、张量分解 | [8 页](./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Two-Bank-Retrieval-zh.pdf) | [9 页](./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Two-Bank-Retrieval.pdf) | [解码引理](./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Matching.lean) |
 | [混合幂塔的代数独立性](#towers) | 超越数论、域论 | [5 页](./%E6%B7%B7%E5%90%88%E5%B9%82%E5%A1%94%E7%9A%84%E4%BB%A3%E6%95%B0%E7%8B%AC%E7%AB%8B%E6%80%A7/Mixed-Power-Towers.pdf) | [6 页](./%E6%B7%B7%E5%90%88%E5%B9%82%E5%A1%94%E7%9A%84%E4%BB%A3%E6%95%B0%E7%8B%AC%E7%AB%8B%E6%80%A7/Mixed-Power-Towers-en.pdf) | — |
 | [因子数增长时的多重二次型合成问题](#composition) | 二次型、代数复杂性 | [6 页](./Multiquadratic%20composition%20with%20a%20growing%20number%20of%20factors/Multiquadratic-Composition-zh.pdf) | [7 页](./Multiquadratic%20composition%20with%20a%20growing%20number%20of%20factors/Multiquadratic-Composition.pdf) | — |
-| [双误差下共享指标的狄利克雷能量](#energy) | 谱几何、算术张量几何 | [6 页](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/Shared-Energy-zh.pdf) | [7 页](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/Shared-Energy.pdf) | [有限部分](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/SharedEnergy.lean)<br>[谱估计](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/Spectral.lean) |
+| [双误差下共享指标的狄利克雷能量](#energy) | 谱几何、算术张量几何 | [标准版 · 6 页](./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Std_zh-cn.pdf)<br>[短版 · 3 页](./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Short_zh-cn.pdf) | [标准版 · 7 页](./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Std_en.pdf)<br>[短版 · 3 页](./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Short_en.pdf) | [有限部分](./Shared-Index-Energy%20%282026-12-22%29/SharedEnergy.lean)<br>[谱估计](./Shared-Index-Energy%20%282026-12-22%29/Spectral.lean) |
 | [Ricci 平坦 Kähler 曲面上的局部体积畸变、平行子丛与三次估计（长版）](#distortion) | 复微分几何、几何分析 | [13 页](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Std_zh-cn.pdf) | [15 页](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Std_en.pdf) | [130 个模块](./Ricci-Flat-Distortion%20%282026-12-22%29/Lean) |
 | [Ricci 平坦 Kähler 曲面上局部面积畸变的三次估计（短版）](#distortion) | 复微分几何、几何分析 | [5 页](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Short_zh-cn.pdf) | [5 页](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Short_en.pdf) | [130 个模块](./Ricci-Flat-Distortion%20%282026-12-22%29/Lean) |
 | [因子分解图像层中平移与旋转的最优误差界](#layers) | 张量分解、图像变换、加权匹配 | [7 页](./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/Image-Layers-zh.pdf) | [8 页](./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/Image-Layers.pdf) | [完整证明](./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/lean/README.md) |
@@ -141,14 +141,14 @@ lean +leanprover/lean4:v4.33.1 "Two-bank retrieval under nearly uniform queries 
 ### 狄利克雷能量
 
 ~~~sh
-cd "Dirichlet energy of shared indices under two errors"
+cd "Shared-Index-Energy (2026-12-22)"
 lake exe cache get
 lake --wfail build
 ~~~
 
 - [SharedEnergy.lean][finite] 以系数放大后的方形检验矩阵为对象。`lower`、`saturation`、`wire_minimum` 和 `rigidity` 分别涉及下界、两种可达情形和非对角刚性。
 - [Spectral.lean][spectral] 证明积分比较并将其用于能量下界。`li_yau_transfer` 的假设包括密度上界、可积性、傅里叶质量与能量恒等式以及球积分。
-- 论文另行说明检验矩阵与完整展开的关系、狄利克雷模态的实现、对角项绝对值的刻画和证明常数最优的极限论证。[工程目录](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/)中的两个 Lean 文件均输出公理依赖。依赖包版本见[工程清单][energy-manifest]。
+- 论文另行说明检验矩阵与完整展开的关系、狄利克雷模态的实现、对角项绝对值的刻画和证明常数最优的极限论证。[工程目录](./Shared-Index-Energy%20%282026-12-22%29/)中的两个 Lean 文件均输出公理依赖。依赖包版本见[工程清单][energy-manifest]。
 
 ### Ricci 平坦 Kähler 曲面
 
@@ -199,24 +199,30 @@ python replay.py --fresh
 <a id="adding"></a>
 ## 新增项目
 
-以原论文完整标题作为目录名，保留空格和大小写。补充译本时保留已有文件名。典型的目录结构如下。
+新增项目以二至五个词组成简称，用连字符连接，目录名附括号内的稿件日期。论文保留完整题名。以下为共享指标论文的目录示例。
 
 ~~~text
 AI4Math/
 ├── README.md
 ├── README.zh-CN.md
-└── <论文完整标题>/
-    ├── Paper-en.pdf
-    ├── Paper-zh.pdf
-    └── Proof.lean
+└── Shared-Index-Energy (2026-12-22)/
+    ├── Shared-Index-Energy_Short_en.pdf
+    ├── Shared-Index-Energy_Short_zh-cn.pdf
+    ├── Shared-Index-Energy_Std_en.pdf
+    ├── Shared-Index-Energy_Std_zh-cn.pdf
+    ├── SharedEnergy.lean
+    ├── Spectral.lean
+    ├── lake-manifest.json
+    ├── lakefile.toml
+    └── lean-toolchain
 ~~~
 
-1. 将完整的中英文 PDF 放在同一目录中，核对两版的署名、假设、编号、图表和书目。若有配套 Lean 证明，两版共用一份。
-2. 同步更新[英文目录](./README.md#catalogue)和[中文目录](./README.zh-CN.md#catalogue)。各版列出相应语言的题名、研究领域、两版 PDF 及配套证明链接。路径中的空格用 `%20` 表示。
+1. 将中英文短版与标准版 PDF 放在同一目录中，核对四版的署名、假设、编号、图表和书目。若有配套 Lean 证明，四版共用一份。
+2. 同步更新[英文目录](./README.md#catalogue)和[中文目录](./README.zh-CN.md#catalogue)。各版列出相应语言的题名、研究领域、四版 PDF 及配套证明链接。路径中的空格用 `%20` 表示。
 3. 用中英文说明研究问题、假设、已证明的范围和未解决的情形。明确标注综述、条件推论与有限计算。
 4. 对于 Lean 工程，记录工具链、依赖、复核命令和主要声明，注明每项证明覆盖了论文中的哪些步骤。
 5. 排版源文件、第三方文献、构建目录、实验日志和个人配置留在独立研究工作区。
-6. 发布前从仓库根目录检查双向语言切换、章节跳转和文件路径，核对两版 PDF。推送后确认远端提交，已有稿件的修订可通过 Git 历史追溯。
+6. 发布前从仓库根目录检查双向语言切换、章节跳转和文件路径，核对四版 PDF。推送后确认远端提交，已有稿件的修订可通过 Git 历史追溯。
 
 <a id="citation"></a>
 ## 反馈与引用
@@ -233,14 +239,14 @@ AI4Math/
 [pdf-retrieval]: ./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Two-Bank-Retrieval-zh.pdf
 [pdf-towers]: ./%E6%B7%B7%E5%90%88%E5%B9%82%E5%A1%94%E7%9A%84%E4%BB%A3%E6%95%B0%E7%8B%AC%E7%AB%8B%E6%80%A7/Mixed-Power-Towers.pdf
 [pdf-composition]: ./Multiquadratic%20composition%20with%20a%20growing%20number%20of%20factors/Multiquadratic-Composition-zh.pdf
-[pdf-energy]: ./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/Shared-Energy-zh.pdf
+[pdf-energy]: ./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Std_zh-cn.pdf
 [pdf-long]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Std_zh-cn.pdf
 [pdf-short]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Short_zh-cn.pdf
 [pdf-layers]: ./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/Image-Layers-zh.pdf
 [matching]: ./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Matching.lean
-[finite]: ./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/SharedEnergy.lean
-[spectral]: ./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/Spectral.lean
-[energy-manifest]: ./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/lake-manifest.json
+[finite]: ./Shared-Index-Energy%20%282026-12-22%29/SharedEnergy.lean
+[spectral]: ./Shared-Index-Energy%20%282026-12-22%29/Spectral.lean
+[energy-manifest]: ./Shared-Index-Energy%20%282026-12-22%29/lake-manifest.json
 [lean-long]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean
 [dual]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean/Dual09.lean
 [best]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean/Best09.lean

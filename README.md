@@ -11,7 +11,7 @@ AI4Math collects preprints in pure mathematics and theoretical computer science.
 <a id="catalogue"></a>
 ## Manuscript catalogue
 
-Select a title for the research notes or a page count for the PDF. The two editions share theorem, equation, figure and table numbers, as well as any Lean proofs. Page numbers may differ. The long paper and short note on Kähler surfaces report the same study.
+Select a title for the research notes or a page count for the PDF. For the shared-index energy paper, choose either the short or standard edition in either language. All four use the same theorem and equation numbers, references and Lean files. Page numbers may differ. The long paper and short note on Kähler surfaces report the same study.
 
 | Manuscript | Area | English PDF | Chinese PDF | Lean |
 |---|---|---|---|---|
@@ -19,7 +19,7 @@ Select a title for the research notes or a page count for the PDF. The two editi
 | [Two-bank retrieval under nearly uniform queries and finite precision](#retrieval) | Extremal graph theory, tensor factorization | [9 pp.](./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Two-Bank-Retrieval.pdf) | [8 pp.](./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Two-Bank-Retrieval-zh.pdf) | [Decoding lemma](./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Matching.lean) |
 | [Algebraic independence of mixed power towers](#towers) | Transcendence theory, field theory | [6 pp.](./%E6%B7%B7%E5%90%88%E5%B9%82%E5%A1%94%E7%9A%84%E4%BB%A3%E6%95%B0%E7%8B%AC%E7%AB%8B%E6%80%A7/Mixed-Power-Towers-en.pdf) | [5 pp.](./%E6%B7%B7%E5%90%88%E5%B9%82%E5%A1%94%E7%9A%84%E4%BB%A3%E6%95%B0%E7%8B%AC%E7%AB%8B%E6%80%A7/Mixed-Power-Towers.pdf) | — |
 | [Multiquadratic composition with a growing number of factors](#composition) | Quadratic forms, algebraic complexity | [7 pp.](./Multiquadratic%20composition%20with%20a%20growing%20number%20of%20factors/Multiquadratic-Composition.pdf) | [6 pp.](./Multiquadratic%20composition%20with%20a%20growing%20number%20of%20factors/Multiquadratic-Composition-zh.pdf) | — |
-| [Dirichlet energy of shared indices under two errors](#energy) | Spectral geometry, arithmetic tensor geometry | [7 pp.](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/Shared-Energy.pdf) | [6 pp.](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/Shared-Energy-zh.pdf) | [Finite bounds](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/SharedEnergy.lean)<br>[Spectral bound](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/Spectral.lean) |
+| [Dirichlet energy of shared indices under two errors](#energy) | Spectral geometry, arithmetic tensor geometry | [Standard · 7 pp.](./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Std_en.pdf)<br>[Short · 3 pp.](./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Short_en.pdf) | [Standard · 6 pp.](./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Std_zh-cn.pdf)<br>[Short · 3 pp.](./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Short_zh-cn.pdf) | [Finite bounds](./Shared-Index-Energy%20%282026-12-22%29/SharedEnergy.lean)<br>[Spectral bound](./Shared-Index-Energy%20%282026-12-22%29/Spectral.lean) |
 | [Local volume distortion, parallel subbundles and a cubic estimate on Ricci-flat Kähler surfaces (long paper)](#distortion) | Complex differential geometry, geometric analysis | [15 pp.](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Std_en.pdf) | [13 pp.](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Std_zh-cn.pdf) | [130 modules](./Ricci-Flat-Distortion%20%282026-12-22%29/Lean) |
 | [A cubic estimate for local area distortion on Ricci-flat Kähler surfaces (short note)](#distortion) | Complex differential geometry, geometric analysis | [5 pp.](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Short_en.pdf) | [5 pp.](./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Short_zh-cn.pdf) | [130 modules](./Ricci-Flat-Distortion%20%282026-12-22%29/Lean) |
 | [Sharp error bounds for translations and rotations in factored image layers](#layers) | Tensor factorization, image transformations, weighted matching | [8 pp.](./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/Image-Layers.pdf) | [7 pp.](./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/Image-Layers-zh.pdf) | [Full proofs](./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/lean/README.md) |
@@ -141,14 +141,14 @@ The file ends with axiom reports. The graph density estimate, limiting arguments
 ### Dirichlet energy
 
 ~~~sh
-cd "Dirichlet energy of shared indices under two errors"
+cd "Shared-Index-Energy (2026-12-22)"
 lake exe cache get
 lake --wfail build
 ~~~
 
 - [SharedEnergy.lean][finite] works with scaled square test matrices. The declarations `lower`, `saturation`, `wire_minimum` and `rigidity` cover the lower bound, the two attainment regimes and off-diagonal rigidity.
 - [Spectral.lean][spectral] proves an integral comparison and transfers it to the energy bound. The hypotheses of `li_yau_transfer` include a density bound, integrability, Fourier mass and energy identities, and ball integrals.
-- The paper relates the tests to full flattenings, realizes the Dirichlet modes, characterizes the absolute diagonal entries and proves sharpness by a limiting argument. Both Lean files in the [project directory](./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/) report axiom dependencies. The [manifest][energy-manifest] records the package revisions.
+- The paper relates the tests to full flattenings, realizes the Dirichlet modes, characterizes the absolute diagonal entries and proves sharpness by a limiting argument. Both Lean files in the [project directory](./Shared-Index-Energy%20%282026-12-22%29/) report axiom dependencies. The [manifest][energy-manifest] records the package revisions.
 
 ### Ricci-flat Kähler surfaces
 
@@ -199,20 +199,26 @@ Each manuscript has its own bibliography. The links below include the main exter
 <a id="adding"></a>
 ## Adding a project
 
-Use the original paper’s full title for its directory, preserving spaces and capitalization. Keep the existing filenames when adding a translation. A typical layout is
+For new projects, join two to five words with hyphens and append the manuscript date in parentheses. Keep the full title on the paper. The shared-index paper illustrates the convention.
 
 ~~~text
 AI4Math/
 ├── README.md
 ├── README.zh-CN.md
-└── <Full title of the paper>/
-    ├── Paper-en.pdf
-    ├── Paper-zh.pdf
-    └── Proof.lean
+└── Shared-Index-Energy (2026-12-22)/
+    ├── Shared-Index-Energy_Short_en.pdf
+    ├── Shared-Index-Energy_Short_zh-cn.pdf
+    ├── Shared-Index-Energy_Std_en.pdf
+    ├── Shared-Index-Energy_Std_zh-cn.pdf
+    ├── SharedEnergy.lean
+    ├── Spectral.lean
+    ├── lake-manifest.json
+    ├── lakefile.toml
+    └── lean-toolchain
 ~~~
 
-1. Place both complete PDFs in the same directory. Check the authors, assumptions, numbering, illustrations and bibliography across editions. Include one shared set of Lean files where available.
-2. Update [the English catalogue](./README.md#catalogue) and [the Chinese catalogue](./README.zh-CN.md#catalogue). In each, add the title in that language, subject area, both PDF links and any proof links. Encode spaces as `%20` in paths.
+1. Place the English and Chinese short and standard PDFs together. Check the authors, assumptions, numbering, illustrations and bibliography across editions. Include one shared set of Lean files where available.
+2. Update [the English catalogue](./README.md#catalogue) and [the Chinese catalogue](./README.zh-CN.md#catalogue). In each, add the title in that language, subject area, all four PDF links and any proof links. Encode spaces as `%20` in paths.
 3. Describe the problem, assumptions, proven results and open cases in both languages. Distinguish surveys, conditional deductions and finite computations from general proofs.
 4. For Lean projects, record the toolchain, dependencies, commands and main declarations. Specify exactly which steps of the paper they cover.
 5. Keep typesetting sources, third-party literature, build directories, experiment logs and private settings in the separate research workspace.
@@ -233,14 +239,14 @@ Cite the authors in title-page order, the full title, manuscript date and a link
 [pdf-retrieval]: ./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Two-Bank-Retrieval.pdf
 [pdf-towers]: ./%E6%B7%B7%E5%90%88%E5%B9%82%E5%A1%94%E7%9A%84%E4%BB%A3%E6%95%B0%E7%8B%AC%E7%AB%8B%E6%80%A7/Mixed-Power-Towers-en.pdf
 [pdf-composition]: ./Multiquadratic%20composition%20with%20a%20growing%20number%20of%20factors/Multiquadratic-Composition.pdf
-[pdf-energy]: ./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/Shared-Energy.pdf
+[pdf-energy]: ./Shared-Index-Energy%20%282026-12-22%29/Shared-Index-Energy_Std_en.pdf
 [pdf-long]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Std_en.pdf
 [pdf-short]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Ricci-Flat-Distortion_Short_en.pdf
 [pdf-layers]: ./Sharp%20error%20bounds%20for%20translations%20and%20rotations%20in%20factored%20image%20layers/Image-Layers.pdf
 [matching]: ./Two-bank%20retrieval%20under%20nearly%20uniform%20queries%20and%20finite%20precision/Matching.lean
-[finite]: ./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/SharedEnergy.lean
-[spectral]: ./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/Spectral.lean
-[energy-manifest]: ./Dirichlet%20energy%20of%20shared%20indices%20under%20two%20errors/lake-manifest.json
+[finite]: ./Shared-Index-Energy%20%282026-12-22%29/SharedEnergy.lean
+[spectral]: ./Shared-Index-Energy%20%282026-12-22%29/Spectral.lean
+[energy-manifest]: ./Shared-Index-Energy%20%282026-12-22%29/lake-manifest.json
 [lean-long]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean
 [dual]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean/Dual09.lean
 [best]: ./Ricci-Flat-Distortion%20%282026-12-22%29/Lean/Best09.lean
