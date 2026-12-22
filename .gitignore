@@ -1,0 +1,7 @@
+# Keep manuscript sources, editor backups and TeX source bundles local.
+*.[tT][eE][xX]
+*.[tT][eE][xX].*
+*.[tT][eE][xX]~
+*.[lL][tT][xX]
+*.[lL][aA][tT][eE][xX]
+*-[tT][eE][xX].[zZ][iI][pP]

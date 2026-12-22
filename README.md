@@ -279,7 +279,7 @@ AI4Math/
 2. Update [the English catalogue](./README.md#catalogue) and [the Chinese catalogue](./README.zh-CN.md#catalogue). In each, add the title in that language, subject area, all four PDF links and any proof links. Encode spaces and parentheses as `%20`, `%28` and `%29` in paths.
 3. Describe the problem, assumptions, proven results and open cases in both languages. Distinguish surveys, conditional deductions and finite computations from general proofs.
 4. For Lean projects, record the toolchain, dependencies, commands and main declarations. Specify exactly which steps of the paper they cover.
-5. In the local workspace, keep the four independent LaTeX files and matching PDFs together in `paper/<Full original title>/`. Use the original `aomart` class and `aomplain` bibliography style. Keep source files, third-party papers, builds, logs and private settings out of the public repository.
+5. Keep the four independent LaTeX files and matching PDFs together in the local `paper/<Full original title>/` directory. Use the original `aomart` class and `aomplain` bibliography style. **Never upload manuscript TeX sources to GitHub**, including in commits, archives or release attachments. Publish the PDFs and accompanying Lean work. Keep third-party papers, builds, logs and private settings local.
 6. Before publishing, check both language switches, section links and file paths from the repository root. Verify the PDFs and confirm the remote commit after pushing. Git history tracks revisions to each manuscript.
 
 <a id="citation"></a>
