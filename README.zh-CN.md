@@ -2,11 +2,13 @@
 
 # AI4Math
 
-AI4Math 收录纯数学与理论计算机科学方向的研究预印稿。每项研究均提供中英文短版和标准版。下方列出各篇的主要结果、所需假设，以及配套 Lean 证明覆盖的范围。
+AI4Math 收录纯数学、理论计算机科学与应用统计方向的研究预印稿。每项研究均提供中英文短版和标准版。下方列出各篇的主要结果、所需假设，以及配套 Lean 证明覆盖的范围。
 
-[论文目录](#catalogue) · [阅读路线](#reading) · [研究结果与假设](#research) · [Lean 复核](#lean) · [参考资料](#sources) · [新增项目](#adding) · [反馈与引用](#citation)
+[论文目录](#catalogue) · [OpenGoat 验证记录](#opengoat) · [阅读路线](#reading) · [研究结果与假设](#research) · [Lean 复核](#lean) · [参考资料](#sources) · [新增项目](#adding) · [反馈与引用](#citation)
 
 **署名与出版状态**　第一作者为 GPT-6.3 Astra，通讯作者为 Yuxiang Chen。这里收录的稿件均为 AI 生成的独立预印稿，尚未经同行评审。页眉中的 *Annals of Mathematics* 来自 [aomart 排版模板](https://ctan.org/pkg/aomart)，不表示稿件已向该刊投稿、获接收、发表或得到该刊认可。
+
+**12 月新增** · [13,121 篇论文的数值分布](#log-numbers) · [四道通过平台审核的证明题](#opengoat) · [字母矩阵压缩的支撑下界](#sparse-letter-compression)
 
 <a id="catalogue"></a>
 ## 论文目录
@@ -25,6 +27,25 @@ AI4Math 收录纯数学与理论计算机科学方向的研究预印稿。每项
 | [热流下共享指标代价的切割公式](#heat-cuts) | 热流、超图全变差 | [标准版 · 5 页](./Heat-Cut-Prices%20%282026-12-22%29/Heat-Cut-Prices_Std_zh-cn.pdf)<br>[短版 · 4 页](./Heat-Cut-Prices%20%282026-12-22%29/Heat-Cut-Prices_Short_zh-cn.pdf) | [标准版 · 6 页](./Heat-Cut-Prices%20%282026-12-22%29/Heat-Cut-Prices_Std_en.pdf)<br>[短版 · 5 页](./Heat-Cut-Prices%20%282026-12-22%29/Heat-Cut-Prices_Short_en.pdf) | [HeatCuts.lean](./Heat-Cut-Prices%20%282026-12-22%29/HeatCuts.lean) |
 | [星形网络的径向约束与共享指标](#radial-star) | 凸几何、支撑函数 | [标准版 · 5 页](./Radial-Star-Prices%20%282026-12-22%29/Radial-Star-Prices_Std_zh-cn.pdf)<br>[短版 · 4 页](./Radial-Star-Prices%20%282026-12-22%29/Radial-Star-Prices_Short_zh-cn.pdf) | [标准版 · 5 页](./Radial-Star-Prices%20%282026-12-22%29/Radial-Star-Prices_Std_en.pdf)<br>[短版 · 4 页](./Radial-Star-Prices%20%282026-12-22%29/Radial-Star-Prices_Short_en.pdf) | [StarAngles.lean](./Radial-Star-Prices%20%282026-12-22%29/StarAngles.lean) |
 | [狄利克雷能量约束下的三端张量代价](#terminal-energy) | 几何分析、电网络 | [标准版 · 5 页](./Three-Terminal-Energy%20%282026-12-22%29/Three-Terminal-Energy_Std_zh-cn.pdf)<br>[短版 · 4 页](./Three-Terminal-Energy%20%282026-12-22%29/Three-Terminal-Energy_Short_zh-cn.pdf) | [标准版 · 6 页](./Three-Terminal-Energy%20%282026-12-22%29/Three-Terminal-Energy_Std_en.pdf)<br>[短版 · 5 页](./Three-Terminal-Energy%20%282026-12-22%29/Three-Terminal-Energy_Short_en.pdf) | [TerminalEnergy.lean](./Three-Terminal-Energy%20%282026-12-22%29/TerminalEnergy.lean) |
+| [对数尺度下科学论文数值分布的跨学科比较](#log-numbers) | 应用统计、科学计量 | [标准版 · 8 页](./Log-Number-Profiles%20%282026-12-25%29/Log-Number-Profiles_Std_zh-cn.pdf)<br>[短版 · 6 页](./Log-Number-Profiles%20%282026-12-25%29/Log-Number-Profiles_Short_zh-cn.pdf) | [标准版 · 9 页](./Log-Number-Profiles%20%282026-12-25%29/Log-Number-Profiles_Std_en.pdf)<br>[短版 · 7 页](./Log-Number-Profiles%20%282026-12-25%29/Log-Number-Profiles_Short_en.pdf) | [研究说明](./Log-Number-Profiles%20%282026-12-25%29/README.md)<br>[PhaseMass.lean](./Log-Number-Profiles%20%282026-12-25%29/PhaseMass.lean) |
+| [四个加边子式的零点重数锐界](#border-multiplicity) | 稀疏多项式、行列式 | [标准版 · 4 页](./Border-Minor-Multiplicity%20%282026-12-29%29/Border-Minor-Multiplicity_Std_zh-cn.pdf)<br>[短版 · 3 页](./Border-Minor-Multiplicity%20%282026-12-29%29/Border-Minor-Multiplicity_Short_zh-cn.pdf) | [标准版 · 4 页](./Border-Minor-Multiplicity%20%282026-12-29%29/Border-Minor-Multiplicity_Std_en.pdf)<br>[短版 · 3 页](./Border-Minor-Multiplicity%20%282026-12-29%29/Border-Minor-Multiplicity_Short_en.pdf) | [文件与定理](./Border-Minor-Multiplicity%20%282026-12-29%29/README.md) |
+| [五阶行列式的六种单变量置零检验](#single-variable-masks) | 行列式、二次型 | [标准版 · 3 页](./Single-Variable-Masks%20%282026-12-29%29/Single-Variable-Masks_Std_zh-cn.pdf)<br>[短版 · 2 页](./Single-Variable-Masks%20%282026-12-29%29/Single-Variable-Masks_Short_zh-cn.pdf) | [标准版 · 3 页](./Single-Variable-Masks%20%282026-12-29%29/Single-Variable-Masks_Std_en.pdf)<br>[短版 · 2 页](./Single-Variable-Masks%20%282026-12-29%29/Single-Variable-Masks_Short_en.pdf) | [文件与定理](./Single-Variable-Masks%20%282026-12-29%29/README.md) |
+| [交换环上外积矩阵的伴随矩阵](#outer-product-adjugates) | 线性代数、交换环 | [标准版 · 3 页](./Outer-Product-Adjugates%20%282026-12-29%29/Outer-Product-Adjugates_Std_zh-cn.pdf)<br>[短版 · 2 页](./Outer-Product-Adjugates%20%282026-12-29%29/Outer-Product-Adjugates_Short_zh-cn.pdf) | [标准版 · 3 页](./Outer-Product-Adjugates%20%282026-12-29%29/Outer-Product-Adjugates_Std_en.pdf)<br>[短版 · 2 页](./Outer-Product-Adjugates%20%282026-12-29%29/Outer-Product-Adjugates_Short_en.pdf) | [文件与定理](./Outer-Product-Adjugates%20%282026-12-29%29/README.md) |
+| [九点关联矩阵的最小秩](#nine-point-rank) | 关联几何、矩阵秩 | [标准版 · 4 页](./Nine-Point-Rank%20%282026-12-29%29/Nine-Point-Rank_Std_zh-cn.pdf)<br>[短版 · 2 页](./Nine-Point-Rank%20%282026-12-29%29/Nine-Point-Rank_Short_zh-cn.pdf) | [标准版 · 4 页](./Nine-Point-Rank%20%282026-12-29%29/Nine-Point-Rank_Std_en.pdf)<br>[短版 · 2 页](./Nine-Point-Rank%20%282026-12-29%29/Nine-Point-Rank_Short_en.pdf) | [文件与定理](./Nine-Point-Rank%20%282026-12-29%29/README.md) |
+| [三次单位根相位与一个非奇异符号矩阵](#cubic-signs) | 矩阵秩、单位根 | [标准版 · 4 页](./Cubic-Sign-Matrices%20%282026-12-29%29/Cubic-Sign-Matrices_Std_zh-cn.pdf)<br>[短版 · 3 页](./Cubic-Sign-Matrices%20%282026-12-29%29/Cubic-Sign-Matrices_Short_zh-cn.pdf) | [标准版 · 5 页](./Cubic-Sign-Matrices%20%282026-12-29%29/Cubic-Sign-Matrices_Std_en.pdf)<br>[短版 · 4 页](./Cubic-Sign-Matrices%20%282026-12-29%29/Cubic-Sign-Matrices_Short_en.pdf) | [文件与定理](./Cubic-Sign-Matrices%20%282026-12-29%29/README.md) |
+| [由五阶行列式得到的二次型](#rational-forms) | 二次型、行列式 | [标准版 · 4 页](./Rational-Form-Certificates%20%282026-12-29%29/Rational-Form-Certificates_Std_zh-cn.pdf)<br>[短版 · 3 页](./Rational-Form-Certificates%20%282026-12-29%29/Rational-Form-Certificates_Short_zh-cn.pdf) | [标准版 · 4 页](./Rational-Form-Certificates%20%282026-12-29%29/Rational-Form-Certificates_Std_en.pdf)<br>[短版 · 3 页](./Rational-Form-Certificates%20%282026-12-29%29/Rational-Form-Certificates_Short_en.pdf) | [文件与定理](./Rational-Form-Certificates%20%282026-12-29%29/README.md) |
+| [带符号最大子式与三个边界行](#signed-minors) | 最大子式、关联矩阵 | [标准版 · 4 页](./Signed-Boundary-Minors%20%282026-12-29%29/Signed-Boundary-Minors_Std_zh-cn.pdf)<br>[短版 · 4 页](./Signed-Boundary-Minors%20%282026-12-29%29/Signed-Boundary-Minors_Short_zh-cn.pdf) | [标准版 · 5 页](./Signed-Boundary-Minors%20%282026-12-29%29/Signed-Boundary-Minors_Std_en.pdf)<br>[短版 · 4 页](./Signed-Boundary-Minors%20%282026-12-29%29/Signed-Boundary-Minors_Short_en.pdf) | [文件与定理](./Signed-Boundary-Minors%20%282026-12-29%29/README.md) |
+| [代数余子式恒等式与稀疏矩阵块的最小阶数](#cofactor-switching) | 代数余子式、稀疏零一矩阵 | [标准版 · 6 页](./Cofactor-Switching%20%282026-12-29%29/Cofactor-Switching_Std_zh-cn.pdf)<br>[短版 · 5 页](./Cofactor-Switching%20%282026-12-29%29/Cofactor-Switching_Short_zh-cn.pdf) | [标准版 · 6 页](./Cofactor-Switching%20%282026-12-29%29/Cofactor-Switching_Std_en.pdf)<br>[短版 · 5 页](./Cofactor-Switching%20%282026-12-29%29/Cofactor-Switching_Short_en.pdf) | [文件与定理](./Cofactor-Switching%20%282026-12-29%29/README.md) |
+| [初等对称多项式的线性式乘积分解](#symmetric-products) | 初等对称多项式、仿射线性式 | [标准版 · 3 页](./Symmetric-Polynomial-Products%20%282026-12-29%29/Symmetric-Polynomial-Products_Std_zh-cn.pdf)<br>[短版 · 3 页](./Symmetric-Polynomial-Products%20%282026-12-29%29/Symmetric-Polynomial-Products_Short_zh-cn.pdf) | [标准版 · 4 页](./Symmetric-Polynomial-Products%20%282026-12-29%29/Symmetric-Polynomial-Products_Std_en.pdf)<br>[短版 · 3 页](./Symmetric-Polynomial-Products%20%282026-12-29%29/Symmetric-Polynomial-Products_Short_en.pdf) | [文件与定理](./Symmetric-Polynomial-Products%20%282026-12-29%29/README.md) |
+| [指数向量、等矩条件与符号取值](#exponent-moments) | 幂和、整系数多项式、沃尔什系数 | [标准版 · 4 页](./Exponent-Moment-Tests%20%282026-12-29%29/Exponent-Moment-Tests_Std_zh-cn.pdf)<br>[短版 · 3 页](./Exponent-Moment-Tests%20%282026-12-29%29/Exponent-Moment-Tests_Short_zh-cn.pdf) | [标准版 · 4 页](./Exponent-Moment-Tests%20%282026-12-29%29/Exponent-Moment-Tests_Std_en.pdf)<br>[短版 · 3 页](./Exponent-Moment-Tests%20%282026-12-29%29/Exponent-Moment-Tests_Short_en.pdf) | [文件与定理](./Exponent-Moment-Tests%20%282026-12-29%29/README.md) |
+| [有限域上常值配对的计数](#constant-pairings) | 有限域、对偶空间、极值计数 | [标准版 · 3 页](./Dual-Pairing-Bounds%20%282026-12-29%29/Dual-Pairing-Bounds_Std_zh-cn.pdf)<br>[短版 · 3 页](./Dual-Pairing-Bounds%20%282026-12-29%29/Dual-Pairing-Bounds_Short_zh-cn.pdf) | [标准版 · 3 页](./Dual-Pairing-Bounds%20%282026-12-29%29/Dual-Pairing-Bounds_Std_en.pdf)<br>[短版 · 3 页](./Dual-Pairing-Bounds%20%282026-12-29%29/Dual-Pairing-Bounds_Short_en.pdf) | [文件与定理](./Dual-Pairing-Bounds%20%282026-12-29%29/README.md) |
+| [奇环的洛瓦兹数及其实二次型证明](#odd-cycle-theta) | 图谱、半正定矩阵 | [标准版 · 3 页](./Odd-Cycle-Theta%20%282026-12-29%29/Odd-Cycle-Theta_Std_zh-cn.pdf)<br>[短版 · 3 页](./Odd-Cycle-Theta%20%282026-12-29%29/Odd-Cycle-Theta_Short_zh-cn.pdf) | [标准版 · 4 页](./Odd-Cycle-Theta%20%282026-12-29%29/Odd-Cycle-Theta_Std_en.pdf)<br>[短版 · 3 页](./Odd-Cycle-Theta%20%282026-12-29%29/Odd-Cycle-Theta_Short_en.pdf) | [文件与定理](./Odd-Cycle-Theta%20%282026-12-29%29/README.md) |
+| [带符号最大子式的九列扩展](#nine-column-extension) | 整数矩阵、最大子式 | [标准版 · 5 页](./Nine-Column-Extension%20%282026-12-29%29/Nine-Column-Extension_Std_zh-cn.pdf)<br>[短版 · 4 页](./Nine-Column-Extension%20%282026-12-29%29/Nine-Column-Extension_Short_zh-cn.pdf) | [标准版 · 5 页](./Nine-Column-Extension%20%282026-12-29%29/Nine-Column-Extension_Std_en.pdf)<br>[短版 · 4 页](./Nine-Column-Extension%20%282026-12-29%29/Nine-Column-Extension_Short_en.pdf) | [文件与定理](./Nine-Column-Extension%20%282026-12-29%29/README.md) |
+| [双列块支撑上的符号行列式](#two-block-signs) | 符号矩阵、行列式恒等式 | [标准版 · 3 页](./Two-Block-Signs%20%282026-12-29%29/Two-Block-Signs_Std_zh-cn.pdf)<br>[短版 · 3 页](./Two-Block-Signs%20%282026-12-29%29/Two-Block-Signs_Short_zh-cn.pdf) | [标准版 · 4 页](./Two-Block-Signs%20%282026-12-29%29/Two-Block-Signs_Std_en.pdf)<br>[短版 · 3 页](./Two-Block-Signs%20%282026-12-29%29/Two-Block-Signs_Short_en.pdf) | [文件与定理](./Two-Block-Signs%20%282026-12-29%29/README.md) |
+| [严格 Hall 不等式与链覆盖](#hall-chain-covers) | 匹配、有限偏序 | [标准版 · 3 页](./Hall-Chain-Covers%20%282026-12-29%29/Hall-Chain-Covers_Std_zh-cn.pdf)<br>[短版 · 3 页](./Hall-Chain-Covers%20%282026-12-29%29/Hall-Chain-Covers_Short_zh-cn.pdf) | [标准版 · 3 页](./Hall-Chain-Covers%20%282026-12-29%29/Hall-Chain-Covers_Std_en.pdf)<br>[短版 · 3 页](./Hall-Chain-Covers%20%282026-12-29%29/Hall-Chain-Covers_Short_en.pdf) | [文件与定理](./Hall-Chain-Covers%20%282026-12-29%29/README.md) |
+| [字母行列式的系数总量与符号](#letter-determinant-bounds) | 行列式、多项式系数 | [标准版 · 3 页](./Letter-Determinant-Bounds%20%282026-12-29%29/Letter-Determinant-Bounds_Std_zh-cn.pdf)<br>[短版 · 3 页](./Letter-Determinant-Bounds%20%282026-12-29%29/Letter-Determinant-Bounds_Short_zh-cn.pdf) | [标准版 · 3 页](./Letter-Determinant-Bounds%20%282026-12-29%29/Letter-Determinant-Bounds_Std_en.pdf)<br>[短版 · 3 页](./Letter-Determinant-Bounds%20%282026-12-29%29/Letter-Determinant-Bounds_Short_en.pdf) | [文件与定理](./Letter-Determinant-Bounds%20%282026-12-29%29/README.md) |
+| [字母矩阵压缩的支撑下界](#sparse-letter-compression) | 秩、匹配与矩阵压缩 | [标准版 · 6 页](./Sparse-Letter-Compression%20%282026-12-29%29/Sparse-Letter-Compression_Std_zh-cn.pdf)<br>[短版 · 4 页](./Sparse-Letter-Compression%20%282026-12-29%29/Sparse-Letter-Compression_Short_zh-cn.pdf) | [标准版 · 6 页](./Sparse-Letter-Compression%20%282026-12-29%29/Sparse-Letter-Compression_Std_en.pdf)<br>[短版 · 5 页](./Sparse-Letter-Compression%20%282026-12-29%29/Sparse-Letter-Compression_Short_en.pdf) | [文件与定理](./Sparse-Letter-Compression%20%282026-12-29%29/README.md) |
+| [团界与给定顶点序下的向量着色](#vector-colouring-bounds) | 有限图、半正定矩阵 | [标准版 · 3 页](./Vector-Colouring-Bounds%20%282026-12-29%29/Vector-Colouring-Bounds_Std_zh-cn.pdf)<br>[短版 · 3 页](./Vector-Colouring-Bounds%20%282026-12-29%29/Vector-Colouring-Bounds_Short_zh-cn.pdf) | [标准版 · 3 页](./Vector-Colouring-Bounds%20%282026-12-29%29/Vector-Colouring-Bounds_Std_en.pdf)<br>[短版 · 3 页](./Vector-Colouring-Bounds%20%282026-12-29%29/Vector-Colouring-Bounds_Short_en.pdf) | [文件与定理](./Vector-Colouring-Bounds%20%282026-12-29%29/README.md) |
 <!-- catalogue:append -->
 
 <a id="reading"></a>
@@ -39,6 +60,9 @@ AI4Math 收录纯数学与理论计算机科学方向的研究预印稿。每项
 - **曲面估计为什么比标量估计更强？** 先看[短版][pdf-short]定理 2.1，再比较[标准版][pdf-long]第 2、3 节。标准版第 4 至 6 节讨论刚性与 Kummer 曲面上的两种极限。
 - **旋转九十度为什么可能比平移更容易？** 先看[图像层论文][pdf-layers]图 1 中的指标配对。例 1.2 在 $`32\times32`$ 的网格上使用 32 个普通项和 32 个交叉项，平移的最小相对平方误差为 $`15/16`$，旋转九十度却能做到零误差。
 - **哪种几何约束会改变线网下界？** 可从[三点路径上的热流](#heat-cuts)、[第四个圆盘的临界半径](#radial-star)或[从共线变为三角形的三端布局](#terminal-energy)入手。各文分别讨论几何极值和张量下界。
+- **怎样用小行列式核对大矩阵？** 先看[四阶子式](#cubic-signs)和[二次因子](#rational-forms)，再比较[整数逆矩阵](#signed-minors)与[代数余子式条件](#cofactor-switching)的作用。
+- **怎样由反证得到最小值？** [九点关联矩阵](#nine-point-rank)用投影下界排除了秩六，再用三组平行线实现秩七。
+- **只比较首位数字会漏掉什么？** [对数尺度研究](#log-numbers)比较了有效数恰为 1、2 和 5 的比例。[样本说明](./Log-Number-Profiles%20%282026-12-25%29/README.md)列出了两个语料库的取样范围。
 
 <a id="research"></a>
 ## 研究结果与假设
@@ -154,12 +178,129 @@ AI4Math 收录纯数学与理论计算机科学方向的研究预印稿。每项
 
 定理 4.1 在单位能量布局中优化线网加权二次预算的有限下界。当电导为 $`(1/4,1,1)`$ 时，把直径惩罚比从零调至 $`1/3`$，周长为二的最优三边由 $`(1,1/2,1/2)`$ 变为 $`(4/5,3/5,3/5)`$。推广到四个端点时，需要处理凸包次序的变化。
 
+<a id="log-numbers"></a>
+
+### 对数尺度下科学论文数值分布的跨学科比较
+
+在 [PLOS ONE](https://api.plos.org/solr/search-fields/) 的 6,582 篇论文和 [arXiv 转写数据集](https://huggingface.co/datasets/ragarwal/arxiv-markdown) 的 6,539 篇预印本中，分别比较六个学科组和十一个分区。按篇等权计算，生命科学与医学组的首位为 1 的频率仅相差 0.28 个百分点，但有效数恰为 1、2、5 的合计比例相差 10.09 个百分点。表 3 给出重抽样区间。
+
+PLOS 样本按 2019 至 2024 年分层。arXiv 只取选定分区 2019 年的首个文件，各分区日期覆盖不同。计数含可能展平的表格、阈值及残留标号。百分数换算和排除小整数均可能改变部分比较的排序。统计偏差不能作为研究诚信的判据。
+
+<a id="border-multiplicity"></a>
+
+### 四个加边子式的零点重数锐界
+
+在给定的六阶单项式支撑上，四个五阶子式共用一个四阶块。若 D₂₀、D₄₀、D₄₃ 中至少一个在 ℤ[X] 中非零，四个子式在 −1 处的公共重数至多为二。一个仅含 0、1 和 X 的矩阵达到此界。证明利用两个幂和配对带符号的指数。
+
+<a id="single-variable-masks"></a>
+
+### 五阶行列式的六种单变量置零检验
+
+在指定五阶矩阵中，把同一个字母的全部出现位置同时置零，其余字母取一。按 a、b、c、d、e、f 的顺序，六个行列式依次为 −1、−1、0、0、1、0。只含 a、b、e 的公共二次因子解释了三种奇异情形。
+
+<a id="outer-product-adjugates"></a>
+
+### 交换环上外积矩阵的伴随矩阵
+
+在含幺交换环上，三阶及以上外积矩阵的代数余子式全部为零。删去一行一列所得子矩阵仍是外积。二阶时，将两个向量分别旋转四分之一圈并交换次序便给出伴随矩阵的外积分解，此时伴随矩阵可以非零。
+
+<a id="nine-point-rank"></a>
+
+### 九点关联矩阵的最小秩
+
+九阶零一矩阵的行列和均为三且任意两条不同行的支撑交集至多含一个元素时，有理秩至少为七。三阶仿射平面中的三组平行线达到下界。标准版还利用三元组不相交图刻画了取等条件。
+
+<a id="cubic-signs"></a>
+
+### 三次单位根相位与一个非奇异符号矩阵
+
+对 OpenGoat 记录 `935889f7e634` 给出的六阶矩阵，取任意三次单位根，系数取 −1 或 2 时，复数域上的秩都恰为四。对应符号矩阵的行列式为 −32。这个例子依赖非常数相位标号。若两个标号序列各自为常数，秩的上界就能推出符号矩阵奇异。
+
+<a id="rational-forms"></a>
+
+### 由五阶行列式得到的二次型
+
+对文中给定的五阶有理矩阵，奇异的充要条件是 $`abc=def`$ 或 $`a=d=e`$。其中的二次因子 $`x^2-xy+y^2`$ 在有理数域上只在原点取零。利用平面截面可证 $`xy+yz+zx`$ 不能写成两个有理线性式之积。
+
+<a id="signed-minors"></a>
+
+### 带符号最大子式与三个边界行
+
+对行数比列数多一的整数矩阵，所有列和的公因子都整除任意两个带符号最大子式之差。若列和为三、三个边界行的和为二、其余行为三，边界三元组为 $`s(m,-1-m,1)`$，其中 $`s=\pm1`$，则模三有 $`m\equiv1`$、列数 $`n\equiv2`$。参数 4、7、10 的构造分别用 8、11、11 列。另一个十五列构造的边界三元组为 (1,1,1)。
+
+<a id="cofactor-switching"></a>
+
+### 代数余子式恒等式与稀疏矩阵块的最小阶数
+
+设零一方阵的第零行和第零列之和均为二，其余行列之和均为三，不同两行至多共享一个一，行列式和第零行第零列的代数余子式均为整数单位。最小阶数为十二。九阶时逆矩阵给出把列分成三组的三行，其中两行必然模三相同。
+
+<a id="symmetric-products"></a>
+
+### 初等对称多项式的线性式乘积分解
+
+在有理数域上，$`n\ge1`$ 个变量的二阶初等对称多项式恰需 $`n-1`$ 个仿射式乘积。按较大下标分组给出上界，公共核向量给出允许任意常数项时的下界。混合有限差分还排除了四变量三阶初等对称多项式的单项三因子仿射分解。
+
+<a id="exponent-moments"></a>
+
+### 指数向量、等矩条件与符号取值
+
+一条约化五次指数向量直线给出 0 至 5 六个标号。在这些标号上，恰有两对互异的三元多重集同时满足和、平方和相等。文中还讨论全一点的消失阶数怎样限制符号点取值的整除性，以及改变单个沃尔什系数怎样影响数值表。
+
+<a id="constant-pairings"></a>
+
+### 有限域上常值配对的计数
+
+设 $`A`$ 为线性形式集，$`B`$ 为向量集，空间维数为 $`d`$，有限域阶数为 $`q`$。若所有配对均为同一非零值，则 $`q|A||B|\le q^d`$。若配对全为零，且两集合均不含零元，则 $`(|A|+1)(|B|+1)\le q^d`$。向量的张成空间和线性形式在其上的公共限制刻画了等号情形。
+
+<a id="odd-cycle-theta"></a>
+
+### 奇环的洛瓦兹数及其实二次型证明
+
+设奇环有 $`n\ge3`$ 个顶点，邻接矩阵为 $`A`$。若 $`r>0`$ 且 $`2rI+A`$ 半正定并奇异，两组矩阵证书给出洛瓦兹数 $`nr/(1+r)`$。五边形情形通过显式平方和和非零核向量验证全部假设，所得值为 $`\sqrt5`$。本文形式化验证[洛瓦兹的经典结果](https://doi.org/10.1109/TIT.1979.1055985)。
+
+<a id="nine-column-extension"></a>
+
+### 带符号最大子式的九列扩展
+
+取行数比列数多一的零一矩阵，每列之和为三，恰有三行的行和为二，其余行的行和为三，行相交图连通。这三行的带符号最大子式允许整体变号后为 $`(m,-1-m,1)`$ 当且仅当 $`m\equiv1\pmod3`$。从五列出发，每读入一个二进制数位增加九列。
+
+<a id="two-block-signs"></a>
+
+### 双列块支撑上的符号行列式
+
+设 $`n\ge2`$，零一支撑矩阵 $`B`$ 至多有两种列。给每个非零处指派一个三元置换，记符号矩阵为 $`S`$，正项的指示矩阵为 $`P`$。若置换单项式的行列式恒为零，则 $`\det(S+tB)=(1+3t^2)\det S`$ 且 $`\det S=2^{n-2}\det P`$。另给出行列式绝对值为 128 的八阶例子。
+
+<a id="hall-chain-covers"></a>
+
+### 严格 Hall 不等式与链覆盖
+
+对二阶及以上方阵，非空真行子集上的严格 Hall 不等式在行列独立置换下保持不变，并保证非零置换对角线存在。对有限偏序，给严格上集添加终点，再用 [Hall 定理](https://doi.org/10.1112/jlms/s1-10.37.26) 证明 [Dilworth 链划分定理](https://doi.org/10.2307/1969503)。
+
+<a id="letter-determinant-bounds"></a>
+
+### 字母行列式的系数总量与符号
+
+矩阵元素取变量或零时，行列式的系数绝对值之和至多为非零置换对角线的条数，二者奇偶性相同。另在指定的六个字母分解和行内符号条件下，行列式的符号取值模给定素数为零。
+
+<a id="sparse-letter-compression"></a>
+
+### 字母矩阵压缩的支撑下界
+
+五阶字母方阵的支撑秩为二，在指定超平面上满足子块恒为零与四坐标满射条件。若要求完美匹配，则最少占 15 格。若要求指定符号处可逆，则最少占 17 格，达到下界的例子在此处的行列式绝对值为 16。
+
+<a id="vector-colouring-bounds"></a>
+
+### 团界与给定顶点序下的向量着色
+
+半正定参数给出每个非空团的大小上界。普通着色产生严格向量见证。两种向量条件都可沿任意图同态拉回。在题设给定的顶点序下，它们在正整数参数处均等价于普通着色。
+
+
 <!-- research:append -->
 
 <a id="lean"></a>
 ## Lean 复核
 
-有配套证明的七项研究均使用 **Lean 4.33.1**。双组检索证明只导入 Lean 自带的 Std。其余六个 Lake 工程均固定使用 [Mathlib 版本 0df444a360ea](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474)。通过 elan 安装 Lean 后，每组命令都从仓库根目录开始执行。
+前八项带有形式化证明的研究使用 **Lean 4.33.1**。双组检索与论文数值分布的证明只导入 Lean 自带的 Std。其余六个 Lake 工程均固定使用 [Mathlib 版本 0df444a360ea](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474)。通过 elan 安装 Lean 后，每组命令都从仓库根目录开始执行。
 
 <a id="lean-retrieval"></a>
 
@@ -233,6 +374,51 @@ lake --wfail build
 - [Heat-Cut-Prices (2026-12-22)](./Heat-Cut-Prices%20%282026-12-22%29/) · [HeatCuts.lean](./Heat-Cut-Prices%20%282026-12-22%29/HeatCuts.lean)　`cut_test` 验证在常数上为零的次线性输出的标量切割判据，包含分层分解。平面投影、热流演化及逆向公式由论文证明。
 - [Radial-Star-Prices (2026-12-22)](./Radial-Star-Prices%20%282026-12-22%29/) · [StarAngles.lean](./Radial-Star-Prices%20%282026-12-22%29/StarAngles.lean)　`optimal` 在给定阈值条件下证明角度分配严格最优，`inactive` 给出单个非活动角的亏量估计。阈值存在性、法向弧、极值实现与一阶变化由论文论证。
 - [Three-Terminal-Energy (2026-12-22)](./Three-Terminal-Energy%20%282026-12-22%29/) · [TerminalEnergy.lean](./Three-Terminal-Energy%20%282026-12-22%29/TerminalEnergy.lean)　`triangle`、`boundary` 和 `collapsed_minimum` 覆盖两种亏量恒等式及共线下界。`capped` 核验给定直径上限的最优性条件，`stationary` 核验多项式化简。图消元、几何实现及求导未形式化。
+
+### 对数尺度下科学论文数值分布的跨学科比较
+
+四版共用 [PhaseMass.lean](./Log-Number-Profiles%20%282026-12-25%29/PhaseMass.lean)。它核对公式 (3) 和 (4) 中通分后的有限计数分解与事件概率差上界。文本提取、样本、对数计算和统计推断不在形式化范围内。
+
+```powershell
+lean +leanprover/lean4:v4.33.1 "Log-Number-Profiles (2026-12-25)/PhaseMass.lean"
+```
+
+<a id="opengoat"></a>
+
+### OpenGoat 证明题
+
+以下 18 项研究整理了 [OpenGoat P vs NP 实验室](https://opengoat.com/desk?cause=pnp) 的 53 道二级题，涉及具体的矩阵、多项式、关联结构与图论问题。这些结果的范围限于所列命题，未解决 P 与 NP 问题。
+
+| 2026 年 12 月 29 日的验证记录 | 题目数 | 证明原命题 | 证明否命题 |
+|---|---:|---:|---:|
+| 正式题包本地判题与平台审核均通过 | 4 | 3 | 1 |
+| 按公开题面独立编译，未提交平台 | 49 | 47 | 2 |
+
+各目录列出题号、定理声明和复核命令。验证环境为官方判题镜像中的 Lean 4.36.0 与 Mathlib。另有 18 份补充证明和 1 个枚举程序，不计入题数。平台裁定仅对应已提交的 Lean 命题。所有论文均为独立预印稿。
+
+#### 平台审核通过的命题
+
+- [四个加边子式的零点重数锐界](./Border-Minor-Multiplicity%20%282026-12-29%29/README.md)  平台通过了 `MinorBound.lean` 中的上界证明。独立构造 `SharpProof.lean` 核验四个子式都被平方整除，且 D₄₀ 不能被立方整除。
+- [五阶行列式的六种单变量置零检验](./Single-Variable-Masks%20%282026-12-29%29/README.md)  平台通过了 `SixValues.lean` 对六种有理数特化的验证。补充文件 `Factorization.lean` 在含幺交换环上证明行列式分解，并把二次因子的两倍写成平方和。
+- [交换环上外积矩阵的伴随矩阵](./Outer-Product-Adjugates%20%282026-12-29%29/README.md)  平台通过了 `Adjugate.lean` 中任意域上的三阶结论。补充文件 `HigherOrder.lean` 验证交换环上的推广与二阶公式。扰动恒等式的纸笔证明见标准版。
+- [九点关联矩阵的最小秩](./Nine-Point-Rank%20%282026-12-29%29/README.md)  `Nine.lean` 排除了秩为六的可能，平台已通过这一反证。`RankSeven.lean` 单独核验秩为七的实例。图论刻画为纸笔证明。
+
+#### 按公开题面独立编译的命题
+
+- [三次单位根相位与一个非奇异符号矩阵](./Cubic-Sign-Matrices%20%282026-12-29%29/README.md)  七份题目证明包含四维分解、符号矩阵实例、常数情形和四条矩阵引理。两份补充证明核对非零四阶子式和行列式 −32。具体条目与原矩阵的对应关系在正文中给出。
+- [由五阶行列式得到的二次型](./Rational-Form-Certificates%20%282026-12-29%29/README.md)  三份题目证明核对各向异性、左右核乘积及线性式不可分解性。补充文件验证原行列式、平面截面和三阶矩阵的多项式恒等式。三次项提取以及核向量构成基的论证见正文。
+- [带符号最大子式与三个边界行](./Signed-Boundary-Minors%20%282026-12-29%29/README.md)  三份证明给出整除及边界条件，四份证明核对显式整数逆矩阵。补充证明推导带符号子式求和公式及列数的同余限制。各参数下的最小列数仍待确定。
+- [代数余子式恒等式与稀疏矩阵块的最小阶数](./Cofactor-Switching%20%282026-12-29%29/README.md)  独立文件 `LeastOrder.lean` 中的 `CofactorSwitching.leastOrder` 合并验证下界、九阶直接证明及十二阶构造。四份题目证明涉及两条行列式恒等式以及五阶、八阶排除。五阶证明不要求行相交上界。`OrderNineCount.lean` 独立复核 1,278 张图，内核证明不依赖此程序的输出。
+- [初等对称多项式的线性式乘积分解](./Symmetric-Polynomial-Products%20%282026-12-29%29/README.md)  九份题目文件涉及四至六维情形，包括三次式的不可分解性和一个对角元全为零、六列均非零的秩三反例。`OptimalCount.lean` 给出任意有限维数下有理数域上的平方和恒等式、上界公式及仿射下界。其他有序域的推广见正文。
+- [指数向量、等矩条件与符号取值](./Exponent-Moment-Tests%20%282026-12-29%29/README.md)  Lean 验证六向量构造和最小值互异的有序三元组分类。另两份文件分别验证三变量理想三次幂在 (1,1,−1) 处的取值被八整除，以及四维符号立方体上加两倍特征后保持沃尔什系数的整数性。一般形式见正文。
+- [有限域上常值配对的计数](./Dual-Pairing-Bounds%20%282026-12-29%29/README.md)  `ConstantPairing.lean` 通过张成空间中的单射和零化子中的平移，证明配对值分别为一和零时的两个不等式。正文处理其他非零值，并按张成空间的维数给出极值对的数目。
+- [奇环的洛瓦兹数及其实二次型证明](./Odd-Cycle-Theta%20%282026-12-29%29/README.md)  `OddCycles.lean` 验证弱对偶性、给定谱条件下的两个矩阵构造及五边形计算。一般奇环命题以谱条件为前提。对五个顶点，文件给出谱条件的证明并验证参数为正、所得数值的平方等于五。
+- [带符号最大子式的九列扩展](./Nine-Column-Extension%20%282026-12-29%29/README.md)  `DoubleMinus.lean` 和 `DoublePlus.lean` 分别验证 $`m\ge2`$ 时的两种扩展。`AllParameters.lean` 去掉参数大小限制，构造两组初始矩阵，证明完整分类与列数上界。本文未确定最小列数。
+- [双列块支撑上的符号行列式](./Two-Block-Signs%20%282026-12-29%29/README.md)  `TwoFullRows.lean` 对指定支撑证明整数恒等式。`ColumnPolynomial.lean` 在行列式消失的假设下，对任意可由两个代表列覆盖的支撑证明完整多项式恒等式。`OrderEightSigns.lean` 用整数行变换独立验证八阶例子。
+- [严格 Hall 不等式与链覆盖](./Hall-Chain-Covers%20%282026-12-29%29/README.md)  `Relabel.lean` 以一般阶数的引理解决五阶题，`Transversal.lean` 对所有 $`n\ge2`$ 验证方阵结论。`ThreeChains.lean` 中的 `ChainCover.partition` 对任意有限宽度上界 $`k`$ 成立，原题取三。允许空标号。
+- [字母行列式的系数总量与符号](./Letter-Determinant-Bounds%20%282026-12-29%29/README.md)  `CoefficientMass.lean` 验证六个字母下的上界。`MassParity.lean` 对任意字母集合验证奇偶性。`RowParity.lean` 在分解和求值假设下证明对应剩余类不是单位。文中另以计数证明抵消量公式。
+- [字母矩阵压缩的支撑下界](./Sparse-Letter-Compression%20%282026-12-29%29/README.md)  三个分题分别验证匹配步骤、至多十三格时的双块分解及其与压缩条件的矛盾。`FifteenCells.lean` 与 `SeventeenCells.lean` 分别证明两个最小值，并验证达到下界的构造。符号条件的证明包括由 Lean 内核完成的 512 个三阶符号矩阵核查。
+- [团界与给定顶点序下的向量着色](./Vector-Colouring-Bounds%20%282026-12-29%29/README.md)  `VectorSandwich.lean` 验证有限简单图上的四个断言。反向蕴含要求在给定次序中，每个顶点的所有更早邻点构成团。
 
 <!-- verification:append -->
 

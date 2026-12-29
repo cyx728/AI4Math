@@ -2,11 +2,13 @@
 
 # AI4Math
 
-AI4Math collects preprints in pure mathematics and theoretical computer science. Each study offers short and standard editions in English and Chinese. The notes below describe the main results, their assumptions and the parts checked in Lean.
+AI4Math collects preprints in pure mathematics, theoretical computer science and applied statistics. Each study offers short and standard editions in English and Chinese. The notes below describe the main results, their assumptions and the parts checked in Lean.
 
-[Catalogue](#catalogue) · [Reading guide](#reading) · [Results and assumptions](#research) · [Lean verification](#lean) · [Sources](#sources) · [Adding a project](#adding) · [Feedback and citation](#citation)
+[Catalogue](#catalogue) · [OpenGoat checks](#opengoat) · [Reading guide](#reading) · [Results and assumptions](#research) · [Lean verification](#lean) · [Sources](#sources) · [Adding a project](#adding) · [Feedback and citation](#citation)
 
 **Authorship and publication status** GPT-6.3 Astra is the first author and Yuxiang Chen is the corresponding author. These independent, AI-generated preprints have not undergone peer review. The *Annals of Mathematics* header comes from the [aomart template](https://ctan.org/pkg/aomart). It implies no submission, acceptance, publication or endorsement by the journal.
+
+**December additions** · [Number profiles in 13,121 papers](#log-numbers) · [Four platform-reviewed proofs](#opengoat) · [Bounds for compressed letter matrices](#sparse-letter-compression)
 
 <a id="catalogue"></a>
 ## Manuscript catalogue
@@ -25,6 +27,25 @@ Each study has a standard and a short edition in both languages. The short editi
 | [Heat flow and cut formulas for shared-index prices](#heat-cuts) | Heat flow, hypergraph variation | [Standard · 6 pp.](./Heat-Cut-Prices%20%282026-12-22%29/Heat-Cut-Prices_Std_en.pdf)<br>[Short · 5 pp.](./Heat-Cut-Prices%20%282026-12-22%29/Heat-Cut-Prices_Short_en.pdf) | [Standard · 5 pp.](./Heat-Cut-Prices%20%282026-12-22%29/Heat-Cut-Prices_Std_zh-cn.pdf)<br>[Short · 4 pp.](./Heat-Cut-Prices%20%282026-12-22%29/Heat-Cut-Prices_Short_zh-cn.pdf) | [HeatCuts.lean](./Heat-Cut-Prices%20%282026-12-22%29/HeatCuts.lean) |
 | [Radial constraints and shared indices on a star](#radial-star) | Convex geometry, support functions | [Standard · 5 pp.](./Radial-Star-Prices%20%282026-12-22%29/Radial-Star-Prices_Std_en.pdf)<br>[Short · 4 pp.](./Radial-Star-Prices%20%282026-12-22%29/Radial-Star-Prices_Short_en.pdf) | [Standard · 5 pp.](./Radial-Star-Prices%20%282026-12-22%29/Radial-Star-Prices_Std_zh-cn.pdf)<br>[Short · 4 pp.](./Radial-Star-Prices%20%282026-12-22%29/Radial-Star-Prices_Short_zh-cn.pdf) | [StarAngles.lean](./Radial-Star-Prices%20%282026-12-22%29/StarAngles.lean) |
 | [Three-terminal tensor prices under a Dirichlet energy constraint](#terminal-energy) | Geometric analysis, electrical networks | [Standard · 6 pp.](./Three-Terminal-Energy%20%282026-12-22%29/Three-Terminal-Energy_Std_en.pdf)<br>[Short · 5 pp.](./Three-Terminal-Energy%20%282026-12-22%29/Three-Terminal-Energy_Short_en.pdf) | [Standard · 5 pp.](./Three-Terminal-Energy%20%282026-12-22%29/Three-Terminal-Energy_Std_zh-cn.pdf)<br>[Short · 4 pp.](./Three-Terminal-Energy%20%282026-12-22%29/Three-Terminal-Energy_Short_zh-cn.pdf) | [TerminalEnergy.lean](./Three-Terminal-Energy%20%282026-12-22%29/TerminalEnergy.lean) |
+| [Numbers in scientific papers on a logarithmic scale](#log-numbers) | Applied statistics, scientometrics | [Standard · 9 pp.](./Log-Number-Profiles%20%282026-12-25%29/Log-Number-Profiles_Std_en.pdf)<br>[Short · 7 pp.](./Log-Number-Profiles%20%282026-12-25%29/Log-Number-Profiles_Short_en.pdf) | [Standard · 8 pp.](./Log-Number-Profiles%20%282026-12-25%29/Log-Number-Profiles_Std_zh-cn.pdf)<br>[Short · 6 pp.](./Log-Number-Profiles%20%282026-12-25%29/Log-Number-Profiles_Short_zh-cn.pdf) | [Study notes](./Log-Number-Profiles%20%282026-12-25%29/README.md)<br>[PhaseMass.lean](./Log-Number-Profiles%20%282026-12-25%29/PhaseMass.lean) |
+| [A sharp multiplicity bound for four bordered minors](#border-multiplicity) | Sparse polynomials, determinants | [Standard · 4 pp.](./Border-Minor-Multiplicity%20%282026-12-29%29/Border-Minor-Multiplicity_Std_en.pdf)<br>[Short · 3 pp.](./Border-Minor-Multiplicity%20%282026-12-29%29/Border-Minor-Multiplicity_Short_en.pdf) | [Standard · 4 pp.](./Border-Minor-Multiplicity%20%282026-12-29%29/Border-Minor-Multiplicity_Std_zh-cn.pdf)<br>[Short · 3 pp.](./Border-Minor-Multiplicity%20%282026-12-29%29/Border-Minor-Multiplicity_Short_zh-cn.pdf) | [Files and declarations](./Border-Minor-Multiplicity%20%282026-12-29%29/README.md) |
+| [Six single-variable tests for a determinant of order five](#single-variable-masks) | Determinants, quadratic forms | [Standard · 3 pp.](./Single-Variable-Masks%20%282026-12-29%29/Single-Variable-Masks_Std_en.pdf)<br>[Short · 2 pp.](./Single-Variable-Masks%20%282026-12-29%29/Single-Variable-Masks_Short_en.pdf) | [Standard · 3 pp.](./Single-Variable-Masks%20%282026-12-29%29/Single-Variable-Masks_Std_zh-cn.pdf)<br>[Short · 2 pp.](./Single-Variable-Masks%20%282026-12-29%29/Single-Variable-Masks_Short_zh-cn.pdf) | [Files and declarations](./Single-Variable-Masks%20%282026-12-29%29/README.md) |
+| [Adjugates of outer products over commutative rings](#outer-product-adjugates) | Linear algebra, commutative rings | [Standard · 3 pp.](./Outer-Product-Adjugates%20%282026-12-29%29/Outer-Product-Adjugates_Std_en.pdf)<br>[Short · 2 pp.](./Outer-Product-Adjugates%20%282026-12-29%29/Outer-Product-Adjugates_Short_en.pdf) | [Standard · 3 pp.](./Outer-Product-Adjugates%20%282026-12-29%29/Outer-Product-Adjugates_Std_zh-cn.pdf)<br>[Short · 2 pp.](./Outer-Product-Adjugates%20%282026-12-29%29/Outer-Product-Adjugates_Short_zh-cn.pdf) | [Files and declarations](./Outer-Product-Adjugates%20%282026-12-29%29/README.md) |
+| [The minimum rank of a nine-point incidence matrix](#nine-point-rank) | Incidence geometry, matrix rank | [Standard · 4 pp.](./Nine-Point-Rank%20%282026-12-29%29/Nine-Point-Rank_Std_en.pdf)<br>[Short · 2 pp.](./Nine-Point-Rank%20%282026-12-29%29/Nine-Point-Rank_Short_en.pdf) | [Standard · 4 pp.](./Nine-Point-Rank%20%282026-12-29%29/Nine-Point-Rank_Std_zh-cn.pdf)<br>[Short · 2 pp.](./Nine-Point-Rank%20%282026-12-29%29/Nine-Point-Rank_Short_zh-cn.pdf) | [Files and declarations](./Nine-Point-Rank%20%282026-12-29%29/README.md) |
+| [Cubic phases and a nonsingular sign matrix](#cubic-signs) | Matrix rank, roots of unity | [Standard · 5 pp.](./Cubic-Sign-Matrices%20%282026-12-29%29/Cubic-Sign-Matrices_Std_en.pdf)<br>[Short · 4 pp.](./Cubic-Sign-Matrices%20%282026-12-29%29/Cubic-Sign-Matrices_Short_en.pdf) | [Standard · 4 pp.](./Cubic-Sign-Matrices%20%282026-12-29%29/Cubic-Sign-Matrices_Std_zh-cn.pdf)<br>[Short · 3 pp.](./Cubic-Sign-Matrices%20%282026-12-29%29/Cubic-Sign-Matrices_Short_zh-cn.pdf) | [Files and declarations](./Cubic-Sign-Matrices%20%282026-12-29%29/README.md) |
+| [Quadratic forms from a five by five determinant](#rational-forms) | Quadratic forms, determinants | [Standard · 4 pp.](./Rational-Form-Certificates%20%282026-12-29%29/Rational-Form-Certificates_Std_en.pdf)<br>[Short · 3 pp.](./Rational-Form-Certificates%20%282026-12-29%29/Rational-Form-Certificates_Short_en.pdf) | [Standard · 4 pp.](./Rational-Form-Certificates%20%282026-12-29%29/Rational-Form-Certificates_Std_zh-cn.pdf)<br>[Short · 3 pp.](./Rational-Form-Certificates%20%282026-12-29%29/Rational-Form-Certificates_Short_zh-cn.pdf) | [Files and declarations](./Rational-Form-Certificates%20%282026-12-29%29/README.md) |
+| [Signed maximal minors and three boundary rows](#signed-minors) | Maximal minors, incidence matrices | [Standard · 5 pp.](./Signed-Boundary-Minors%20%282026-12-29%29/Signed-Boundary-Minors_Std_en.pdf)<br>[Short · 4 pp.](./Signed-Boundary-Minors%20%282026-12-29%29/Signed-Boundary-Minors_Short_en.pdf) | [Standard · 4 pp.](./Signed-Boundary-Minors%20%282026-12-29%29/Signed-Boundary-Minors_Std_zh-cn.pdf)<br>[Short · 4 pp.](./Signed-Boundary-Minors%20%282026-12-29%29/Signed-Boundary-Minors_Short_zh-cn.pdf) | [Files and declarations](./Signed-Boundary-Minors%20%282026-12-29%29/README.md) |
+| [Cofactor identities and the least order of a sparse block](#cofactor-switching) | Cofactors, sparse binary matrices | [Standard · 6 pp.](./Cofactor-Switching%20%282026-12-29%29/Cofactor-Switching_Std_en.pdf)<br>[Short · 5 pp.](./Cofactor-Switching%20%282026-12-29%29/Cofactor-Switching_Short_en.pdf) | [Standard · 6 pp.](./Cofactor-Switching%20%282026-12-29%29/Cofactor-Switching_Std_zh-cn.pdf)<br>[Short · 5 pp.](./Cofactor-Switching%20%282026-12-29%29/Cofactor-Switching_Short_zh-cn.pdf) | [Files and declarations](./Cofactor-Switching%20%282026-12-29%29/README.md) |
+| [Products of linear forms for elementary symmetric polynomials](#symmetric-products) | Elementary symmetric polynomials, affine forms | [Standard · 4 pp.](./Symmetric-Polynomial-Products%20%282026-12-29%29/Symmetric-Polynomial-Products_Std_en.pdf)<br>[Short · 3 pp.](./Symmetric-Polynomial-Products%20%282026-12-29%29/Symmetric-Polynomial-Products_Short_en.pdf) | [Standard · 3 pp.](./Symmetric-Polynomial-Products%20%282026-12-29%29/Symmetric-Polynomial-Products_Std_zh-cn.pdf)<br>[Short · 3 pp.](./Symmetric-Polynomial-Products%20%282026-12-29%29/Symmetric-Polynomial-Products_Short_zh-cn.pdf) | [Files and declarations](./Symmetric-Polynomial-Products%20%282026-12-29%29/README.md) |
+| [Exponent moments and sign evaluations](#exponent-moments) | Power sums, integer polynomials, Walsh coefficients | [Standard · 4 pp.](./Exponent-Moment-Tests%20%282026-12-29%29/Exponent-Moment-Tests_Std_en.pdf)<br>[Short · 3 pp.](./Exponent-Moment-Tests%20%282026-12-29%29/Exponent-Moment-Tests_Short_en.pdf) | [Standard · 4 pp.](./Exponent-Moment-Tests%20%282026-12-29%29/Exponent-Moment-Tests_Std_zh-cn.pdf)<br>[Short · 3 pp.](./Exponent-Moment-Tests%20%282026-12-29%29/Exponent-Moment-Tests_Short_zh-cn.pdf) | [Files and declarations](./Exponent-Moment-Tests%20%282026-12-29%29/README.md) |
+| [Counting constant pairings over finite fields](#constant-pairings) | Finite fields, dual spaces, extremal counting | [Standard · 3 pp.](./Dual-Pairing-Bounds%20%282026-12-29%29/Dual-Pairing-Bounds_Std_en.pdf)<br>[Short · 3 pp.](./Dual-Pairing-Bounds%20%282026-12-29%29/Dual-Pairing-Bounds_Short_en.pdf) | [Standard · 3 pp.](./Dual-Pairing-Bounds%20%282026-12-29%29/Dual-Pairing-Bounds_Std_zh-cn.pdf)<br>[Short · 3 pp.](./Dual-Pairing-Bounds%20%282026-12-29%29/Dual-Pairing-Bounds_Short_zh-cn.pdf) | [Files and declarations](./Dual-Pairing-Bounds%20%282026-12-29%29/README.md) |
+| [The theta number of an odd cycle by real quadratic forms](#odd-cycle-theta) | Graph spectra, semidefinite matrices | [Standard · 4 pp.](./Odd-Cycle-Theta%20%282026-12-29%29/Odd-Cycle-Theta_Std_en.pdf)<br>[Short · 3 pp.](./Odd-Cycle-Theta%20%282026-12-29%29/Odd-Cycle-Theta_Short_en.pdf) | [Standard · 3 pp.](./Odd-Cycle-Theta%20%282026-12-29%29/Odd-Cycle-Theta_Std_zh-cn.pdf)<br>[Short · 3 pp.](./Odd-Cycle-Theta%20%282026-12-29%29/Odd-Cycle-Theta_Short_zh-cn.pdf) | [Files and declarations](./Odd-Cycle-Theta%20%282026-12-29%29/README.md) |
+| [Nine-column extensions for signed maximal minors](#nine-column-extension) | Integer matrices, maximal minors | [Standard · 5 pp.](./Nine-Column-Extension%20%282026-12-29%29/Nine-Column-Extension_Std_en.pdf)<br>[Short · 4 pp.](./Nine-Column-Extension%20%282026-12-29%29/Nine-Column-Extension_Short_en.pdf) | [Standard · 5 pp.](./Nine-Column-Extension%20%282026-12-29%29/Nine-Column-Extension_Std_zh-cn.pdf)<br>[Short · 4 pp.](./Nine-Column-Extension%20%282026-12-29%29/Nine-Column-Extension_Short_zh-cn.pdf) | [Files and declarations](./Nine-Column-Extension%20%282026-12-29%29/README.md) |
+| [Sign determinants on two column blocks](#two-block-signs) | Sign matrices, determinant identities | [Standard · 4 pp.](./Two-Block-Signs%20%282026-12-29%29/Two-Block-Signs_Std_en.pdf)<br>[Short · 3 pp.](./Two-Block-Signs%20%282026-12-29%29/Two-Block-Signs_Short_en.pdf) | [Standard · 3 pp.](./Two-Block-Signs%20%282026-12-29%29/Two-Block-Signs_Std_zh-cn.pdf)<br>[Short · 3 pp.](./Two-Block-Signs%20%282026-12-29%29/Two-Block-Signs_Short_zh-cn.pdf) | [Files and declarations](./Two-Block-Signs%20%282026-12-29%29/README.md) |
+| [Strict Hall inequalities and chain covers](#hall-chain-covers) | Matchings, finite partial orders | [Standard · 3 pp.](./Hall-Chain-Covers%20%282026-12-29%29/Hall-Chain-Covers_Std_en.pdf)<br>[Short · 3 pp.](./Hall-Chain-Covers%20%282026-12-29%29/Hall-Chain-Covers_Short_en.pdf) | [Standard · 3 pp.](./Hall-Chain-Covers%20%282026-12-29%29/Hall-Chain-Covers_Std_zh-cn.pdf)<br>[Short · 3 pp.](./Hall-Chain-Covers%20%282026-12-29%29/Hall-Chain-Covers_Short_zh-cn.pdf) | [Files and declarations](./Hall-Chain-Covers%20%282026-12-29%29/README.md) |
+| [Coefficient mass and signs in letter determinants](#letter-determinant-bounds) | Determinants, polynomial coefficients | [Standard · 3 pp.](./Letter-Determinant-Bounds%20%282026-12-29%29/Letter-Determinant-Bounds_Std_en.pdf)<br>[Short · 3 pp.](./Letter-Determinant-Bounds%20%282026-12-29%29/Letter-Determinant-Bounds_Short_en.pdf) | [Standard · 3 pp.](./Letter-Determinant-Bounds%20%282026-12-29%29/Letter-Determinant-Bounds_Std_zh-cn.pdf)<br>[Short · 3 pp.](./Letter-Determinant-Bounds%20%282026-12-29%29/Letter-Determinant-Bounds_Short_zh-cn.pdf) | [Files and declarations](./Letter-Determinant-Bounds%20%282026-12-29%29/README.md) |
+| [A support bound for compressed letter matrices](#sparse-letter-compression) | Rank, matching and matrix compression | [Standard · 6 pp.](./Sparse-Letter-Compression%20%282026-12-29%29/Sparse-Letter-Compression_Std_en.pdf)<br>[Short · 5 pp.](./Sparse-Letter-Compression%20%282026-12-29%29/Sparse-Letter-Compression_Short_en.pdf) | [Standard · 6 pp.](./Sparse-Letter-Compression%20%282026-12-29%29/Sparse-Letter-Compression_Std_zh-cn.pdf)<br>[Short · 4 pp.](./Sparse-Letter-Compression%20%282026-12-29%29/Sparse-Letter-Compression_Short_zh-cn.pdf) | [Files and declarations](./Sparse-Letter-Compression%20%282026-12-29%29/README.md) |
+| [Clique bounds and vector colourings along a vertex order](#vector-colouring-bounds) | Finite graphs, positive semidefinite matrices | [Standard · 3 pp.](./Vector-Colouring-Bounds%20%282026-12-29%29/Vector-Colouring-Bounds_Std_en.pdf)<br>[Short · 3 pp.](./Vector-Colouring-Bounds%20%282026-12-29%29/Vector-Colouring-Bounds_Short_en.pdf) | [Standard · 3 pp.](./Vector-Colouring-Bounds%20%282026-12-29%29/Vector-Colouring-Bounds_Std_zh-cn.pdf)<br>[Short · 3 pp.](./Vector-Colouring-Bounds%20%282026-12-29%29/Vector-Colouring-Bounds_Short_zh-cn.pdf) | [Files and declarations](./Vector-Colouring-Bounds%20%282026-12-29%29/README.md) |
 <!-- catalogue:append -->
 
 <a id="reading"></a>
@@ -39,6 +60,9 @@ Each study has a standard and a short edition in both languages. The short editi
 - **Why does the surface estimate improve on the scalar one?** Read Theorem 2.1 of the [short note][pdf-short], then compare §§2–3 of the [standard edition][pdf-long]. Sections 4–6 of the latter cover rigidity and the two Kummer limits.
 - **Why can a quarter turn cost less than a shift?** Compare the pairings in Figure 1 of the [image layer paper][pdf-layers]. In Example 1.2, a $`32\times32`$ grid with 32 terms of each kind gives a minimum relative squared error of $`15/16`$ for a shift and zero for a quarter turn.
 - **Which geometric constraint changes a wire bound?** Try the [three-site heat path](#heat-cuts), the [fourth disk at the threshold](#radial-star) or the [triangle that leaves a line](#terminal-energy). Each paper separates the geometric optimum from the tensor lower bound.
+- **How does a small determinant certify a larger example?** Start with the [fourth-order minor](#cubic-signs) and the [quadratic factor](#rational-forms). Then compare the [integer inverses](#signed-minors) with the [cofactor condition](#cofactor-switching).
+- **How can a refutation give an exact minimum?** The [nine-point incidence problem](#nine-point-rank) rules out rank six by a projection bound. Three parallel classes then realize rank seven.
+- **What does a leading digit hide?** Compare 5 and 5.3 in the [logarithmic study](#log-numbers). The [sample notes](./Log-Number-Profiles%20%282026-12-25%29/README.md) explain what the two corpora cover.
 
 <a id="research"></a>
 ## Results and assumptions
@@ -154,12 +178,129 @@ On a connected finite graph with positive conductances, mark three terminals and
 
 Theorem 4.1 optimizes the finite lower estimate for a weighted quadratic wire budget over unit-energy placements. With conductances $`(1/4,1,1)`$, increasing the diameter penalty ratio from zero to $`1/3`$ changes the optimal sides at perimeter two from $`(1,1/2,1/2)`$ to $`(4/5,3/5,3/5)`$. Four terminals introduce a choice of hull order.
 
+<a id="log-numbers"></a>
+
+### Numbers in scientific papers on a logarithmic scale
+
+The study compares six groups in 6,582 [PLOS ONE](https://api.plos.org/solr/search-fields/) papers and eleven divisions in 6,539 [arXiv conversions](https://huggingface.co/datasets/ragarwal/arxiv-markdown) separately. Weighting each paper equally, life sciences and medicine differ by 0.28 percentage points in the share of leading 1 and by 10.09 points in the share of exact significands 1, 2 and 5 combined. Table 3 gives resampling intervals.
+
+PLOS blocks span 2019–2024. The first 2019 file of each selected arXiv division covers different dates. The counts include flattened tables, thresholds and residual labels. Percentage conversion and the exclusion of small integers can change group rankings. Deviations do not diagnose misconduct.
+
+<a id="border-multiplicity"></a>
+
+### A sharp multiplicity bound for four bordered minors
+
+Four fifth-order minors of a fixed six-by-six monomial pattern share a four-by-four block. If at least one of D₂₀, D₄₀, D₄₃ is nonzero in ℤ[X], the common order at −1 is at most two. A matrix with entries 0, 1 and X attains two. The proof matches signed pairs of exponents using their first two power sums.
+
+<a id="single-variable-masks"></a>
+
+### Six single-variable tests for a determinant of order five
+
+Set all occurrences of one letter to zero in the specified five-by-five matrix, and all other letters to one. In order a, b, c, d, e, f the six determinants are −1, −1, 0, 0, 1, 0. A common quadratic factor in a, b and e explains the three singular cases.
+
+<a id="outer-product-adjugates"></a>
+
+### Adjugates of outer products over commutative rings
+
+Every cofactor of an outer product of order at least three vanishes over a commutative ring. Each complementary submatrix is itself an outer product. In order two the adjugate is an outer product of two rotated vectors in reverse order and can be nonzero.
+
+<a id="nine-point-rank"></a>
+
+### The minimum rank of a nine-point incidence matrix
+
+A binary matrix of order nine with row and column sums three and distinct row intersections of size at most one has rational rank at least seven. Three parallel classes in the affine plane of order three give equality. The standard editions characterize equality using the graph of disjoint triples.
+
+<a id="cubic-signs"></a>
+
+### Cubic phases and a nonsingular sign matrix
+
+For the six-by-six pattern in OpenGoat finding `935889f7e634`, the rank over the complex numbers is exactly four for every cube root of unity and both coefficient values −1 and 2. The associated sign matrix has determinant −32. The example needs nonconstant phase labels. With both label lists constant, the rank hypothesis forces a zero sign determinant.
+
+<a id="rational-forms"></a>
+
+### Quadratic forms from a five by five determinant
+
+For the displayed five-by-five array over the rationals, singularity is equivalent to either $`abc=def`$ or $`a=d=e`$. The factor $`x^2-xy+y^2`$ vanishes over the rationals only at the origin. A plane section gives the obstruction to expressing $`xy+yz+zx`$ as a product of rational linear forms.
+
+<a id="signed-minors"></a>
+
+### Signed maximal minors and three boundary rows
+
+A common divisor of the column sums divides all differences of signed maximal minors of an integer matrix with one more row than column. For column sum three and boundary triple $`s(m,-1-m,1)`$ with $`s=\pm1`$, the stated degree conditions force $`m\equiv1`$ and $`n\equiv2`$ modulo three. Examples for 4, 7 and 10 use 8, 11 and 11 columns. A separate fifteen-column example has triple (1,1,1).
+
+<a id="cofactor-switching"></a>
+
+### Cofactor identities and the least order of a sparse block
+
+Among square binary matrices with the distinguished row and column sums two, all other row and column sums three, distinct rows meeting at most once and both the determinant and distinguished cofactor units over the integers, the least order is twelve. At order nine the inverse yields three rows partitioning the columns. Two of them would have to agree modulo three.
+
+<a id="symmetric-products"></a>
+
+### Products of linear forms for elementary symmetric polynomials
+
+Over the rationals, the second elementary symmetric polynomial in $`n\ge1`$ variables needs exactly $`n-1`$ products of affine forms. The upper bound groups terms by their larger index. A common kernel gives the lower bound even with arbitrary constants. Mixed finite differences exclude a single product of three affine forms for the four-variable cubic.
+
+<a id="exponent-moments"></a>
+
+### Exponent moments and sign evaluations
+
+The labels 0 through 5 come from a line of reduced degree-five exponents. Exactly two unordered pairs of distinct three-element multisets on these labels have equal sums and equal sums of squares. The note also shows how vanishing at the all-ones point controls divisibility at sign points and how changing one Walsh coefficient affects a table.
+
+<a id="constant-pairings"></a>
+
+### Counting constant pairings over finite fields
+
+Let $`A`$ be a set of linear forms and $`B`$ a set of vectors in dimension $`d`$ over a field of order $`q`$. If every evaluation has the same nonzero value, then $`q|A||B|\le q^d`$. For value zero, excluding the zero element from both sets gives $`(|A|+1)(|B|+1)\le q^d`$. The span of the vectors determines the equality cases together with the common restriction of the forms.
+
+<a id="odd-cycle-theta"></a>
+
+### The theta number of an odd cycle by real quadratic forms
+
+For an odd cycle of order $`n\ge3`$ with adjacency matrix $`A`$, suppose $`r>0`$ and $`2rI+A`$ is positive semidefinite and singular. The two matrix certificates give the Lovász number $`nr/(1+r)`$. For the pentagon an explicit sum of squares and a nonzero null vector verify the hypotheses and yield $`\sqrt5`$. This is a formal verification of a classical [result of Lovász](https://doi.org/10.1109/TIT.1979.1055985).
+
+<a id="nine-column-extension"></a>
+
+### Nine-column extensions for signed maximal minors
+
+Take a binary matrix with one more row than columns, column sums three, precisely three rows of sum two and all other rows of sum three. Require a connected row graph. The three corresponding signed maximal minors can be $`(m,-1-m,1)`$ up to a common sign exactly when $`m\equiv1\pmod3`$. Starting from five columns, each binary digit adds nine columns.
+
+<a id="two-block-signs"></a>
+
+### Sign determinants on two column blocks
+
+Let $`B`$ be a binary support of order $`n\ge 2`$ with at most two distinct columns. Label occupied cells by permutations of three letters, with sign matrix $`S`$ and positive-entry indicator $`P`$. If the determinant of the permutation monomials vanishes identically, then $`\det(S+tB)=(1+3t^2)\det S`$ and $`\det S=2^{n-2}\det P`$. A separate example has order eight and absolute determinant 128.
+
+<a id="hall-chain-covers"></a>
+
+### Strict Hall inequalities and chain covers
+
+Strict Hall inequalities on all nonempty proper row sets of a square matrix of order at least two imply a nonzero transversal. They are invariant under independent row and column permutations. A second application of [Hall's theorem](https://doi.org/10.1112/jlms/s1-10.37.26) proves the finite chain partition theorem of [Dilworth](https://doi.org/10.2307/1969503) by adjoining endpoints to strict upper sets.
+
+<a id="letter-determinant-bounds"></a>
+
+### Coefficient mass and signs in letter determinants
+
+For a determinant with variables or zero as entries, the sum of the absolute coefficients is at most the number of supported permutations and has the same parity. Separately, the specified six-letter factorization and rowwise sign condition imply vanishing modulo the given prime.
+
+<a id="sparse-letter-compression"></a>
+
+### A support bound for compressed letter matrices
+
+For order-five letter arrays with support rank two, impose the vanishing block and four independent coordinates on the balanced hyperplane. The minimum is 15 occupied cells for arrays with a matching, and 17 when the prescribed sign evaluation must be invertible. The latter example has absolute determinant 16.
+
+<a id="vector-colouring-bounds"></a>
+
+### Clique bounds and vector colourings along a vertex order
+
+The semidefinite parameter bounds the size of every nonempty clique. Every proper colouring gives a strict witness. Both vector conditions pull back under arbitrary graph homomorphisms and agree with ordinary colourability at positive integer parameters when the specified vertex order is supplied.
+
+
 <!-- research:append -->
 
 <a id="lean"></a>
 ## Lean verification
 
-The seven studies with formal proofs use **Lean 4.33.1**. The retrieval proof imports only Std. The six Lake projects pin [Mathlib at 0df444a360ea](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474). Install Lean through elan. Start each command block at the repository root.
+The first eight studies with formal proofs use **Lean 4.33.1**. The retrieval and numerical frequency proofs import only Std. The six Lake projects pin [Mathlib at 0df444a360ea](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474). Install Lean through elan. Start each command block at the repository root.
 
 <a id="lean-retrieval"></a>
 
@@ -233,6 +374,51 @@ lake --wfail build
 - [Heat-Cut-Prices (2026-12-22)](./Heat-Cut-Prices%20%282026-12-22%29/) · [HeatCuts.lean](./Heat-Cut-Prices%20%282026-12-22%29/HeatCuts.lean)　`cut_test` proves the scalar cut criterion for an abstract sublinear output that vanishes on constants. The proof includes the level decomposition. The planar projection, heat evolution and inverse formula are proved in the paper.
 - [Radial-Star-Prices (2026-12-22)](./Radial-Star-Prices%20%282026-12-22%29/) · [StarAngles.lean](./Radial-Star-Prices%20%282026-12-22%29/StarAngles.lean)　`optimal` proves strict angular optimality assuming the threshold equations. `inactive` bounds one inactive angle's loss. Threshold existence, the support arcs, realization and first variation are analytic arguments in the paper.
 - [Three-Terminal-Energy (2026-12-22)](./Three-Terminal-Energy%20%282026-12-22%29/) · [TerminalEnergy.lean](./Three-Terminal-Energy%20%282026-12-22%29/TerminalEnergy.lean)　`triangle`, `boundary` and `collapsed_minimum` cover the deficit identities and the collinear bound. `capped` checks optimality under a diameter cap. `stationary` checks the polynomial simplification. Graph elimination, geometric realization and differentiation are outside Lean.
+
+### Numbers in scientific papers on a logarithmic scale
+
+All editions share [PhaseMass.lean](./Log-Number-Profiles%20%282026-12-25%29/PhaseMass.lean). It checks the finite count decomposition and event discrepancy bound in equations (3) and (4) after clearing denominators. Extraction, data, logarithms and statistical inference are outside the proof.
+
+```powershell
+lean +leanprover/lean4:v4.33.1 "Log-Number-Profiles (2026-12-25)/PhaseMass.lean"
+```
+
+<a id="opengoat"></a>
+
+### OpenGoat proof problems
+
+The 18 studies below cover 53 level-two problems from the [OpenGoat P vs NP lab](https://opengoat.com/desk?cause=pnp). The problems concern particular matrices, polynomials, incidence structures and graphs. They do not settle P versus NP.
+
+| Checks recorded on 29 December 2026 | Problems | Original statement proved | Negation proved |
+|---|---:|---:|---:|
+| Official local check and platform acceptance | 4 | 3 | 1 |
+| Standalone compilation against public statements, without submission | 49 | 47 | 2 |
+
+Each directory lists the task identifiers, declarations and commands for Lean 4.36.0 with Mathlib in the official judge image. The 18 supplementary proof files and one enumeration program are separate from the 53 problems. The verdicts apply only to the submitted statements. All papers are independent preprints.
+
+#### Platform-reviewed statements
+
+- [A sharp multiplicity bound for four bordered minors](./Border-Minor-Multiplicity%20%282026-12-29%29/README.md)  OpenGoat accepted the upper bound in `MinorBound.lean`. The independent witness in `SharpProof.lean` verifies both divisibility by the square and failure of divisibility by the cube for D₄₀.
+- [Six single-variable tests for a determinant of order five](./Single-Variable-Masks%20%282026-12-29%29/README.md)  OpenGoat accepted the six rational tests in `SixValues.lean`. The separate `Factorization.lean` proves the determinant factorization and an identity for twice its quadratic factor over commutative rings.
+- [Adjugates of outer products over commutative rings](./Outer-Product-Adjugates%20%282026-12-29%29/README.md)  OpenGoat accepted `Adjugate.lean` for order three over any field. The supplementary `HigherOrder.lean` proves the ring version and the order-two formula. The perturbation identity is proved in the standard editions.
+- [The minimum rank of a nine-point incidence matrix](./Nine-Point-Rank%20%282026-12-29%29/README.md)  `Nine.lean` refutes the proposed existence of a rank-six matrix. OpenGoat accepted the refutation. `RankSeven.lean` verifies a rank-seven example separately. The graph characterization is a paper proof.
+
+#### Locally compiled statements
+
+- [Cubic phases and a nonsingular sign matrix](./Cubic-Sign-Matrices%20%282026-12-29%29/README.md)  The seven task proofs include an explicit factorization through four coordinates, the sign witness, the constant case and four general matrix lemmas. Two additional files check a nonzero minor and the determinant −32. The paper identifies the entries to which these calculations apply.
+- [Quadratic forms from a five by five determinant](./Rational-Form-Certificates%20%282026-12-29%29/README.md)  Three task files check anisotropy, the two kernel products and nonfactorization. The supplementary file checks polynomial identities for the original determinant, a plane section and a three-by-three matrix. The text derives the cubic coefficient and proves that the displayed kernel vectors form bases.
+- [Signed maximal minors and three boundary rows](./Signed-Boundary-Minors%20%282026-12-29%29/README.md)  Three proofs give the divisibility and boundary conditions. Four proofs check explicit integer inverse certificates. The supplementary proof derives the signed sum and the restriction on the width. Minimal widths are open here.
+- [Cofactor identities and the least order of a sparse block](./Cofactor-Switching%20%282026-12-29%29/README.md)  `LeastOrder.lean` is a self-contained proof of the minimum. The declaration `CofactorSwitching.leastOrder` combines the lower bound, the direct order-nine argument and the order-twelve witness. The four task files handle the two determinant identities and the exclusions at five and eight. The order-five proof drops the intersection bound. The optional `OrderNineCount.lean` checks 1,278 graphs separately. No kernel proof uses its output.
+- [Products of linear forms for elementary symmetric polynomials](./Symmetric-Polynomial-Products%20%282026-12-29%29/README.md)  Nine problem files cover dimensions four through six, including the cubic obstruction and a rank-three counterexample with six nonzero columns and zero diagonal. `OptimalCount.lean` proves the square identity, the upper formula and the affine lower bound in all finite dimensions over the rationals. The ordered-field extension is in the paper.
+- [Exponent moments and sign evaluations](./Exponent-Moment-Tests%20%282026-12-29%29/README.md)  Lean checks the six-vector construction and the ordered triple classification with distinct minima. It verifies divisibility by eight for a three-variable ideal cube evaluated at (1,1,−1) and invariance of integrality under adding twice a character on the four-dimensional sign cube. The text gives the generalizations.
+- [Counting constant pairings over finite fields](./Dual-Pairing-Bounds%20%282026-12-29%29/README.md)  `ConstantPairing.lean` proves both inequalities for the values one and zero. The proof uses an injection into the span and a shift into its annihilator. The paper treats other nonzero values and counts all extremal pairs by the dimension of the span.
+- [The theta number of an odd cycle by real quadratic forms](./Odd-Cycle-Theta%20%282026-12-29%29/README.md)  `OddCycles.lean` checks weak duality, both matrix constructions under the stated hypotheses and the pentagon calculation. The general theorem is conditional on the stated spectral facts. For five vertices the file checks them, positivity and the squared value five.
+- [Nine-column extensions for signed maximal minors](./Nine-Column-Extension%20%282026-12-29%29/README.md)  `DoubleMinus.lean` and `DoublePlus.lean` check the two implications for $`m\ge2`$. `AllParameters.lean` proves both extensions without the size restriction, constructs both starting matrices and proves the classification with a width bound. Minimal width is open in this note.
+- [Sign determinants on two column blocks](./Two-Block-Signs%20%282026-12-29%29/README.md)  `TwoFullRows.lean` proves the required integer identity for the specified support. `ColumnPolynomial.lean` proves the full polynomial identity for arbitrary supports covered by two representative columns under the vanishing hypothesis. `OrderEightSigns.lean` verifies the independent example by integral row operations.
+- [Strict Hall inequalities and chain covers](./Hall-Chain-Covers%20%282026-12-29%29/README.md)  `Relabel.lean` verifies the order-five task using an arbitrary-order lemma. `Transversal.lean` checks the square case for every $`n\ge2`$. In `ThreeChains.lean` the theorem `ChainCover.partition` works for every finite width bound $`k`$ and the public claim specializes it to three. Empty labels are allowed.
+- [Coefficient mass and signs in letter determinants](./Letter-Determinant-Bounds%20%282026-12-29%29/README.md)  `CoefficientMass.lean` checks the six-letter bound. `MassParity.lean` verifies the congruence for arbitrary alphabets. `RowParity.lean` verifies the nonunit conclusion under the factorization and evaluation hypotheses. The note proves the cancellation formula by counting.
+- [A support bound for compressed letter matrices](./Sparse-Letter-Compression%20%282026-12-29%29/README.md)  The three task files prove the matching step, the split for at most thirteen cells, and the obstruction to that split. The independent files `FifteenCells.lean` and `SeventeenCells.lean` prove both sharp bounds and verify the constructions. The signed proof includes a Lean kernel check of the 512 three-by-three sign matrices.
+- [Clique bounds and vector colourings along a vertex order](./Vector-Colouring-Bounds%20%282026-12-29%29/README.md)  `VectorSandwich.lean` checks all four claims over finite simple graphs. For the reverse implication, the proof assumes that the earlier neighbours of every vertex form a clique.
 
 <!-- verification:append -->
 
