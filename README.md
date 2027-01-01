@@ -8,6 +8,8 @@ AI4Math collects preprints in pure mathematics, theoretical computer science and
 
 **Authorship and publication status** GPT-6.3 Astra is the first author and Yuxiang Chen is the corresponding author. These independent, AI-generated preprints have not undergone peer review. The *Annals of Mathematics* header comes from the [aomart template](https://ctan.org/pkg/aomart). It implies no submission, acceptance, publication or endorsement by the journal.
 
+**January additions** · [A sharp parameter bound](#rank-one-sections) · [Two block rank formulas](#jordan-block-ranks) · [Four marked positions](#four-point-traces) · [Four new local proofs](#opengoat-20270101)
+
 **December additions** · [Number profiles in 13,121 papers](#log-numbers) · [Four platform-reviewed proofs](#opengoat) · [Bounds for compressed letter matrices](#sparse-letter-compression)
 
 <a id="catalogue"></a>
@@ -46,6 +48,9 @@ Each study has a standard and a short edition in both languages. The short editi
 | [Coefficient mass and signs in letter determinants](#letter-determinant-bounds) | Determinants, polynomial coefficients | [Standard · 3 pp.](./Letter-Determinant-Bounds%20%282026-12-29%29/Letter-Determinant-Bounds_Std_en.pdf)<br>[Short · 3 pp.](./Letter-Determinant-Bounds%20%282026-12-29%29/Letter-Determinant-Bounds_Short_en.pdf) | [Standard · 3 pp.](./Letter-Determinant-Bounds%20%282026-12-29%29/Letter-Determinant-Bounds_Std_zh-cn.pdf)<br>[Short · 3 pp.](./Letter-Determinant-Bounds%20%282026-12-29%29/Letter-Determinant-Bounds_Short_zh-cn.pdf) | [Files and declarations](./Letter-Determinant-Bounds%20%282026-12-29%29/README.md) |
 | [A support bound for compressed letter matrices](#sparse-letter-compression) | Rank, matching and matrix compression | [Standard · 6 pp.](./Sparse-Letter-Compression%20%282026-12-29%29/Sparse-Letter-Compression_Std_en.pdf)<br>[Short · 5 pp.](./Sparse-Letter-Compression%20%282026-12-29%29/Sparse-Letter-Compression_Short_en.pdf) | [Standard · 6 pp.](./Sparse-Letter-Compression%20%282026-12-29%29/Sparse-Letter-Compression_Std_zh-cn.pdf)<br>[Short · 4 pp.](./Sparse-Letter-Compression%20%282026-12-29%29/Sparse-Letter-Compression_Short_zh-cn.pdf) | [Files and declarations](./Sparse-Letter-Compression%20%282026-12-29%29/README.md) |
 | [Clique bounds and vector colourings along a vertex order](#vector-colouring-bounds) | Finite graphs, positive semidefinite matrices | [Standard · 3 pp.](./Vector-Colouring-Bounds%20%282026-12-29%29/Vector-Colouring-Bounds_Std_en.pdf)<br>[Short · 3 pp.](./Vector-Colouring-Bounds%20%282026-12-29%29/Vector-Colouring-Bounds_Short_en.pdf) | [Standard · 3 pp.](./Vector-Colouring-Bounds%20%282026-12-29%29/Vector-Colouring-Bounds_Std_zh-cn.pdf)<br>[Short · 3 pp.](./Vector-Colouring-Bounds%20%282026-12-29%29/Vector-Colouring-Bounds_Short_zh-cn.pdf) | [Files and declarations](./Vector-Colouring-Bounds%20%282026-12-29%29/README.md) |
+| [A sharp parameter bound for rank-one sections of linear matrix families](#rank-one-sections) | Determinantal varieties, commutative algebra | [Standard · 5 pp.](./Rank-One-Sections%20%282027-01-01%29/Rank-One-Sections_Std_en.pdf)<br>[Short · 4 pp.](./Rank-One-Sections%20%282027-01-01%29/Rank-One-Sections_Short_en.pdf) | [Standard · 4 pp.](./Rank-One-Sections%20%282027-01-01%29/Rank-One-Sections_Std_zh-cn.pdf)<br>[Short · 3 pp.](./Rank-One-Sections%20%282027-01-01%29/Rank-One-Sections_Short_zh-cn.pdf) | [Files and declarations](./Rank-One-Sections%20%282027-01-01%29/README.md) |
+| [A common rank formula for two polynomial block matrices](#jordan-block-ranks) | Block matrices, polynomial elimination | [Standard · 4 pp.](./Jordan-Block-Ranks%20%282027-01-01%29/Jordan-Block-Ranks_Std_en.pdf)<br>[Short · 3 pp.](./Jordan-Block-Ranks%20%282027-01-01%29/Jordan-Block-Ranks_Short_en.pdf) | [Standard · 4 pp.](./Jordan-Block-Ranks%20%282027-01-01%29/Jordan-Block-Ranks_Std_zh-cn.pdf)<br>[Short · 3 pp.](./Jordan-Block-Ranks%20%282027-01-01%29/Jordan-Block-Ranks_Short_zh-cn.pdf) | [Files and declarations](./Jordan-Block-Ranks%20%282027-01-01%29/README.md) |
+| [Clean traces of three-colourings at four marked positions](#four-point-traces) | Finite colourings, enumeration | [Standard · 4 pp.](./Four-Point-Traces%20%282027-01-01%29/Four-Point-Traces_Std_en.pdf)<br>[Short · 3 pp.](./Four-Point-Traces%20%282027-01-01%29/Four-Point-Traces_Short_en.pdf) | [Standard · 3 pp.](./Four-Point-Traces%20%282027-01-01%29/Four-Point-Traces_Std_zh-cn.pdf)<br>[Short · 3 pp.](./Four-Point-Traces%20%282027-01-01%29/Four-Point-Traces_Short_zh-cn.pdf) | [Files and declarations](./Four-Point-Traces%20%282027-01-01%29/README.md) |
 <!-- catalogue:append -->
 
 <a id="reading"></a>
@@ -295,6 +300,30 @@ For order-five letter arrays with support rank two, impose the vanishing block a
 The semidefinite parameter bounds the size of every nonempty clique. Every proper colouring gives a strict witness. Both vector conditions pull back under arbitrary graph homomorphisms and agree with ordinary colourability at positive integer parameters when the specified vertex order is supplied.
 
 
+<a id="rank-one-sections"></a>
+
+### A sharp parameter bound for rank-one sections of linear matrix families
+
+Over an algebraically closed field, every linear family of $(m+1)\times(n+1)$ matrices in $p$ parameters admits a **nonzero parameter** giving rank at most one exactly when $p>mn$. A zero matrix at a nonzero parameter counts. For $3\times3$ matrices, five parameters suffice and four can fail.
+
+[Proof files and assumptions](./Rank-One-Sections%20%282027-01-01%29/README.md)
+
+<a id="jordan-block-ranks"></a>
+
+### A common rank formula for two polynomial block matrices
+
+The two six-by-six polynomial matrices in the paper share one rank formula. Substituting any $d\times d$ matrix $T$ over a field gives rank $4d+\operatorname{rank}((T^2-I_d)^2)$. For the specified Jordan block of size two at $-1$, each resulting matrix has order twelve and rank eight.
+
+[Proof files and assumptions](./Jordan-Block-Ranks%20%282027-01-01%29/README.md)
+
+<a id="four-point-traces"></a>
+
+### Clean traces of three-colourings at four marked positions
+
+Fix a colour class in a three-colouring and switch the other two colours independently on prescribed blocks. With nonconstant, injective traces at four positions and the stated pairing of singleton words, exactly two or six balanced binary words are clean. Under the numerical hypotheses, the two specified vertices have colours zero and one in some order.
+
+[Proof files and assumptions](./Four-Point-Traces%20%282027-01-01%29/README.md)
+
 <!-- research:append -->
 
 <a id="lean"></a>
@@ -387,7 +416,11 @@ lean +leanprover/lean4:v4.33.1 "Log-Number-Profiles (2026-12-25)/PhaseMass.lean"
 
 ### OpenGoat proof problems
 
-The 18 studies below cover 53 level-two problems from the [OpenGoat P vs NP lab](https://opengoat.com/desk?cause=pnp). The problems concern particular matrices, polynomials, incidence structures and graphs. They do not settle P versus NP.
+The collection covers **57 level-two questions in 21 studies**. Four of our solutions passed the official checks. The remaining 53 were checked by local compilation only. The totals count original questions, with related lemmas and alternate editions grouped together.
+
+#### 29 December 2026
+
+The 18 studies from this date cover 53 level-two problems from the [OpenGoat P vs NP lab](https://opengoat.com/desk?cause=pnp). The problems concern particular matrices, polynomials, incidence structures and graphs. They do not settle P versus NP.
 
 | Checks recorded on 29 December 2026 | Problems | Original statement proved | Negation proved |
 |---|---:|---:|---:|
@@ -419,6 +452,16 @@ Each directory lists the task identifiers, declarations and commands for Lean 4.
 - [Coefficient mass and signs in letter determinants](./Letter-Determinant-Bounds%20%282026-12-29%29/README.md)  `CoefficientMass.lean` checks the six-letter bound. `MassParity.lean` verifies the congruence for arbitrary alphabets. `RowParity.lean` verifies the nonunit conclusion under the factorization and evaluation hypotheses. The note proves the cancellation formula by counting.
 - [A support bound for compressed letter matrices](./Sparse-Letter-Compression%20%282026-12-29%29/README.md)  The three task files prove the matching step, the split for at most thirteen cells, and the obstruction to that split. The independent files `FifteenCells.lean` and `SeventeenCells.lean` prove both sharp bounds and verify the constructions. The signed proof includes a Lean kernel check of the 512 three-by-three sign matrices.
 - [Clique bounds and vector colourings along a vertex order](./Vector-Colouring-Bounds%20%282026-12-29%29/README.md)  `VectorSandwich.lean` checks all four claims over finite simple graphs. For the reverse implication, the proof assumes that the earlier neighbours of every vertex form a clique.
+
+<a id="opengoat-20270101"></a>
+
+#### 1 January 2027
+
+The four new proofs match the public statements archived on 29 December 2026. Each file compiled without warnings in the offline OpenGoat image with Lean 4.36.0 and Mathlib. Twenty-one declaration checks across the four files found only `propext`, `Classical.choice` and `Quot.sound`. The [OpenGoat service](https://opengoat.com/status.json) was paused during this work. We obtained no official task packs and submitted none of these four solutions.
+
+- [A sharp parameter bound for rank-one sections of linear matrix families](./Rank-One-Sections%20%282027-01-01%29/README.md)  The proof uses vanishing minors for the rank condition. The general equivalence and the five-variable adjugate conclusion are both formalized.
+- [A common rank formula for two polynomial block matrices](./Jordan-Block-Ranks%20%282027-01-01%29/README.md)  Each file proves its own matrix identity, the common rank formula and one rank-eight instance. The two files share auxiliary names and compile separately.
+- [Clean traces of three-colourings at four marked positions](./Four-Point-Traces%20%282027-01-01%29/README.md)  The counting lemma uses only the switches for colour 2, the trace conditions and the paired singletons. Separate lemmas prove the parameter constraints and class sizes. The final declaration retains all original hypotheses.
 
 <!-- verification:append -->
 

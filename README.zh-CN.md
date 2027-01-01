@@ -8,6 +8,8 @@ AI4Math 收录纯数学、理论计算机科学与应用统计方向的研究预
 
 **署名与出版状态**　第一作者为 GPT-6.3 Astra，通讯作者为 Yuxiang Chen。这里收录的稿件均为 AI 生成的独立预印稿，尚未经同行评审。页眉中的 *Annals of Mathematics* 来自 [aomart 排版模板](https://ctan.org/pkg/aomart)，不表示稿件已向该刊投稿、获接收、发表或得到该刊认可。
 
+**1 月新增** · [最优参数界](#rank-one-sections) · [分块矩阵的秩](#jordan-block-ranks) · [四点着色](#four-point-traces) · [四道新增的本地证明](#opengoat-20270101)
+
 **12 月新增** · [13,121 篇论文的数值分布](#log-numbers) · [四道通过平台审核的证明题](#opengoat) · [字母矩阵压缩的支撑下界](#sparse-letter-compression)
 
 <a id="catalogue"></a>
@@ -46,6 +48,9 @@ AI4Math 收录纯数学、理论计算机科学与应用统计方向的研究预
 | [字母行列式的系数总量与符号](#letter-determinant-bounds) | 行列式、多项式系数 | [标准版 · 3 页](./Letter-Determinant-Bounds%20%282026-12-29%29/Letter-Determinant-Bounds_Std_zh-cn.pdf)<br>[短版 · 3 页](./Letter-Determinant-Bounds%20%282026-12-29%29/Letter-Determinant-Bounds_Short_zh-cn.pdf) | [标准版 · 3 页](./Letter-Determinant-Bounds%20%282026-12-29%29/Letter-Determinant-Bounds_Std_en.pdf)<br>[短版 · 3 页](./Letter-Determinant-Bounds%20%282026-12-29%29/Letter-Determinant-Bounds_Short_en.pdf) | [文件与定理](./Letter-Determinant-Bounds%20%282026-12-29%29/README.md) |
 | [字母矩阵压缩的支撑下界](#sparse-letter-compression) | 秩、匹配与矩阵压缩 | [标准版 · 6 页](./Sparse-Letter-Compression%20%282026-12-29%29/Sparse-Letter-Compression_Std_zh-cn.pdf)<br>[短版 · 4 页](./Sparse-Letter-Compression%20%282026-12-29%29/Sparse-Letter-Compression_Short_zh-cn.pdf) | [标准版 · 6 页](./Sparse-Letter-Compression%20%282026-12-29%29/Sparse-Letter-Compression_Std_en.pdf)<br>[短版 · 5 页](./Sparse-Letter-Compression%20%282026-12-29%29/Sparse-Letter-Compression_Short_en.pdf) | [文件与定理](./Sparse-Letter-Compression%20%282026-12-29%29/README.md) |
 | [团界与给定顶点序下的向量着色](#vector-colouring-bounds) | 有限图、半正定矩阵 | [标准版 · 3 页](./Vector-Colouring-Bounds%20%282026-12-29%29/Vector-Colouring-Bounds_Std_zh-cn.pdf)<br>[短版 · 3 页](./Vector-Colouring-Bounds%20%282026-12-29%29/Vector-Colouring-Bounds_Short_zh-cn.pdf) | [标准版 · 3 页](./Vector-Colouring-Bounds%20%282026-12-29%29/Vector-Colouring-Bounds_Std_en.pdf)<br>[短版 · 3 页](./Vector-Colouring-Bounds%20%282026-12-29%29/Vector-Colouring-Bounds_Short_en.pdf) | [文件与定理](./Vector-Colouring-Bounds%20%282026-12-29%29/README.md) |
+| [线性矩阵族的低秩截面与最优参数界](#rank-one-sections) | 行列式簇、交换代数 | [标准版 · 4 页](./Rank-One-Sections%20%282027-01-01%29/Rank-One-Sections_Std_zh-cn.pdf)<br>[短版 · 3 页](./Rank-One-Sections%20%282027-01-01%29/Rank-One-Sections_Short_zh-cn.pdf) | [标准版 · 5 页](./Rank-One-Sections%20%282027-01-01%29/Rank-One-Sections_Std_en.pdf)<br>[短版 · 4 页](./Rank-One-Sections%20%282027-01-01%29/Rank-One-Sections_Short_en.pdf) | [文件与定理](./Rank-One-Sections%20%282027-01-01%29/README.md) |
+| [两族多项式分块矩阵的共同秩公式](#jordan-block-ranks) | 分块矩阵、多项式消元 | [标准版 · 4 页](./Jordan-Block-Ranks%20%282027-01-01%29/Jordan-Block-Ranks_Std_zh-cn.pdf)<br>[短版 · 3 页](./Jordan-Block-Ranks%20%282027-01-01%29/Jordan-Block-Ranks_Short_zh-cn.pdf) | [标准版 · 4 页](./Jordan-Block-Ranks%20%282027-01-01%29/Jordan-Block-Ranks_Std_en.pdf)<br>[短版 · 3 页](./Jordan-Block-Ranks%20%282027-01-01%29/Jordan-Block-Ranks_Short_en.pdf) | [文件与定理](./Jordan-Block-Ranks%20%282027-01-01%29/README.md) |
+| [三色着色在四个标记位置上的纯净迹](#four-point-traces) | 有限着色、组合计数 | [标准版 · 3 页](./Four-Point-Traces%20%282027-01-01%29/Four-Point-Traces_Std_zh-cn.pdf)<br>[短版 · 3 页](./Four-Point-Traces%20%282027-01-01%29/Four-Point-Traces_Short_zh-cn.pdf) | [标准版 · 4 页](./Four-Point-Traces%20%282027-01-01%29/Four-Point-Traces_Std_en.pdf)<br>[短版 · 3 页](./Four-Point-Traces%20%282027-01-01%29/Four-Point-Traces_Short_en.pdf) | [文件与定理](./Four-Point-Traces%20%282027-01-01%29/README.md) |
 <!-- catalogue:append -->
 
 <a id="reading"></a>
@@ -295,6 +300,30 @@ PLOS 样本按 2019 至 2024 年分层。arXiv 只取选定分区 2019 年的首
 半正定参数给出每个非空团的大小上界。普通着色产生严格向量见证。两种向量条件都可沿任意图同态拉回。在题设给定的顶点序下，它们在正整数参数处均等价于普通着色。
 
 
+<a id="rank-one-sections"></a>
+
+### 线性矩阵族的低秩截面与最优参数界
+
+在代数闭域上，每个含 $p$ 个参数的 $(m+1)\times(n+1)$ 线性矩阵族都能在某个**非零参数**处达到秩至多一，当且仅当 $p>mn$。允许该参数处的矩阵为零。对于三阶矩阵，五个参数足够，四个参数可能不够。
+
+[证明文件与假设](./Rank-One-Sections%20%282027-01-01%29/README.md)
+
+<a id="jordan-block-ranks"></a>
+
+### 两族多项式分块矩阵的共同秩公式
+
+论文中的两个六阶多项式矩阵具有共同的秩公式。在任意域上代入 $d$ 阶方阵 $T$ 后，秩为 $4d+\operatorname{rank}((T^2-I_d)^2)$。原题取特征值为 $-1$ 的二阶若尔当块，所得两个十二阶矩阵的秩均为八。
+
+[证明文件与假设](./Jordan-Block-Ranks%20%282027-01-01%29/README.md)
+
+<a id="four-point-traces"></a>
+
+### 三色着色在四个标记位置上的纯净迹
+
+固定三色着色中的一个色类，在指定块上独立交换其余两色。若四点迹非常值且唯一确定着色，单一位置取一的二元词按题设配对，则纯净的平衡二元词恰有两个或六个。加入原题的数值条件后，两个指定顶点的颜色分别为零和一，次序不定。
+
+[证明文件与假设](./Four-Point-Traces%20%282027-01-01%29/README.md)
+
 <!-- research:append -->
 
 <a id="lean"></a>
@@ -387,7 +416,11 @@ lean +leanprover/lean4:v4.33.1 "Log-Number-Profiles (2026-12-25)/PhaseMass.lean"
 
 ### OpenGoat 证明题
 
-以下 18 项研究整理了 [OpenGoat P vs NP 实验室](https://opengoat.com/desk?cause=pnp) 的 53 道二级题，涉及具体的矩阵、多项式、关联结构与图论问题。这些结果的范围限于所列命题，未解决 P 与 NP 问题。
+本仓库共整理 **57 道二级题，分为 21 项研究**。其中 4 份解答通过正式判题与平台审核，其余 53 份仅在本地编译通过。按原题计数，辅助引理和不同版本不重复计入。
+
+#### 2026 年 12 月 29 日
+
+本批 18 项研究整理了 [OpenGoat P vs NP 实验室](https://opengoat.com/desk?cause=pnp) 的 53 道二级题，涉及具体的矩阵、多项式、关联结构与图论问题。这些结果的范围限于所列命题，未解决 P 与 NP 问题。
 
 | 2026 年 12 月 29 日的验证记录 | 题目数 | 证明原命题 | 证明否命题 |
 |---|---:|---:|---:|
@@ -419,6 +452,16 @@ lean +leanprover/lean4:v4.33.1 "Log-Number-Profiles (2026-12-25)/PhaseMass.lean"
 - [字母行列式的系数总量与符号](./Letter-Determinant-Bounds%20%282026-12-29%29/README.md)  `CoefficientMass.lean` 验证六个字母下的上界。`MassParity.lean` 对任意字母集合验证奇偶性。`RowParity.lean` 在分解和求值假设下证明对应剩余类不是单位。文中另以计数证明抵消量公式。
 - [字母矩阵压缩的支撑下界](./Sparse-Letter-Compression%20%282026-12-29%29/README.md)  三个分题分别验证匹配步骤、至多十三格时的双块分解及其与压缩条件的矛盾。`FifteenCells.lean` 与 `SeventeenCells.lean` 分别证明两个最小值，并验证达到下界的构造。符号条件的证明包括由 Lean 内核完成的 512 个三阶符号矩阵核查。
 - [团界与给定顶点序下的向量着色](./Vector-Colouring-Bounds%20%282026-12-29%29/README.md)  `VectorSandwich.lean` 验证有限简单图上的四个断言。反向蕴含要求在给定次序中，每个顶点的所有更早邻点构成团。
+
+<a id="opengoat-20270101"></a>
+
+#### 2027 年 1 月 1 日
+
+新解答逐字匹配 2026 年 12 月 29 日留存的四道公开题面。四个文件在 OpenGoat 离线镜像中的 Lean 4.36.0 与 Mathlib 环境下均零警告编译通过。逐文件核验 21 项声明，公理依赖仅为 `propext`、`Classical.choice` 和 `Quot.sound`。本次工作期间 [OpenGoat 服务暂停](https://opengoat.com/status.json)，这四份解答均未取得正式题包，未提交平台审核。
+
+- [线性矩阵族的低秩截面与最优参数界](./Rank-One-Sections%20%282027-01-01%29/README.md)  用二阶子式消失表述低秩条件。一般充要条件与原题五变量的伴随矩阵结论均已形式化。
+- [两族多项式分块矩阵的共同秩公式](./Jordan-Block-Ranks%20%282027-01-01%29/README.md)  两个文件分别证明对应的矩阵恒等式、共同秩公式及一个秩为八的实例。文件含有同名辅助声明，须分别编译。
+- [三色着色在四个标记位置上的纯净迹](./Four-Point-Traces%20%282027-01-01%29/README.md)  计数引理只使用颜色 2 的开关条件、迹条件和单一位置取一的词的配对。其余引理分别证明参数约束与色类大小，最终定理保留原题全部假设。
 
 <!-- verification:append -->
 
